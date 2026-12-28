@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="500" viewBox="0 0 980 500">
+<rect width="980" height="500" fill="#f8faf9"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#173047">
+<text x="35" y="48" text-anchor="start" fill="#173047" font-size="27" font-weight="650">相同二值录像下的最低耗散</text>
+<text x="35" y="79" text-anchor="start" fill="#506679" font-size="16" font-weight="400">三角环 q = 1/20     ·     原时钟每单位时间，熵以 k_B 为单位     ·     线段表示尚未排除的范围</text>
+<line x1="195.0" y1="113" x2="195.0" y2="394" stroke="#d9e3e5" stroke-width="1"/>
+<text x="195.0" y="419" text-anchor="middle" fill="#173047" font-size="15" font-weight="400">2.700</text>
+<line x1="311.6666666666642" y1="113" x2="311.6666666666642" y2="394" stroke="#d9e3e5" stroke-width="1"/>
+<text x="311.6666666666642" y="419" text-anchor="middle" fill="#173047" font-size="15" font-weight="400">2.705</text>
+<line x1="428.33333333332837" y1="113" x2="428.33333333332837" y2="394" stroke="#d9e3e5" stroke-width="1"/>
+<text x="428.33333333332837" y="419" text-anchor="middle" fill="#173047" font-size="15" font-weight="400">2.710</text>
+<line x1="545.000000000003" y1="113" x2="545.000000000003" y2="394" stroke="#d9e3e5" stroke-width="1"/>
+<text x="545.000000000003" y="419" text-anchor="middle" fill="#173047" font-size="15" font-weight="400">2.715</text>
+<line x1="661.6666666666671" y1="113" x2="661.6666666666671" y2="394" stroke="#d9e3e5" stroke-width="1"/>
+<text x="661.6666666666671" y="419" text-anchor="middle" fill="#173047" font-size="15" font-weight="400">2.720</text>
+<line x1="778.3333333333312" y1="113" x2="778.3333333333312" y2="394" stroke="#d9e3e5" stroke-width="1"/>
+<text x="778.3333333333312" y="419" text-anchor="middle" fill="#173047" font-size="15" font-weight="400">2.725</text>
+<line x1="894.9999999999956" y1="113" x2="894.9999999999956" y2="394" stroke="#d9e3e5" stroke-width="1"/>
+<text x="894.9999999999956" y="419" text-anchor="middle" fill="#173047" font-size="15" font-weight="400">2.730</text>
+<text x="35" y="162" text-anchor="start" fill="#3c5f82" font-size="18" font-weight="400">原稿基线</text>
+<line x1="218.62062696531126" y1="156" x2="835.342370733326" y2="156" stroke="#3c5f82" stroke-width="6"/>
+<line x1="218.62062696531126" y1="147" x2="218.62062696531126" y2="165" stroke="#3c5f82" stroke-width="3"/>
+<text x="218.62062696531126" y="140" text-anchor="middle" fill="#3c5f82" font-size="16" font-weight="400">2.701012</text>
+<line x1="835.342370733326" y1="147" x2="835.342370733326" y2="165" stroke="#3c5f82" stroke-width="3"/>
+<text x="835.342370733326" y="140" text-anchor="middle" fill="#3c5f82" font-size="16" font-weight="400">2.727443</text>
+<text x="35" y="234" text-anchor="start" fill="#3c5f82" font-size="18" font-weight="400">仅流量约束</text>
+<line x1="332.95408920999876" y1="228" x2="835.342370733326" y2="228" stroke="#3c5f82" stroke-width="6"/>
+<line x1="332.95408920999876" y1="219" x2="332.95408920999876" y2="237" stroke="#3c5f82" stroke-width="3"/>
+<text x="332.95408920999876" y="212" text-anchor="middle" fill="#3c5f82" font-size="16" font-weight="400">2.705912</text>
+<line x1="835.342370733326" y1="219" x2="835.342370733326" y2="237" stroke="#3c5f82" stroke-width="3"/>
+<text x="835.342370733326" y="212" text-anchor="middle" fill="#3c5f82" font-size="16" font-weight="400">2.727443</text>
+<text x="35" y="306" text-anchor="start" fill="#3c5f82" font-size="18" font-weight="400">流量与谱正性</text>
+<line x1="453.94999561666117" y1="300" x2="835.342370733326" y2="300" stroke="#3c5f82" stroke-width="6"/>
+<line x1="453.94999561666117" y1="291" x2="453.94999561666117" y2="309" stroke="#3c5f82" stroke-width="3"/>
+<text x="453.94999561666117" y="284" text-anchor="middle" fill="#3c5f82" font-size="16" font-weight="400">2.711098</text>
+<line x1="835.342370733326" y1="291" x2="835.342370733326" y2="309" stroke="#3c5f82" stroke-width="3"/>
+<text x="835.342370733326" y="284" text-anchor="middle" fill="#3c5f82" font-size="16" font-weight="400">2.727443</text>
+<text x="35" y="378" text-anchor="start" fill="#006b64" font-size="18" font-weight="600">再细分可行链</text>
+<line x1="453.94999561666117" y1="372" x2="834.5439996866662" y2="372" stroke="#006b64" stroke-width="6"/>
+<line x1="453.94999561666117" y1="363" x2="453.94999561666117" y2="381" stroke="#006b64" stroke-width="3"/>
+<text x="453.94999561666117" y="356" text-anchor="middle" fill="#006b64" font-size="16" font-weight="400">2.711098</text>
+<line x1="834.5439996866662" y1="363" x2="834.5439996866662" y2="381" stroke="#006b64" stroke-width="3"/>
+<text x="834.5439996866662" y="356" text-anchor="middle" fill="#006b64" font-size="16" font-weight="400">2.727409</text>
+<text x="35" y="468" text-anchor="start" fill="#506679" font-size="16" font-weight="400">左端由对偶证书给出，右端由具体网络给出。标注取六位小数，严格向外舍入值见数据表。</text>
+</g></svg>

@@ -1,0 +1,26 @@
+{
+  "spectral_160_0.5.json": {
+    "first_failed_node": 27,
+    "reason": "cone failure with quadratic correction"
+  },
+  "spectral_160_1.0.json": {
+    "first_failed_node": 45,
+    "reason": "cone failure with quadratic correction"
+  },
+  "spectral_160_12.0.json": {
+    "first_failed_node": 135,
+    "reason": "cone failure with quadratic correction"
+  },
+  "spectral_160_2.0.json": {
+    "first_failed_node": 70,
+    "reason": "cone failure with quadratic correction"
+  },
+  "spectral_160_30.0.json": {
+    "first_failed_node": 149,
+    "reason": "cone failure with quadratic correction"
+  },
+  "spectral_160_5.0.json": {
+    "first_failed_node": 108,
+    "reason": "cone failure with quadratic correction"
+  }
+}
