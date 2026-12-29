@@ -19,6 +19,7 @@ SCRIPTS = (
     "signal/strong.py", "signal/weak.py",
     "window/finite.py", "window/audit.py", "window/thresholds.py", "window/order_audit.py",
     "window/witness.py", "window/mix.py", "window/connected.py",
+    "window/asymmetric.py", "window/exclusion.py", "window/critical_orders.py",
     "bounds/check.py", "bounds/edge_check.py", "bounds/audit.py",
 )
 

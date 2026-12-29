@@ -4,6 +4,10 @@
 
 ## 只知道有限观测时
 
+**可以重新选择一个加权积分时**，对每个固定 $0<d<1$，临界点仍没有足够的有限偶数阶。临界以上最低充分偶数阶有限，接近临界时按 $1/(g-g_{\rm s})$ 发散。$d=0.6,\ g=2.4$ 时，即使权重自选，第 14 阶和全部更低偶数阶都不够。有些权重甚至允许六态链匹配每一阶快速密度仍严格节省。
+
+[全信号临界阶数](window/临界阶数.md) · [17 个信号的系数界](window/critical_orders.json) · [单积分排除与证明](window/权重选择.md) · [不等质量的六态反例](window/asymmetric.json)
+
 **给定加权积分后要多少阶？** $d=0.6,\ g=2.4,\ \lambda=-0.35,\ \beta=0.300672$ 时，平均翻转率归一。只要加权积分及第 24 阶零间隔翻转密度不超过参照值，就有 $\sigma\ge U=1.13827199093152878\ldots$。即使第 2 至 22 阶的所有偶数阶密度和积分均与参照精确相等，仍有 157 态不可约链严格节省超过 $5.2758\times10^{-14}$。这是给定权重的最低充分偶数阶。对于另一族随 $g$ 变化的权重，给出了整个 $g_{\rm s}<g\le2.86$ 上的精确阶数，临界附近以 $0.36407123\ldots/(g-g_{\rm s})$ 发散。
 
 [最低阶定理与证明](window/阶数分界.md) · [逐边区间核验](window/核验.md) · [完整阶数与分段数据](window/threshold.json) · [六态与 157 态反例](window/反例.md)
@@ -303,6 +307,9 @@ python -B window/order_audit.py
 python -B window/witness.py
 python -B window/mix.py
 python -B window/connected.py
+python -B window/asymmetric.py
+python -B window/exclusion.py
+python -B window/critical_orders.py
 python -B bounds/check.py
 python -B bounds/edge_check.py
 python -B bounds/audit.py
