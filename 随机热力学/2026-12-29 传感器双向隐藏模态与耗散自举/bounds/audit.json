@@ -1,0 +1,38 @@
+[
+  {
+    "file": "cert_0.65_fine_quad_plain_640_12.json",
+    "bound": "1218283310102043/500000000000000",
+    "adjusted": 0,
+    "taylor_boxes": 40760
+  },
+  {
+    "file": "cert_0.8_fine_quad_plain_640_12.json",
+    "bound": "960281094993459/500000000000000",
+    "adjusted": 0,
+    "taylor_boxes": 41548
+  },
+  {
+    "file": "cert_1.0_fine_quad_plain_640_12.json",
+    "bound": "4092217860518453/2500000000000000",
+    "adjusted": 0,
+    "taylor_boxes": 40628
+  },
+  {
+    "file": "cert_1.5_fine_quad_plain_640_12.json",
+    "bound": "1670347556652069/1250000000000000",
+    "adjusted": 0,
+    "taylor_boxes": 38596
+  },
+  {
+    "file": "cert_2.2_fine_quad_plain_640_12.json",
+    "bound": "1459081291934447/1250000000000000",
+    "adjusted": 0,
+    "taylor_boxes": 32960
+  },
+  {
+    "file": "cert_2.4_fine_quad_plain_640_12.json",
+    "bound": "2845412741544929/2500000000000000",
+    "adjusted": 0,
+    "taylor_boxes": 31514
+  }
+]
