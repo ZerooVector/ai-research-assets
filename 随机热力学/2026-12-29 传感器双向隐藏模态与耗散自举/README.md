@@ -2,6 +2,19 @@
 
 沿用[完整记录的最低耗散](<../2026-12-27 开放问题与几何随机化/18 传感器静默时间与最低耗散/完整记录的最低耗散/README.md>)中的假设，观测翻转率取一，微观时间反演不交换状态。研究对象是[原稿讨论段](<https://github.com/ZerooVector/ai-research-assets/blob/251a41cfc83c1f21d4333e1aa61b3ec511c463e3/随机热力学/2026-12-27%20开放问题与几何随机化/18%20传感器静默时间与最低耗散/完整记录的最低耗散/finite/finite.tex#L597-L601>)提出的八态及以上问题。所有候选链均要求重现任意长度的完整平稳记录。
 
+## 联合等待时间给出的全局最优区
+
+对 $d=3/5$，现已证明
+$$
+ g\ge 2.61\quad\Longrightarrow\quad
+ V_N=V_\infty=2d[\operatorname{artanh}d+\operatorname{artanh}(d/g)],\qquad N\ge4 .
+$$
+这覆盖正反两个方向都有隐藏模态的任意有限网络。只用平均翻转率、快速翻转增长率上界、平均剩余等待时间、剩余时间二阶矩和跨翻转的等待时间乘积。取等时正反方向均能无损合并为四态参照。
+
+原稿六、七态完整记录的分界 $g_{\rm s}\simeq2.38499$。**对 $d=0.6$，仍需判定的是 $g_{\rm s}\le g<2.61$ 时大量隐藏状态能否省功。** 2.61 是已证充分门槛，未声称它最优。
+
+[定理与连续区间证明](联合等待分界.md) · [两次整数覆盖](joint_coverage.csv) · [取等邻域与 30 条八态链](joint_local.json) · [未通过的尝试](joint_trials.md)
+
 ## 加入快速翻转后的全局结果
 
 平均翻转率归一化为一。用 $R$ 表示平稳时刻到下一次翻转的平均时间，$B_n$ 表示连续 $n$ 次翻转在间隔趋于零时的联合密度。只固定 $R$ 和快速翻转增长率 $\limsup_n B_n^{1/n}$ 的上界，就有新的精确分界。
@@ -15,7 +28,7 @@ $$
 * $g\ge g_{\rm r}$ 时，若 $R=(1+2g)/(1+2g+d^2)$，快速翻转增长率不超过 $s$，则四态全局最优。**对原题完整记录及所有 $N\ge4$，有 $V_N=V_\infty=2dA$**。取等时可无损合并回四态。
 * $g<g_{\rm r}$ 时，即使逐项匹配所有 $B_n$ 和 $R$，六态仍能更便宜。例子中静默概率三阶导数改变，故这些例子不满足完整记录。
 
-全信号通用门槛为 $3.04311955655686$ 左右。取 $d=0.6$，$2.851922256456432<g_{\rm r}<2.851922256456433$。完整记录的任意状态数问题尚待判定的范围缩到 $g_{\rm s}\le g<g_{\rm r}$，其中原稿的 $g_{\rm s}(0.6)\simeq2.38499$。
+此放宽问题的全信号通用门槛为 $3.04311955655686$ 左右。取 $d=0.6$，$2.851922256456432<g_{\rm r}<2.851922256456433$。使用更多联合等待信息，能在更大范围证明完整记录的最优值，见上节。
 
 [证明及可测差异](快速翻转分界.md) · [16 个分界与全信号峰值](rapid_threshold.json) · [9 个六态网络与 162 次试验](rapid_examples.json) · [独立核验](rapid_audit.py)
 
@@ -193,7 +206,7 @@ $$
 
 ## 复核
 
-在本目录运行 `python -B replay.py` 即可一次核对[文件清单](replay.json)和全部证书。程序只读，按 LF 换行核对 SHA-256，先后各核对一次。使用 CPython 3.12.16 标准库，不需要求解器和随机种子。也可逐项运行以下程序。
+在本目录运行 `python -B replay.py --full` 即可一次核对[文件清单](replay.json)和全部证书。CPython 3.12.16 标准库与 PowerShell 7.4 以上，程序只读，先后各按 LF 换行核验 SHA-256。只运行 `python -B replay.py` 会重验 Python 证书和覆盖计数，省略两次整数分块树的重建。也可逐项运行以下程序。
 
 ```sh
 python -B examples.py
@@ -222,6 +235,11 @@ python -B threshold.py
 python -B curvature.py
 python -B two_moments.py
 python -B moment_audit.py
+python -B rapid_threshold.py
+python -B rapid_examples.py
+python -B rapid_audit.py
+pwsh -NoProfile -File joint_cover.ps1
+python -B joint_local.py
 python -B bounds/check.py
 python -B bounds/edge_check.py
 python -B bounds/audit.py

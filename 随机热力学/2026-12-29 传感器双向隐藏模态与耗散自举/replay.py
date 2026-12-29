@@ -3,6 +3,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parent
@@ -14,13 +15,14 @@ SCRIPTS = (
     "global_check.py", "global_audit.py", "moment_planes.py",
     "threshold.py", "curvature.py", "two_moments.py", "moment_audit.py",
     "rapid_threshold.py", "rapid_examples.py", "rapid_audit.py",
+    "joint_local.py",
     "bounds/check.py", "bounds/edge_check.py", "bounds/audit.py",
 )
 
 
 def manifest():
     paths = [p for d in [ROOT, ROOT/"bounds"] for p in d.iterdir()
-             if p.is_file() and p.suffix in (".md", ".py", ".json", ".csv")
+             if p.is_file() and p.suffix in (".md", ".py", ".json", ".csv", ".ps1", ".cs")
              and p != ROOT/"replay.json"]
     return {p.relative_to(ROOT).as_posix(): sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
             for p in sorted(paths)}
@@ -36,11 +38,20 @@ def compare():
 
 
 if __name__ == "__main__":
-    if not __debug__ or len(sys.argv) != 1:
-        raise RuntimeError("Run without -O or additional arguments.")
+    if not __debug__ or sys.argv[1:] not in ([], ["--full"]):
+        raise RuntimeError("Run without -O. Optional --full for the integer coverage.")
     compare()
+    if sys.argv[1:]:
+        print("Verifying joint_cover.ps1", flush=True)
+        shell = shutil.which("pwsh")
+        if shell is None:
+            raise RuntimeError("Use PowerShell 7.4+ to replay the C# interval trees.")
+        subprocess.run([shell, "-NoProfile", "-File", str(ROOT/"joint_cover.ps1")],
+                       cwd=ROOT, check=True)
+    else:
+        print("Checking saved coverage totals only. Use --full to rebuild both interval trees.")
     for name in SCRIPTS:
         print("Verifying", name, flush=True)
         subprocess.run([sys.executable, "-B", "-X", "utf8", str(ROOT/name)], check=True, cwd=ROOT)
     compare()
-    print(len(SCRIPTS), "checks passed.")
+    print(len(SCRIPTS)+int(bool(sys.argv[1:])), "checks passed.")
