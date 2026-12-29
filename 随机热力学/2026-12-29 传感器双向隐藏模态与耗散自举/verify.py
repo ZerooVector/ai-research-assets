@@ -149,7 +149,7 @@ def cost_pairs(edges):
     return F(lo, 2*scale), F(hi, 2*scale)
 
 
-def verify(T, P, weights, d, g):
+def verify(T, P, weights, d, g, direct=False):
     assert 0 < d < min(1, g)
     hidden, visible = [], []
     for k in range(2):
@@ -164,10 +164,17 @@ def verify(T, P, weights, d, g):
             if k == 0:
                 for j in range(len(q)):
                     visible.append((p[i]*P[k][i][j], q[j]*P[1-k][j][i]))
-    t = [opposite(T[k], weights[k], weights[k]) for k in range(2)]
-    s = [opposite(P[1-k], weights[1-k], weights[k]) for k in range(2)]
-    fwd = all_words(T, P, weights, d, g)
-    rev = all_words(t, s, weights, d, g)
+    if direct:
+        c = [mv(P[k], col(len(T[1-k]))) for k in range(2)]
+        for i in range(2):
+            assert mv(T[i], c[i]) == [2*(1+g)*(1-u)-(1-d*d) for u in c[i]]
+            assert mv(P[i], c[1-i]) == col(len(c[i]), 1-d*d)
+        fwd, rev = [2, 2], None  # reverse basis dimension not needed for equality
+    else:
+        t = [opposite(T[k], weights[k], weights[k]) for k in range(2)]
+        s = [opposite(P[1-k], weights[1-k], weights[k]) for k in range(2)]
+        fwd = all_words(T, P, weights, d, g)
+        rev = all_words(t, s, weights, d, g)
     c1, c2 = cost_pairs(visible), cost_pairs(hidden)
     total = [x+y for x, y in zip(c1, c2)]
     u = [d*v for v in log_bounds((1+d)*(g+d)/((1-d)*(g-d)))]
