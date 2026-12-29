@@ -2,7 +2,7 @@
 
 沿用[完整记录的最低耗散](<../2026-12-27 开放问题与几何随机化/18 传感器静默时间与最低耗散/完整记录的最低耗散/README.md>)中的假设，观测翻转率取一，微观时间反演不交换状态。研究对象是[原稿讨论段](<https://github.com/ZerooVector/ai-research-assets/blob/251a41cfc83c1f21d4333e1aa61b3ec511c463e3/随机热力学/2026-12-27%20开放问题与几何随机化/18%20传感器静默时间与最低耗散/完整记录的最低耗散/finite/finite.tex#L597-L601>)提出的八态及以上问题。所有候选链均要求重现任意长度的完整平稳记录。
 
-## 完整记录的全局分界，$0.4\le d\le0.98$
+## 完整记录的全局分界，$0.4\le d<1$
 
 **在这段连续信号上，任意有限状态数的分界与原稿的六、七态分界完全相同。** 令 $z=d^2,\ W=g^2-z$，$X_0=[\operatorname{artanh}d+\operatorname{artanh}(d/g)]/d$，$g_{\rm s}(d)$ 为
 $$
@@ -13,6 +13,12 @@ $$
 证明使用快速翻转增长率与一个加权计数积分。对较弱信号重新配对外侧两点，解决了旧谱权在 $d=0.4$ 时变负的问题。八段连续覆盖含 131,220 个参数细盒和 26,521,854 次四次式构造。独立从原始正反流核对 43,320 项。
 
 [定理、物理含义与证明](signal/README.md) · [每段验算](signal/range.csv) · [临界值与正反流复核](signal/audit.json) · [整数区间程序](signal/CountRange.cs)
+
+**接近 1 的整个尾段。** 对 $s=\sqrt{1-d^2}\le1/5$ 单独消除偏置端点的零因子，增加两轮共 25,441,194 次四次式构造。令 $\epsilon=1-d$，$L=\log(4/\epsilon)$，则临界根有展开
+$$
+ g_{\rm s}=3-3\epsilon+\epsilon^2[(L-3/4)^2+3/16]+O(\epsilon^3L^3).
+$$
+[强信号分界与临界渐近式](signal/强信号.md) · [两轮覆盖](signal/strong.csv) · [八组高精度对照](signal/strong.json)
 
 ### 单信号复算，$d=3/5$
 
@@ -270,6 +276,8 @@ python -B count_audit.py
 python -B count_bridge.py
 pwsh -NoProfile -File signal/range.ps1
 python -B signal/audit.py
+pwsh -NoProfile -File signal/strong.ps1
+python -B signal/strong.py
 python -B bounds/check.py
 python -B bounds/edge_check.py
 python -B bounds/audit.py

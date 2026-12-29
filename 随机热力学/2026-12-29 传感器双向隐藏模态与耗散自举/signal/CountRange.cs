@@ -5,7 +5,7 @@ using System.Globalization;
 using static System.Math;
 using Wide = System.Int128;
 
-public class CountRange {
+public partial class CountRange {
     const int bits=48;
     const long S=1L<<bits;
     static long Dn(long a,long b) => checked((long)(((Wide)a*b)>>bits));
@@ -198,7 +198,7 @@ public class CountRange {
             G=a.G.x;Q=a.Q.x;N=a.N.x;R=a.R.x;D=a.D.x;
         }
     }
-    readonly struct Param {
+    readonly partial struct Param {
         public readonly U d,z,r,s,g,t,f,q,n,W,P,E,J,D,L,Y,C,K,F0,A0;
         public Param(ContactData b0,U k,I scale,I dn){
             d=b0.D;z=d*d;r=b0.R;s=r.Sqrt();g=b0.G+k;
@@ -244,6 +244,7 @@ public class CountRange {
         I d=p.d.x,r=p.r.x,z=p.z.x,g=p.g.x,s=p.s.x;
         I q=p.q.x,n=p.n.x,J=p.J.x,D=p.D.x,C=p.C.x;
         I e=8*d/3,j=2*(1+s)/3,left=-d/(1+s);
+        if(s.h<=S/16)left=Rat(-92,100); // Strong.cs handles [-1,-.92] separately
         Pieces(p,rho,x,out I ux,out I hx,out I fx,out I lx);
         Pieces(p,rho,y,out I uy,out I hy,out I fy,out I ly);
         I m=(x+y)/2,hd=J*d*(x-y),H2=(hx+hy)/2,Hd=hx-hy,H=J*d*m+rho*H2;
@@ -447,23 +448,28 @@ public class CountRange {
     readonly struct Quartic {
         readonly long i,j,k,l,m;
         public Quartic(long a,long b,long c,long d,long e){i=a;j=b;k=c;l=d;m=e;}
-        public Quartic(Param p,Edge x,Edge y,I left,Bound delta){
+        public Quartic(Param p,Edge x,Edge y,I left,Bound delta,int part){
             I d=p.d.x,r=p.r.x,n=p.n.x;
             I h=(x.h+y.h)/2,t=(x.F+y.F)/2,ll=(x.L+y.L)/2;
-            I z=Sq(x.rt-y.rt)/2;
+            I z=part==0?Sq(x.rt-y.rt)/2:Sq(x.h-y.h)/(2*Sq(x.rt+y.rt));
             I A=x.u*y.u+x.v*y.v,B=x.u*y.v+x.v*y.u;
             I F=t+n*(A+d*B)/2;
             I a=F-z-delta.yy*(x.yy+y.yy);
             I b=2*d*(t-h)-2*r*ll+n*(d*A+B);
             I c=p.C.x+F-2*h+z-delta.ww,e=8*d/3,f=2*(1+p.s.x)/3;
-            I u=left,w=1-u;
+            if(part!=0){
+                // On either side of zero bound each coefficient with the
+                // correct sign before changing to the Bernstein basis.
+                a=At(a.l);b=At(part==2?b.l:b.h);c=At(c.l);e=At(part==2?e.l:e.h);f=At(f.l);
+            }
+            I u=part==2?Zero:left,w=part==1? -u:1-u;
             I Q=a+u*(b+u*(c+u*(e+u*f)));
             I G=b+u*(2*c+u*(3*e+4*f*u));
-            I R=a+b+c+e+f;
+            I R=part==1?a:a+b+c+e+f;
             i=Q.l;
             j=(Q+w*G/4).l;
             k=(Q+w*G/2+Sq(w)*(c+u*(3*e+6*f*u))/6).l;
-            l=(R-w*(b+2*c+3*e+4*f)/4).l;
+            l=(R-w*(part==1?b:b+2*c+3*e+4*f)/4).l;
             m=R.l;
         }
         public bool Positive(long cost,int depth,ref long min){
@@ -484,7 +490,7 @@ public class CountRange {
 
     // Grid for exact dyadic splits of decimal endpoint coordinates.
     const long Grid=10000L<<32;
-    int kind1,kind2;
+    int kind1,kind2,part=0;  // 0 full, 1 negative, 2 positive
     I left,midBound;
     Bound delta;
     long pairs,nodes,leaves,small,minFar=long.MaxValue;
@@ -493,7 +499,7 @@ public class CountRange {
     Edge Pt(int kind,long X)=>new Edge(param,kind,Rat(X,Grid),tilt,cut);
     Quartic Poly(Edge a,Edge b){
         ++pairs;
-        return new Quartic(param,a,b,left,delta);
+        return new Quartic(param,a,b,left,delta,part);
     }
     long Cost(int kind,long length){
         I c=kind==1?midBound:(kind>=3?2*Sq(tilt):(I)2);

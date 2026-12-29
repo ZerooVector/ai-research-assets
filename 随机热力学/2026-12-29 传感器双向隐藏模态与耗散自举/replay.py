@@ -16,6 +16,7 @@ SCRIPTS = (
     "threshold.py", "curvature.py", "two_moments.py", "moment_audit.py",
     "rapid_threshold.py", "rapid_examples.py", "rapid_audit.py",
     "joint_local.py", "count_tilt.py", "count_audit.py", "count_bridge.py", "signal/audit.py",
+    "signal/strong.py",
     "bounds/check.py", "bounds/edge_check.py", "bounds/audit.py",
 )
 
@@ -51,10 +52,13 @@ if __name__ == "__main__":
         print("Verifying signal/range.ps1", flush=True)
         subprocess.run([shell, "-NoProfile", "-File", str(ROOT/"signal"/"range.ps1")],
                        cwd=ROOT, check=True)
+        print("Verifying signal/strong.ps1", flush=True)
+        subprocess.run([shell, "-NoProfile", "-File", str(ROOT/"signal"/"strong.ps1")],
+                       cwd=ROOT, check=True)
     else:
         print("Checking saved coverage totals only. Use --full to rebuild all interval trees.")
     for name in SCRIPTS:
         print("Verifying", name, flush=True)
         subprocess.run([sys.executable, "-B", "-X", "utf8", str(ROOT/name)], check=True, cwd=ROOT)
     compare()
-    print(len(SCRIPTS)+2*int(bool(sys.argv[1:])), "checks passed.")
+    print(len(SCRIPTS)+3*int(bool(sys.argv[1:])), "checks passed.")
