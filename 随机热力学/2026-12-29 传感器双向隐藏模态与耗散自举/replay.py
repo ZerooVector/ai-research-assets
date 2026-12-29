@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = (
-    "examples.py", "resonance.py", "ladder.py", "mesh_check.py",
+    "examples.py", "resonance.py", "endpoints.py", "ladder.py", "mesh_check.py",
     "refine_check.py", "mode_check.py", "closed_check.py", "closed_dual.py",
     "bounds/check.py", "bounds/edge_check.py", "bounds/audit.py",
 )
