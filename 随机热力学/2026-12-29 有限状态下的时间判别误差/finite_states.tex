@@ -1,0 +1,620 @@
+% Original follow-up. Research draft, no authorship or submission assigned.
+% Run python -B figure.py to regenerate the optional vector figure.
+% Run tectonic finite_states.tex with the checked figure in this directory.
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Every additional state improves time-direction detection},pdfauthor={},pdfsubject={Research draft for review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\homB}{B_{\mathrm{hom}}}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\title{Every additional state improves time-direction detection by Markov networks}
+\date{Research draft for internal review, December 2026}
+\begin{abstract}
+A stationary machine is filmed for a fixed time. An observer sees every jump and guesses which way the movie runs. At fixed mean jump count and mean entropy production, we prove that every extra state strictly lowers the infimum of the error on simple graphs. Splitting a state reveals the direction of paths that were exact ties. The gain is first order in a circulation between the copies, whereas the disturbance of the old observations and the cost of restoring the entropy budget are second order. A uniform estimate handles unbounded escape rates. Three states favor the homogeneous ring and four always suffice to beat it. The excess error above the unrestricted infimum is of order $N^{-2}$ for $N$ states. We determine the short-time coefficient for odd budgets and for four states. At every finite positive pair of budgets the unrestricted error exceeds $2/\mathrm e$ times the homogeneous error. This constant is sharp. Two rational enclosures check the scalar inequalities in the finite-time bound.
+\end{abstract}
+\maketitle
+\section{What can a fourth state buy?}
+A three-state ring with equal clockwise rates and equal counterclockwise rates maximizes the information about the time direction in the setting of Ref.~\cite{base}. The error probability asks a different question. A jump followed by an exact return carries no evidence in either direction. Redesigning the machine so that the two visits can be distinguished allows the return to carry evidence. The distinction survives the constraints on both activity and entropy production.
+
+This paper studies the two questions left in Ref.~\cite{base} about prescribed network size and the sharp comparison at finite duration. Our results determine the ordering at all sizes, the exact three-state optimum, a large-size order and several short-time optima. They leave the exact optimum at general finite duration and $N\ge4$ open. We give all budgets in dimensionless units, absorbing the movie duration into the rates.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.985\textwidth]{splitting.pdf}
+ \caption{(a) The original path $h,u,h$ ties. After splitting $h$, give the indicated circulation a small positive bias and its reverse an equal negative bias. Every edge remains bidirectional. The return to the other copy then favors one direction. (b) At $x=1/2$ and $m=2\tanh1$, excess over the unrestricted infimum is shown per million decisions. The point is the three-state optimum at this resolution. Each bar encloses the infimum between a lower bound for all graphs and an achieved upper bound. The dashed thresholds require exactly five and four states, respectively.}
+ \label{fig:split}
+\end{figure*}
+
+\subsection{Resources and observation}
+Consider a finite irreducible stationary continuous-time chain with time-even states, bidirectional edges and no parallel channels. For invariant mass $\pi_i$, rate $k_{ij}$ and flow $F_{ij}=\pi_i k_{ij}$, orient each edge along its larger flow. Write
+\begin{align}
+ t_e&=\tfrac12\log(F_e^+/F_e^-),&
+ h(t)&=2t\tanh t,\quad s(t)=\sech t,\nonumber\\
+ x&=\sum_{ij}F_{ij},&
+ w_e&=(F_e^++F_e^-)/x,\nonumber\\
+ m&=\sum_e w_e h(t_e),&
+ \Sigma&=xm,\quad h(v)=m .
+\end{align}
+The mean jump count $x$ and entropy per jump $m$ are strictly positive. The path log likelihood $S$ of forward versus reversed playback is the sum of the signed $2t_e$. Its mean is $\Sigma$. For equal priors the overlap $B$ is twice the optimal error probability. With $\Prb$ and $\Prb^R$ the two path laws,
+\begin{align}
+ B&=\E_{\Prb}\min(1,\ee^{-S}),\nonumber\\
+ V&=1-B=\|\Prb-\Prb^R\|_{\rm TV}=\E_{\Prb}\sgn S .
+\end{align}
+We set $\sgn 0=0$. For any antisymmetric score $f$ bounded by one in modulus, $\E_{\Prb}f\le V$. A fixed terminal time distinguishes this problem from sequential decisions \cite{roldan}. Current fluctuation bounds \cite{cycle,finite} do not directly order the probability of a classification error.
+
+Let $B_N=2P_N$ be the infimum with at most $N$ states, $B_*=2P_*$ the unrestricted infimum, and $\homB$ the value at a homogeneous ring with exit rate $x$ and biases $(1\pm\tanh v)/2$.
+\begin{theorem}\label{thm:overall}
+For each fixed $x,m>0$,
+\begin{align}
+ \homB=B_3>B_4>B_5>\cdots&\downarrow B_*,\\
+ B_N-B_*&=\Theta_{x,m}(N^{-2}),\\
+ 2/\mathrm e < B_*/\homB &<1 .
+\end{align}
+The homogeneous triangle is the unique three-state optimum up to relabeling. The ratio has infimum $2/\mathrm e$ over the two budgets.
+\end{theorem}
+We first prove strict improvement without using the unrestricted solution. We next solve the triangle problem, develop a row-wise bound, and turn to the short-time expansion. The last part gives an independent comparison uniform in the budgets. We use the reduction, density theorem, short-time limit and iterated long-time sharpness from Ref.~\cite{base}, stating where they enter.
+
+
+\section{A strict gain at every size}
+Fix $N\ge3$. We need an improvement uniform over near minimizers. Escape rates can diverge even at fixed activity, so a perturbation proof at a single graph would not give the assertion for infima.
+
+\subsection{Finding a sufficiently frequent tie}
+On the homogeneous triangle the event of exactly one jump contributes $\alpha=x\ee^{-x}\tanh v$ to $V$. The other jump counts each contribute nonnegatively. It suffices to consider $V\ge\alpha/2$. Put
+\begin{align}
+ D_N&=N(N-1)/2,\quad \eta=\alpha/(8D_N),\nonumber\\*
+ a&=(\eta/4)\ee^{-2\Sigma/\eta},\qquad b=\alpha/(4N).
+\end{align}
+For path selection only, discard edges of total flow below $\eta$. The probability of using any discarded edge, an event denoted by $E$, is at most $D_N\eta=\alpha/8$. Both directional flows on a retained edge are at least $a$. Indeed, if the smaller one is below a quarter of the total, the difference exceeds $\eta/2$ and the edge contribution to $\Sigma$ bounds the ratio by $\ee^{2\Sigma/\eta}$.
+
+On $E^c$ a singleton component contributes zero to $V$. On a two-vertex component $\{i,j\}$ the entropy depends only on the endpoints, so the contribution is
+\[
+ |\Prb(E^c,X_0=i)-\Prb(E^c,X_1=i)|.
+\]
+By stationarity this equals the corresponding absolute difference on $E$. These differences sum to at most $\Prb(E)$. In fact the signed differences at the two endpoints are opposite on $E^c$, hence also on $E$, and we may choose the endpoint with positive difference in each component. It follows that components of size at least three carry stationary mass at least $V-2\Prb(E)\ge\alpha/4$. One of their vertices $i$ has $\pi_i\ge b$.
+
+If $i$ has two retained neighbors $j,k$, choose the word $(i,j,i)$ and split $h=i$. Otherwise let $j$ be its sole retained neighbor and $k$ another neighbor of $j$. Choose $(i,j,k,j,i)$ and split $h=j$. The word specifies all jumps in the time interval. Both words tie. Their probabilities are bounded below by
+\begin{equation}
+ W=b\ee^{-x/b}\left[\frac{a^2}{x(4+a)}\right]^4 .
+ \label{eq:word}
+\end{equation}
+Indeed, require each waiting time before a jump to be at most $1/4$. Each such event has probability at least $a/(4+a)$ and the specified destination has independent conditional probability at least $a/x$. The last point $i$ has escape rate at most $x/b$. This bound avoids imposing a ceiling on the intermediate rates.
+
+\subsection{A circulation between copies}
+Replace $h$ by $h_+$ and $h_-$ with half the mass and half of each incident flow in both directions. Given the old path, each visit gets an independent fair sign, including an initial visit. No edge connects the copies. Take $(u,w)=(j,k)$ in the first case and $(k,i)$ in the second. Increase flow by $\delta\in(0,a/4]$ along
+\[
+ h_+\longrightarrow u\longrightarrow h_-
+ \longrightarrow w\longrightarrow h_+
+\]
+and decrease each reverse flow by $\delta$. All escape rates, stationary masses and edge traffic totals remain fixed.
+
+Ignore the labels and keep using the old decision rule. For a visit with two incident factors, the relative path density acquires $(1+\sigma z_1)(1+\sigma z_2)$ with $|z_i|\le 2\delta/a$ and fair sign $\sigma$ under the original split. Averaging gives $1+z_1z_2$. A visit with just one factor averages to one. For $K$ jumps the projected density ratio is at least $(1-4\delta^2/a^2)^K\ge1-4K\delta^2/a^2$. Integrate the deficit below one. The total variation is bounded by $4x\delta^2/a^2$, so the old score loses at most $8x\delta^2/a^2$.
+
+Improve that score only on a selected pair of reversed words. Score $(i_+,j,i_-)$ or $(i,j_+,k,j_-,i)$ as $+1$ and its reverse as $-1$. Before the bias each word in the pair had the same probability, at least $W/4$. Every jump in the positive word is strengthened by a relative factor of at least $1+2\delta/x$, and every jump in its reverse is weakened to a factor at most $1-2\delta/x$. Thus the score gains at least $2W\delta/x$.
+
+\subsection{Restoring entropy exactly}
+For one edge pair before the bias let $p,q$ be the flows at one copy. Write $g(s)=(p-q+2s)\log[(p+s)/(q-s)]$. Together the copies contribute $g(\delta)+g(-\delta)$, and $g''(s)=(p+q)^3/[(p+s)^2(q-s)^2]$. Each updated flow is at least $a/4$. The total entropy increases by
+\[
+ 0\le\Delta\le K_0\delta^2,\qquad K_0=512x^3/a^4 .
+\]
+Mix all biased flows with their symmetrization, preserving the stationary masses, activity and waiting rates. By strict decrease of entropy along the mixture and convexity, a unique fraction $\lambda\le\Delta/(\Sigma+\Delta)$ restores $\Sigma$. Couple both paths by using the symmetrized destination rule with probability $\lambda$ at each jump. The probability of separation is at most $x\lambda$, so the score loses at most $2x\lambda$.
+
+Put $K_1=8x/a^2+2xK_0/\Sigma$ and $\delta_*=\min(a/4,W/(xK_1))$. The new $V$ improves by at least $W\delta_*/x$ uniformly on the chosen family. Taking a minimizing sequence proves
+\begin{equation}
+ P_N-P_{N+1}\ \ge\ W\delta_*/(2x)>0 .
+ \label{eq:strict}
+\end{equation}
+This conservative bound proves strictness. Quantitative cost estimates at chosen budgets will use separate arguments.
+
+
+\section{The exact optimum on three states}
+We use the spectral representation of Ref.~\cite{base}. In the Hilbert space with weights $\pi_i$, let
+\begin{align}
+ (A_q f)_i&= r_i f_i-\sum_j \frac{\sqrt{F_{ij}F_{ji}}}{\pi_i}
+              \ee^{\ii q t_{ij}}f_j,\nonumber\\
+ r_i&=\sum_j k_{ij},\qquad
+ t_{ij}=\tfrac12\log(F_{ij}/F_{ji}) .
+\end{align}
+Only existing edges enter the sum. With $\dd G(q)=\dd q/[\pi(1+q^2)]$, the exact identity is
+\begin{equation}
+ B=\int\langle\one,\ee^{-A_q}\one\rangle_\pi\,\dd G(q).
+ \label{eq:spec}
+\end{equation}
+Indeed the overlap equals the expectation of $\ee^{-|S|/2}$ in the geometric mean of the two path measures. This gives the Fourier weight and the geometric edge flows. The equality of the forward and reverse waiting rates gives the diagonal. The operator is Hermitian and $0\le A_q\le 2\diag(r_i)$ by the arithmetic-geometric mean and flow balance.
+
+\subsection{A trace formula for a single cycle}
+Suppose the graph has just one cycle, of length $n\ge3$. Tree edges carry zero net flow. Choose the orientation of the common positive net cycle flow $J$. The cycle half-entropies $t_i$ are positive and
+\begin{align}
+ F_i^\pm&=J(\coth t_i\pm1)/2,\quad L=\sum_i t_i,\quad a=L/n,\nonumber\\
+ \Sigma&=2JL,\qquad x\ge J\sum_i\coth t_i\ge nJ\coth a .
+ \label{eq:cycle}
+\end{align}
+Hence $a\ge v$. Give the cycle vertices the coordinates $b_i=\sum_{j<i}t_j$ and all points on a tree the coordinate of its root. Let $p_i$ be the mass of the group at $b_i$, $P=\diag(p_i)$, and define the positive matrix $H_\theta$ by
+\begin{equation}
+ \sum_{i=1}^n
+ \frac{\cosh t_i(|f_i|^2+|f_{i+1}|^2)-2\Re(\bar f_i f_{i+1})}
+ {2\sinh t_i}=f^*H_\theta f
+\end{equation}
+with $f_{n+1}=\ee^{\ii\theta}f_1$. Put $M_\theta=P^{1/2}H_\theta^{-1}P^{1/2}$. Then
+\begin{align}
+ \tr M_\theta&=\frac{\sinh L}{\cosh L-\cos\theta},\label{eq:trace}\\
+ B&\ge\int_{-\pi}^{\pi}\tr(M_\theta\ee^{-JM_\theta^{-1}})
+             \frac{\dd\theta}{2\pi}.
+ \label{eq:cycleB}
+\end{align}
+Equality holds in Eq.~\eqref{eq:cycleB} without trees.
+
+To see this, pass to ordinary Euclidean coordinates and multiply component $i$ by $\ee^{\ii qb_i}$, using its root coordinate on a tree. This moves every phase to the last cycle bond, leaving a twist $\theta=qL$ modulo $2\pi$. Write the resulting matrix as $\mathcal A_\theta$. The isometry $U$ takes $f_i$ to $\sqrt{\pi_j/p_i}f_i$ at each member $j$ of group $i$. Tree terms annul these vectors as quadratic forms. Direct substitution gives $U^*\mathcal A_\theta U=JM_\theta^{-1}$. The initial vector becomes $UP^{1/2}(\ee^{\ii qb_i})_i$.
+
+Fold its outer product over $\theta$. With $d=b_i-b_j$, the kernel between the two factors $P^{1/2}$ is
+\begin{align}
+ R_{ij}&=\frac2L\sum_{k\in\mathbb Z}
+ \frac{\ee^{\ii(\theta+2\pi k)d/L}}{1+[(\theta+2\pi k)/L]^2}\nonumber\\
+ &=\sum_{k\in\mathbb Z}\ee^{\ii k\theta}\ee^{-|d-kL|}.
+\end{align}
+The second line has the Fourier expansion in the first. As a function of $b_i$ it satisfies $R''=R$ between nodes, the twisted endpoint condition and a derivative jump $-2$ at $b_j$. The interpolant on a segment of length $t$ with end values $A,B$ is $[A\sinh(t-u)+B\sinh u]/\sinh t$. Half the left derivative minus half the right derivative at each node gives precisely the action of $H_\theta$. Hence $R=H_\theta^{-1}$. The diagonal gives Eq.~\eqref{eq:trace}. The exact folded integrand is $\tr(M_\theta U^*\ee^{-\mathcal A_\theta}U)$. Apply scalar spectral Jensen on each embedded eigenvector of $M_\theta$ to get Eq.~\eqref{eq:cycleB}.
+
+\subsection{Ordering the two extreme eigenvalues}
+Use a superscript $0$ for the ring with uniform masses and lengths at the same $L,J$. Its eigenvalues for $M_\theta^0$ are
+\[
+ \frac{\sinh a}{n[\cosh a-\cos((\theta+2\pi k)/n)]},
+ \qquad 0\le k<n .
+\]
+For every twist,
+\begin{align}
+ \lambda_{\max}(M_\theta)&\ge\lambda_{\max}(M_\theta^0),\nonumber\\*
+ \lambda_{\min}(M_\theta)&\le\lambda_{\min}(M_\theta^0).
+ \label{eq:extremes}
+\end{align}
+It suffices to use $0\le\theta\le\pi$. Test the quotient $f^*H_\theta f/(f^*Pf)$ on unit-modulus entries. The denominator is one. Take phase changes $\beta t_i$ with $\beta=\theta/L$, giving numerator $\sum_i F(t_i)$ for $F(t)=(\cosh t-\cos(\beta t))/\sinh t$. Its tangent at $a$ is a global upper support on $(0,L]$. Indeed,
+\[
+ F'(t)=\frac{(1+\beta^2)\int_0^t\sinh u\cos(\beta u)\,\dd u}
+ {\sinh^2t}.
+\]
+Until $\beta t=\pi/2$ this is a decreasing nonnegative weighted mean times $(1+\beta^2)/(1+\cosh t)$. Subsequently the numerator decreases until $\beta t=\pi$. Once negative it stays nonpositive. Since $\beta a\le\pi/3$, integration gives the tangent bound. Thus $\sum F(t_i)\le n F(a)$, proving the first inequality after inversion.
+
+For the other endpoint choose a common allowed phase increment $\gamma$ closest to $\pi$. Now $\cos\gamma<0$, so $\coth t-\cos\gamma/\sinh t$ is strictly convex. The trial quotient is at least the uniform maximum for the inverse. This proves Eq.~\eqref{eq:extremes}.
+
+For $n=3$ these two comparisons and equal trace are exactly the conditions for the spectrum of $M_\theta$ to majorize that of $M_\theta^0$. Since $w\ee^{-J/w}$ has strictly positive second derivative $J^2\ee^{-J/w}/w^3$, the convex sum in Eq.~\eqref{eq:cycleB} is no smaller than the uniform sum. This argument covers a triangle with arbitrary finite trees. For longer cycles the two extreme eigenvalues alone do not order every partial sum.
+
+\subsection{Restoring the mean number of jumps}
+The uniform comparison has entropy $\Sigma$ but activity $nJ\coth a\le x$. At fixed $\Sigma$ the uniform overlap with strength $t$ is strictly increasing in $t$. Indeed, $qt$ modulo $2\pi$ for $q\sim G$ has density $\sinh t/[2\pi(\cosh t-\cos\psi)]$. In Eq.~\eqref{eq:spec} use $y=\tan(\psi/2)/\tanh(t/2)$ to obtain
+\begin{equation}
+ B_{\rm ring}(t)=\int_\R
+ \exp\!\left[-\frac{\Sigma}{2t}
+ \frac{\tanh(t/2)(1+y^2)}{1+\tanh^2(t/2)y^2}\right]\dd G(y).
+ \label{eq:hom}
+\end{equation}
+The numerator factor $\tanh(t/2)/t$ strictly decreases and the denominator increases weakly. As $a\ge v$, comparison to $B_{\rm ring}(v)$ proves $B_3=\homB$. Equality forces no tree edges and equal $t_i$ by Eq.~\eqref{eq:cycle}. If masses differ, the constant trial vector at $\theta=0$ cannot be a generalized eigenvector since $H_0\one$ is constant positive while $P\one$ is not. The first inequality in Eq.~\eqref{eq:extremes} is then strict on a neighborhood. This proves uniqueness.
+
+
+\section{The price of a finite number of neighbors}
+\subsection{A spectral remainder for each row}
+For a jump-weighted strength law $w$, let
+\begin{align}
+ \phi_w(q)&=\int s(t)\cos(qt)\,\dd w(t),\nonumber\\
+ B_x(w)&=\int\exp[x(\phi_w(q)-1)]\,\dd G(q).
+\end{align}
+The reduction of Ref.~\cite{base} follows by applying scalar Jensen to Eq.~\eqref{eq:spec}. Its right side is at least $B_x(w)$ and the lower value is attained by independent signed jumps. A distribution on $n$ strengths can be realized on a ring of $2n+1$ states with distinct displacements $1,\ldots,n$. A jump of type $j$ has probability $w_j$ and sign probabilities $(1\pm\tanh t_j)/2$. The exit rate is $x$. By Ref.~\cite{base}, $B_*$ is the minimum of $B_x(w)$ at $\int h\,\dd w=m$ and the minimizing $w_*$ has bounded density with compact support inside $(0,\infty)$.
+
+The total edge count can grow as $N^2$. To control the accuracy using only the number of neighbors at each vertex, we keep the spectral remainder. For a reference $w_0$ put $c=x(1-\phi_{w_0}(q))$. For any $\lambda\ge0$,
+\begin{equation}
+ \ee^{-\lambda}\ge\ee^{-c}
+ \left[1-(\lambda-c)+\frac{(\lambda-c)^2}{2+\lambda}\right].
+\end{equation}
+For $\lambda\le c$ use the exponential series. Otherwise use $\ee^{-u}\ge(2-u)/(2+u)$ at $u=\lambda-c$. Since $(2I+A_q)^{-1}\ge\diag(2+2r_i)^{-1}$, define the row measures
+\begin{align}
+ \mu_i&=r_i\delta_0-\sum_j\frac{\sqrt{F_{ij}F_{ji}}}{\pi_i}\delta_{t_{ij}},\nonumber\\
+ \mu_0&=x\delta_0-x\int s(t)\frac{\delta_t+\delta_{-t}}2\,\dd w_0(t).
+\end{align}
+The $i$th entry of $(A_q-c)\one$ is the Fourier transform of $\mu_i-\mu_0$. Set
+\begin{align}
+ \mathcal E(\mu)&=\iint \ee^{-|t-s|}\,\dd\mu(t)\dd\mu(s),\nonumber\\
+ D_{w_0}(t)&=s(t)\int\ee^{-c}\cos(qt)\,\dd G(q).
+\end{align}
+Spectral calculus and $c\le2x$ yield
+\begin{align}
+ B&\ge B_x(w_0)+x\int D_{w_0}\,\dd(w-w_0)\nonumber\\
+  &\quad+\ee^{-2x}\sum_i\frac{\pi_i}{2+2r_i}\mathcal E(\mu_i-\mu_0).
+ \label{eq:row}
+\end{align}
+For any of these signed measures push $\cosh t\,\dd\mu$ to $u=\tanh t$ and let $H$ be its cumulative function. Then
+\begin{equation}
+ \mathcal E(\mu)=2\min_b\int_{-1}^1 (H(u)-b)^2\dd u.
+ \label{eq:cdf}
+\end{equation}
+Indeed the kernel after weighting is $1-uv-|u-v|$, twice the inner product of the two centered step functions.
+
+\subsection{Lower and upper bounds at fixed budgets}
+Take $w_0=w_*$. The first variation in Eq.~\eqref{eq:row} is nonnegative. From Ref.~\cite{base}, $D_{w_*}+\lambda_*h\ge C_*$ with equality on the support, $\lambda_*m\le C_*\le1$, and the density of $w_*$ is bounded by $4\lambda_*\ee^x\cosh^2t/x$. Take $h(t_0)=2m$. On $[-\tanh t_0,\tanh t_0]$ the continuous part of the transformed $\mu_i-\mu_0$ has mass at least $x/2$ by Markov's inequality, and density at most
+\[
+ M=2\ee^x\cosh^4(t_0)/m .
+\]
+The $d_i$ neighbors and the origin leave at most $d_i+2$ open pieces. On one piece with continuous mass $p$, $0\le H'\le M$, so
+\[
+ \int(H-b)^2\dd u\ge M^{-1}\int(H-b)^2H'\dd u\ge p^3/(12M).
+\]
+Sum the cubes, use Eq.~\eqref{eq:cdf} and apply Jensen to the jointly convex function $(1+r)^{-1}y^{-2}$. This proves
+\begin{equation}
+ B-B_*\ge\frac{\ee^{-2x}x^3}
+ {96(1+x)M(2+\sum_i\pi_i d_i)^2}.
+ \label{eq:degree}
+\end{equation}
+In particular $d_i\le N-1$ for a simple graph. No bound on the fastest escape is needed.
+
+For the reverse estimate split an interval containing the support of $w_*$ within $(0,\infty)$ into $n$ equal bins. Retain the mass of each nonempty bin at its mean cost in the $h$ coordinate, giving $w_n$. On this interval $D_{w_*}$ has Lipschitz derivative. To see this, its factor after removing $s(t)$ is $\ee^{-|\cdot|}$ convolved with
+\begin{equation}
+ Q_w=\ee^{-x}\sum_{k\ge0}\frac{x^k}{k!}
+ \left[\int s(t)\frac{\delta_t+\delta_{-t}}2\,\dd w(t)\right]^{*k}
+\end{equation}
+at $w=w_*$. The only atom is at zero and the remaining density is bounded. The second distributional derivative of the kernel is the kernel minus twice a point mass. The same regularity holds after changing to $h$. Hence the integrated first variation is $O(n^{-2})$. In Eq.~\eqref{eq:cdf} the difference of cumulative functions for the two reference rows is $O(n^{-1})$ since each bin has matched mass $O(n^{-1})$. Taylor's upper remainder for $B_x$ costs at most half this kernel energy. Use $n=\lfloor(N-1)/2\rfloor$ in the displacement construction. This proves the claimed order.
+
+If parallel channels are resolved, two states suffice to approach $B_*$. For each strength give two channels opposite biases with rates $xw_j(1\pm\tanh t_j)/2$ at one end and the swapped rates at the other. Masses are equal and every jump has the independent law. A cap $d$ on the number of channels per state restores the order $d^{-2}$ by Eq.~\eqref{eq:degree} and $n=\lfloor d/2\rfloor$.
+
+\subsection{A chord can outperform independent jumps}
+Let $A_n$ now denote the infimum of $B_x(w)$ on laws with at most $n$ strengths at the given budgets. We claim
+\begin{equation}
+ B_{2n+2}<A_n,\qquad A_{n+1}<A_n .
+ \label{eq:chord}
+\end{equation}
+A minimizer exists by first allowing mean cost at most $m$. This gives tightness and weak closure. The objective is weakly continuous. Any slack can be spent by scaling all strengths up, strictly improving accuracy on the one-jump event and weakly improving it on all others, since a weaker binary sign can be simulated by a random reversal of a stronger one. An all-zero law is suboptimal.
+
+For given labels and independent fair signs, the independent overlap can also be obtained by averaging
+\begin{equation}
+ \exp\!\left(-\left|\sum_l \sigma_l t_{i_l}\right|\right)
+ \prod_l s(t_{i_l})
+ \label{eq:wordrep}
+\end{equation}
+over Poisson counts, labels and signs. An optimal law has no zero strength. Vary such a strength through zero, temporarily allowing signed strengths, and compensate the mean at a positive strength to second order. At any tie the right derivative minus the left is nonpositive by Eq.~\eqref{eq:wordrep}, strictly negative if the signed sum changes to first order. The one-jump event at zero makes the total derivative jump strictly down, impossible at a minimum. The derivative exchange follows from a bound proportional to the jump count. In the same way no nonzero integer linear combination of optimal strengths can vanish. The coefficient vector of such a relation has mixed signs and cannot be parallel to the positive gradient of the cost at fixed weights. A cost-preserving path then breaks a positive-probability tie to first order.
+
+Choose an atom $t_1$ of the optimal $w$ and move a mass $\eps$ to $t$, scaling the old locations to $\lambda(\eps)t_i$ to preserve mean cost. At $\eps=0$,
+\[
+ \lambda'(0)=-\frac{h(t)-h(t_1)}{\sum_i w_i t_i h'(t_i)}.
+\]
+Write $\mathcal H(\lambda)$ for the overlap when all locations are scaled together. It is differentiable by Eq.~\eqref{eq:wordrep}. First scale the law, then transfer the mass. The second operation perturbs the Fourier transform uniformly by at most $2\eps$. Thus the coefficient of $\eps$ in the overlap change is
+\[
+ x[D_w(t)-D_w(t_1)]+\mathcal H'(1)\lambda'(0).
+\]
+It vanishes at $t_1$ with a strictly downward jump of $-2xs(t_1)Q_w(\{t_1\})$ in its derivative with respect to $t$. The one-jump term gives positive mass. Some fixed nearby $t$ therefore has negative coefficient. This proves strict improvement on allowing one more strength, and shows that all $n$ positions were used.
+
+On $2n+2$ states use displacements $1,\ldots,n$ for the original labels with the adjusted weights, distributing net flows uniformly within each displacement. Connect two antipodal vertices by one new chord with positive net flow $j=x\eps\tanh t$. Along the $n+1$ unit steps from its end back to its start add $j$ per step, then subtract $j/2$ on every unit step. This balances the current and preserves the total in each class. All old net flows stay positive for small $\eps$. Split each net flow $J_e$ into $J_e(\coth t_e\pm1)/2$ at its prescribed strength. Take masses equal to outgoing flows divided by $x$. Then the exit rates all equal $x$. At each of the common phases $\ee^{\pm\ii q\lambda t_i}$ the row coefficients differ from their mean by $O(\eps)$, and the chord coefficients are themselves $O(\eps)$. With $c=\langle\one,A_q\one\rangle_\pi$, the upper spectral remainder is at most $\|(A_q-c)\one\|^2_\pi/2=O(\eps^2)$ uniformly in $q$. The linear gain dominates, proving Eq.~\eqref{eq:chord}. For $n=1$ this is a four-cycle with just one diagonal.
+
+
+\section{The short-time design problem}
+Fix $m$ and let $x\downarrow0$. Write $d=\tanh v+vs(v)^2$, $b=d^2/2$, $c_m=s(v)^2d/48$. Reference~\cite{base} gives $\homB-B_*=c_m x^3+O_m(x^4)$ and the optimal law of $(h(t)-m)/x$ converges to the uniform law on $[-b,b]$. The next result allows every edge to have its own strength.
+
+\begin{theorem}\label{thm:short}
+For fixed $N\ge3$,
+\[
+ \homB-B_N=c_m R_Nx^3+o(x^3)
+\]
+where $R_N$ depends only on $N$. In particular,
+\begin{align}
+ R_{2n+1}&=1-1/n^2,\nonumber\\
+ R_4&=0.312577347322122466\ldots,\nonumber\\
+ R_{2n+1}&\le R_{2n+2}\le1-\tfrac12(n^{-2}+(n+1)^{-2}).
+\end{align}
+At an odd budget an optimal leading graph is a regular tournament. The edges of each common leading strength offset are disjoint directed cycles covering every vertex.
+\end{theorem}
+
+\subsection{A finite maximization}
+Orient a simple graph on at most $N$ vertices. Give the edges nonnegative weights $w_e$ totaling one with equal incoming and outgoing weights $p_i$ at each vertex. Drop zero weights. At each vertex consider the incoming and outgoing lists separately. To each unordered pair of distinct edges in the same list assign $a_{ef}=w_ew_f/p_i$ and an antisymmetric choice $\epsilon_{ef}=-\epsilon_{fe}=\pm1$. Put $d_e=\sum_f\epsilon_{ef}a_{ef}$. Then
+\begin{equation}
+ R_N=\max\frac34\sum_e d_e^2/w_e ,
+ \label{eq:finite}
+\end{equation}
+over the graphs, balanced weights and signs. Compactness holds by continuous extension to zero weights since $|d_e|\le 2w_e$ and each $a_{ef}\le p_i$. A disconnected support gives a weighted average of its components, so we can construct the lower error using a connected support.
+
+To prove Eq.~\eqref{eq:finite}, apply Eq.~\eqref{eq:row} at $w_*$. In the coordinate $u=\tanh t$, after multiplying by $\cosh t$, the row difference becomes
+\begin{align}
+ &(r_i-x)\delta_0-\frac x2\sum_{e\sim i}(w_e/\pi_i)\delta_{u_{ie}}
+ \nonumber\\
+ &\qquad+\frac x2\int(\delta_u+\delta_{-u})\,\dd w_* ,
+ \label{eq:shortrow}
+\end{align}
+where $u_{ie}$ is signed from $i$, and the actual edge weights at positive $x$ are traffic fractions. Write $H_i$ for the cumulative function. Then
+\begin{equation}
+ B-B_*\ge\ee^{-2x}\sum_i\frac{\pi_i}{1+r_i}
+     \min_C\int_{-1}^1(H_i-C)^2\,\dd u.
+ \label{eq:shortlow}
+\end{equation}
+Consider a near minimizing sequence with $B\le\homB+o(x^3)$. Pass to a subsequence with fixed oriented graph and convergent masses and traffic fractions. We recall why positive limiting edges have $h(t_e)=m+O(x)$. Put $U(z)=\tanh(h^{-1}(z))$, and let $\ell$ be the mean gap below its tangent at $m$. The independent overlap estimate of Ref.~\cite{base} gives $x\ell\le C_m x^2\sqrt{\ell}+o(x^3)$. Indeed the one-jump loss is $x\ell$ after removing the common Poisson factor, and replacing one observation costs at most a constant times $|U(z)-U(m)|$ in the conditional overlap. Its mean is $O(\sqrt\ell)$ by the quadratic tangent gap locally and boundedness elsewhere. Hence $\ell=O(x^2)$.
+
+At a positive limiting vertex mass, $r_i=O(x)$ and $H_i/x$ tends to a constant in centered squared norm by Eq.~\eqref{eq:shortlow}. Taking a distributional derivative inside $(-1,1)$ shows that the limiting incoming and outgoing weights each equal the limiting vertex mass $p_i$. The outgoing and incoming sums already exhaust the total weight, so no edge of positive limiting weight touches a zero-mass vertex. The centering constants divided by $x$ tend to zero, as seen on an outer interval away from the limiting atoms. This argument allows exceptional states with unbounded rates.
+
+Let $\alpha=s(v)^2/(2d)$, $L_0=2b\alpha=24c_m$. Magnify the two windows
+\[
+ u=\pm[\tanh v+xL_0(p-1/2)],\qquad 0<p<1.
+\]
+The reference distribution is asymptotically uniform in each rescaled window. Take the limiting edge positions $q_e$ along a subsequence, clipping to $[0,1]$ without changing the interior cumulative functions. For each list $\mathcal L$ at $i$ define
+\[
+ I_{\mathcal L}=\int_0^1
+ \left[p-\sum_{e\in\mathcal L}(w_e/p_i)\mathbf1_{\{q_e\le p\}}\right]^2\dd p .
+\]
+Restrict Eq.~\eqref{eq:shortlow} to the windows and take lower limits. The negative half gives the reflected cumulative error with the same square. Thus
+\begin{equation}
+ \liminf\frac{B-B_*}{c_mx^3}\ge
+ 6\sum_i p_i(I_{\rm in}+I_{\rm out}).
+ \label{eq:lists}
+\end{equation}
+For $y_e=q_e-1/2$ the right side is
+\[
+ 1+12\sum_e w_e y_e^2-6\sum_{\{e,f\}}a_{ef}|y_e-y_f|.
+\]
+Maximize the saving jointly over signs and positions. Completing the square gives $y_e=d_e/(4w_e)$ and Eq.~\eqref{eq:finite}. These positions have $|y_e|<1/2$ and $\sum w_e y_e=0$.
+
+\subsection{Realization and rigidity}
+Given a maximizing support take $z_e=m+2bx y_e+c(x)$ and
+\[
+ w_e(x)=\frac{w_e/U(z_e)}{\sum_f w_f/U(z_f)} .
+\]
+Impose $\sum w_e(x)z_e=m$. The derivative with respect to $c$ at zero is one and the first-order displacement averages to zero, so $c(x)=O(x^2)$. Use flows $x w_e(x)(1\pm U(z_e))/2$. The net flows are proportional to the original balanced weights. With masses $\sum_{e\sim i}w_e(x)/2$ all exits are $x$.
+
+For sufficiently small $x$, Ref.~\cite{base} proves that the reference support is a single interval within $m+O(x)$ in cost. Weak convergence to the uniform law puts all fixed interior offsets inside that support. The first variation thus vanishes. Both $A_q$ and $c$ lie between zero and $2x$ in the spectral comparison. The remainder lies between $\ee^{-2x}/2$ and $1/2$ times the squared deviation. Outside the two $O(x)$ windows covering the full support, the cumulative mismatch is $O(x^2)$, with a centering correction of squared order $O(x^4)$. In the magnified windows dominated convergence gives Eq.~\eqref{eq:lists} with equality. This proves attainability of the coefficient.
+
+For a list of $k$ positive weights $\gamma_e=w_e/p_i$, the minimum over positions alone is $\sum\gamma_e^3/12\ge1/(12k^2)$. Place each step midway between the cumulative levels it connects. The sum of the two list sizes is at most $N-1$. Balancing them gives the stated bounds. At $N=2n+1$, uniform weights and equal quantile cells on a ring with $n$ displacements attain equality. Equality forces each vertex to use every neighbor, with $n$ incoming and $n$ outgoing edges, equal weights in each list and one incident edge of each offset in each direction. This proves the cycle decomposition.
+
+\subsection{The even case with four vertices}
+A positive balanced support on four active vertices extends to the unique tournament without a source or sink up to relabeling. Take $12,13,23,24,34,41$ in that order. The balanced weights are proportional to
+\[
+ (1+v_1,u_1,1,v_1,1+u_1,1+u_1+v_1).
+\]
+A zero on edge $23$ is included by a limit. The first five edges form a path in the list-pair relation. Alternating signs maximize all $|d_e|$ simultaneously. Write $s_1=u_1+v_1$, $p=u_1v_1$. The result of Eq.~\eqref{eq:finite} is
+\[
+ \frac{3[2p^2+(9s_1+14)p+2s_1^2+4s_1]}
+ {4(1+s_1+p)(s_1+1)(3s_1+4)} .
+\]
+It increases in $p$ at fixed $s_1$, forcing $u_1=v_1=t$. It remains to maximize
+\[
+ \frac{3t(t^3+9t^2+11t+4)}{4(t+1)^2(2t+1)(3t+2)} .
+\]
+The derivative has the opposite sign to $35t^5+53t^4-3t^3-51t^2-36t-8$, with one positive zero at $t=1.037899160028824\ldots$. Rational isolation gives the coefficient in Theorem~\ref{thm:short}. At $t=1$ it would be only $5/16$.
+
+
+\section{A sharp comparison at finite duration}
+Reference~\cite{base} gives $\homB/2<B_*<\homB$ and proves that the ratio approaches $2/\mathrm e$ when one first lets $x\to\infty$ at fixed $v$ and then $v\to\infty$. We show that the latter constant applies throughout the positive quadrant. The argument combines a convexity test with a relative entropy estimate. A half-step subtraction in Fourier space allows us to satisfy both tests.
+
+\subsection{A tilted test density}
+Let $g(q)=1/[\pi(1+q^2)]$, $g_2(q)=2/[\pi(1+q^2)^2]$. Put $a=v/2$, $z=xs(v)$, $r=\ee^{-v}$, $D=1-\log2$. Normalize the following two densities by $Z$ and $Z_c$, respectively, to obtain $p$ and $p_c$.
+\begin{align}
+ &g(q)\ee^{z\cos(qv)},\nonumber\\
+ &g_2(q)\ee^{z\cos(qv)}[1-c\cos(qa)],\qquad 0\le c<1.
+\end{align}
+Set $W=(g_2/g)[1-c\cos(qa)]$. Jensen under $p_c$ and $\log y\ge 1-1/y$ at $y=Z_c/Z$ give
+\begin{align}
+ \log\frac{B_x(w)}{\homB}&\ge x\int p_c(\phi_w-\phi_{\delta_v})\,\dd q
+       -D_{\rm KL}(p_c\Vert p),\nonumber\\
+ D_{\rm KL}(p_c\Vert p)&\le D+E/Z_c,\label{eq:KL}\\
+ E&=\int g\ee^{z\cos(qv)}
+   [W\log W-(1+D)W+1]\,\dd q.\nonumber
+\end{align}
+We will ensure convexity in $h(t)$ of $s(t)\int p_c(q)\cos(qt)\dd q$ so that the first integral in Eq.~\eqref{eq:KL} is nonnegative, while $E<0$.
+
+Write $I_j=I_j(z)$ for the modified Bessel functions. Their Fourier series gives
+\begin{equation}
+ \ee^{z\cos(qv)}=\sum_{n\ge0}(I_n-I_{n+1})
+             \sum_{j=-n}^{n}\ee^{\ii jqv}.
+ \label{eq:bessel}
+\end{equation}
+Here $I_n>I_{n+1}>0$ for $n\ge0$. The integral representation of $I_n$ with weight $\ee^{zu}(1-u^2)^{n-1/2}$ on $[-1,1]$ and integration by parts give $I_{n+1}/I_n$ as its mean of $u$. The sum of absolute coefficients in Eq.~\eqref{eq:bessel} is $\ee^z$.
+
+\subsection{How far can one subtract a half step?}
+Let $G_2(b)=(1+|b|)\ee^{-|b|}$ be the Fourier transform of $g_2$. Set $H(t)=t\tanh t$, $K_t(b)=[H(t)\cosh b-b\sinh b]_+$. Twice differentiating the smoothed comparison in Ref.~\cite{base} yields
+\begin{align}
+ \frac{\dd^2}{\dd h^2}\left\{s(t)\frac{G_2(t-b)+G_2(t+b)}2\right\}
+ =\frac{s(t)^2 K_t(b)}{2[\tanh t+t s(t)^2]^3}.
+\end{align}
+For each inner sum of Eq.~\eqref{eq:bessel} it therefore suffices to show
+\begin{equation}
+ \sum_{|j|\le n}\left[K_t(jv)-\tfrac c2\{K_t(jv-a)+K_t(jv+a)\}\right]\ge0.
+ \label{eq:halfstep}
+\end{equation}
+On $kv\le t\le(k+1)v$ the left side is concave in $H(t)$ because the positive terms are affine there. Check the endpoints $t=kv$. For $k=0$ it vanishes. For $|j|<k$ the summand equals
+\[
+ (1-c\cosh a)K_t(jv)+ca\sinh a\cosh(jv).
+\]
+If $n\ge k$, include the boundary terms at $\pm k$ and sum the hyperbolic cosines to obtain
+\[
+ (1-c\cosh a)\sum_{|j|<k}K_t(jv)-ct\sinh a/\cosh t .
+\]
+Retaining only $j=0$ in the positive sum is sufficient when $(1-c\cosh a)\sinh v\ge c\sinh a$. The case $n=k=1$ is sharp for this test. Thus all groups are convex if
+\begin{equation}
+ 0\le c\le[\cosh a+1/(2\cosh a)]^{-1}.
+ \label{eq:cmax}
+\end{equation}
+Each group is continuous at $t=0$ and the positive sum preserves convexity.
+
+\subsection{A logarithmic Fourier transform}
+Define $L$ for $b\ge0$ by
+\begin{equation}
+ \ee^{-b}L(b)=\int g_2[\log(g_2/g)-D]\cos(qb)\,\dd q .
+\end{equation}
+For a variable $Y$ of density $4y\ee^{-2y}$ on the positive axis,
+\begin{align}
+ L(0)&=L'(0)=0,\qquad L''(b)=\E (b+Y)^{-1},\nonumber\\
+ J(b)&=L(b)/b=\E j(b/Y),\nonumber\\
+ j(u)&=\int_0^1\log(1+pu)\,\dd p=(1+1/u)\log(1+u)-1.
+ \label{eq:log}
+\end{align}
+To verify, the difference of two independent gamma variables of shape $\alpha$ and unit rate has characteristic function $(1+q^2)^{-\alpha}$. The Fourier transform of $2(1+q^2)^{-\alpha}/\pi$ times $\ee^b$ is therefore
+\[
+ \frac4{\Gamma(\alpha)^2}
+ \int_0^\infty\ee^{-2y}y^{\alpha-1}(y+b)^{\alpha-1}\dd y .
+\]
+Differentiate at $\alpha=2$ and add $(\log2-D)(1+b)$ to get $L$. Two derivatives in $b$ retain just the second derivative of $(y+b)\log(y+b)$. The initial values follow by evenness and $\int g_2\log(g_2/g)=D$, obtained from the beta integral. Integration proves Eq.~\eqref{eq:log}. Hence $J$ is nonnegative, increasing and concave.
+
+For $c=0$ the relative entropy at $z=0$ equals $D$. Its right derivative in $z$ is $\ee^{-v}[L(v)-v]$. At $v=4$, Jensen gives $J(4)\ge j(4)>1$, so this uncorrected test alone loses the desired constant for small positive $z$.
+
+Define
+\[
+ U(b)=\tfrac12[j((2+\sqrt2)b)+j((2-\sqrt2)b)] .
+\]
+For $T\ge a$ and $0\le d\le1$ we have
+\begin{align}
+ j(b)&\le J(b)\le U(b),\nonumber\\
+ J(T)-dJ(a)&\le U(T)-dU(a).
+ \label{eq:quadrature}
+\end{align}
+The lower bound uses $\E Y=1$ in $L''$. For the other bounds, let $Y_0$ be exponential of rate two. Then $L''(b)=2-2b\E(b+Y_0)^{-1}$. With $y_\pm=1\pm1/\sqrt2$, quadrature at these two points with weights $1/(4y_\pm)$ matches the four moments $1,1/2,1/2,3/4$. The error of cubic Hermite interpolation of $(b+y)^{-1}$ at both points is exactly
+\[
+ \frac{(y-y_-)^2(y-y_+)^2}{(b+y)(b+y_-)^2(b+y_+)^2}\ge0 .
+\]
+Thus $L''(b)\le\frac12\sum_\pm(b+y_\pm)^{-1}=(bU(b))''$. The convex function $bU(b)-L(b)$ has value and slope zero at the origin. Its ratio to $b$ is increasing, giving Eq.~\eqref{eq:quadrature}.
+
+\subsection{Controlling all movie lengths at once}
+For $v<3/2$ take $c=0$. Otherwise choose
+\begin{equation}
+ f=c\cosh a=\min\{v^2/14,[1+2r/(1+r)^2]^{-1}\}.
+\end{equation}
+This obeys Eq.~\eqref{eq:cmax}. In either case put $f=c\cosh a$ and
+\begin{align}
+ T&=v\frac{1+r}{1-r},\quad d=\frac{f(1-r)^2}{1+r},\quad M=\frac{2rv}{(1-r)^2},\nonumber\\
+ C&=\left(1+\frac{c}{3(1-c)}\right)
+        \frac{f^2(1-r^2+2vr)}{v(1+r)^2}.
+\end{align}
+Expand $E=\sum_n(I_n-I_{n+1})E_n$ by Eq.~\eqref{eq:bessel}. Write $u=c\cos(qa)$. The constant term in $u$ contributes
+\[
+ 2\sum_{j=1}^n r^j[L(jv)-jv]\le M\max\{0,J(T)-1\}.
+\]
+Indeed the mean of $jv$ under weights $jr^j$ up to $n$ is at most the untruncated mean $T$. Apply concavity and monotonicity of $J$. The linear term is $-u g_2[\log(g_2/g)-D]$ before the inner sum. All contributions are nonpositive. For $n\ge1$ the four occurrences of distance $a$ alone give at most $-2c\ee^{-a}L(a)=-MdJ(a)$. For $n=0$ there are only two.
+
+The remainder is $g_2\sum_{k\ge2}u^k/[k(k-1)]$. The inner sum in Eq.~\eqref{eq:bessel} may change sign, so one cannot simply bound the remainder pointwise. Instead, every power of the cosine has nonnegative Fourier coefficients summing to one, and for every shift $b$,
+\begin{align}
+ \sum_{|j|\le n}G_2(jv+b)&\le\sum_{j\in\mathbb Z}G_2(jv+b)
+ \le\sum_{j\in\mathbb Z}G_2(jv)\nonumber\\
+ &=\frac{1-r^2+2vr}{(1-r)^2}.
+\end{align}
+The second inequality follows from the nonnegative Fourier coefficients of the periodization. Summing the series with upper bound $(c^2/2)[1+c/(3(1-c))]$ gives at most $MC$. For $n=0$ use $|\cos|^k\le\cos^2$ and the integral $(1+G_2(v))/2$ to obtain at most $MC/2$.
+
+Set $\delta=1/400$. For $v\ge3/2$ the two scalar checks
+\begin{equation}
+ A=dj(a)-C\ge\delta,\qquad F=1+dU(a)-U(T)-C\ge\delta
+ \label{eq:two}
+\end{equation}
+give $E_0\le-M\delta/2$ and $E_n\le-M\delta$ for $n\ge1$ by Eq.~\eqref{eq:quadrature}. For $v<3/2$, $T<12/5$ and $U(12/5)<1-\delta$, whence $E_0=0$ and $E_n\le-2rv\delta$ for $n\ge1$ using just the first weight after applying Jensen.
+
+Finally $Z_c\le I_0\sum_j G_2(jv)$ since the subtracted terms are nonnegative. Setting $\rho=I_1/I_0$, Eq.~\eqref{eq:KL} gives the explicit improvement
+\begin{align}
+ \log\frac{B_*}{\homB}&\ge -D+\frac{\delta rv}{1-r^2+2vr}\,\mathcal R,\nonumber\\
+ \mathcal R&=
+ \begin{cases}
+ 2(1-r)^2\rho,&v<3/2,\\
+ 1+\rho,&v\ge3/2 .
+ \end{cases}
+ \label{eq:ratio}
+\end{align}
+Since $z>0$, the correction is strictly positive. Reference~\cite{base} establishes the opposite strict comparison $B_*<\homB$ and sharpness by the iterated long-time limit. Alternatively the former follows from Eq.~\eqref{eq:strict} and the triangle result.
+
+\subsection{Enclosing the two scalar residuals}
+For $v\ge6$, $r<1/400$, $vr<6/400$, $c<1/10$ and $1-d\le5r$. Thus $C\le(28/27)(103/100)/6<0.18$, while $j(3)>4/5$. The inequalities $tj'(t)\le1$ and $j(t)\le t/2$ give
+\[
+ U(T)-dU(a)\le\log2+3r+5vr/2<0.745 .
+\]
+This proves Eq.~\eqref{eq:two} in the tail.
+
+On $3/2\le v\le6$ two rational enclosures give the lower bounds in Table~\ref{tab:proof}. On a cell $[l,b]$ bracket $r$ and $f$ by $r_\pm,f_\pm$ using monotonicity. Take $c_+=f_+\sech(l/2)$ and
+\begin{align}
+ d_-&=f_-(1-r_+)^2/(1+r_+),\nonumber\\
+ C_+&=\left(1+\frac{c_+}{3(1-c_+)}\right)
+ \frac{f_+^2(1-r_-^2+2br_+)}{l(1+r_-)^2}.
+\end{align}
+Substitute $d_-,C_+,a=l/2,T=b\coth(b/2)$ in the residuals. The first program bounds exponentials by a degree-110 Taylor polynomial and geometric tail, and reduces logarithm arguments to $y\in[1,2]$. It sums 14 terms of $2\operatorname{artanh}u$, $u=(y-1)/(y+1)$, with tail at most $2u^{29}/[29(1-u^2)]$. The second program works before rescaling the residuals by $(1-r)^2/v$. It steps from the alternating series for $\ee^{-1/400}$ and bounds $\log(1+u)$ by integrating $u/(1+tu)$ with $n=96$ midpoints on $[0,1]$. The convexity error lies between zero and
+\[
+ \sum_{k=0}^{n-1}\frac{u^3}{12(n+ku)^3}
+ \le\frac{u^3}{12n^3}+\frac{u^2}{24n^2}.
+\]
+Both programs also verify $1-U(12/5)>\delta$. The tests cover closed intervals, including the switch in $f$.
+
+\begin{table}[b]
+\caption{Lower enclosures on the entire intermediate interval in Eq.~\eqref{eq:two}. Each row separately suffices.}
+\label{tab:proof}
+\begin{ruledtabular}
+\begin{tabular}{lrrr}
+Method&Cells&$A$&$F$\\
+\hline
+Power series&576&0.004195718&0.007710319\\
+Midpoint bounds&900&0.004378982&0.007645963
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+
+\section{Experiments with verifiable state counts}
+All numbers in this section use $m=2\tanh1$. At $x=1/2$ the unrestricted error lies between $0.3486993167912363$ and $0.3486993332146823$. The optimal three-state probability is $0.3490132063671861$ to the digits shown. The four-state infimum lies in
+\[
+ [0.3488090504114169,\ 0.34891567449911150].
+\]
+The upper endpoint uses the six-edge family of Theorem~\ref{thm:short} with $t=1$ and the recorded finite-duration offsets. The exact short-time optimum $t=1.037899\ldots$ in that parametrization gives a slightly larger error at this duration. This reversal is one reason to compare actual graphs at finite $x$.
+
+Use a five-state ring with displacements one and two, strengths $t_1=120/128$, $t_2=135/128$ and weight $[h(t_2)-m]/[h(t_2)-h(t_1)]$ on displacement one. Its error is at most $0.348777686910206$. Thus an excess tolerance of $10^{-4}$ requires exactly five states, and $1/4000$ requires exactly four. Figure~\ref{fig:split} reports the same comparison. At $x=1/8$ and $1/32$, respectively, the minimum numbers for excess tolerances $10^{-6}$ and $10^{-8}$ are seven and nine. At $x=4$ the reference five-state example in Ref.~\cite{base} gives $0.0532700050$. Replacing its two strengths by $849/1024$ and $1147/1024$ and repairing the mean cost gives $0.0528841196$. The latter is an achieved upper bound. Its optimality remains open.
+
+\subsection{Lower bounds for arbitrary graphs}
+The quantitative tests strengthen Eq.~\eqref{eq:row}. Take an upper bound $C$ on $x(1+\int s\,\dd w_0)$, so that $c\le C$. For $f(u)=u^2/(\ee^{-u}-1+u)$ continued by $f(0)=2$,
+\begin{align}
+ \frac{\ee^{-c}}{f(\lambda-c)}
+ &=\int_0^1 (1-t)\ee^{-(1-t)c-t\lambda}\dd t\nonumber\\
+ &\ge \frac{\ee^{-C}}{f(\lambda-C)}
+ \ge\frac{\ee^{-C}}{\alpha(C)+\lambda},
+ \label{eq:coeff}
+\end{align}
+where $\alpha(C)=C^2/(\ee^C-1-C)$. The last step uses $f'\le1$, equivalent to $2|\sinh(u/2)|\ge|u|$. Bounding the entire Taylor coefficient is essential. The denominator alone changes in the opposite direction.
+
+Choose a reference $w_0$ on a lattice of spacing $1/n$. For $\ell>0$ the supporting lower bound is
+\begin{align}
+ B_{\rm base}&=B_x(w_0)-x\int D_{w_0}\,\dd w_0\nonumber\\
+ &\quad+x\inf_{t\ge0}[D_{w_0}(t)+\ell(h(t)-m)].
+\end{align}
+Between knots $D_{w_0}$ is affine in $u=\tanh t$. As $\dd^2h/\dd u^2=4\cosh^4t$, its chord error at relative position $p$ is bounded by $4p(1-p)\ee^{4/n}/(2n^2)$. Minimize the resulting quadratic lower bound cell by cell through $t=3$, then use $D_{w_0}\ge0$ outside.
+
+The signed row in Eq.~\eqref{eq:shortrow} with reference $w_0$ has total mass zero and first moment zero by flow balance. Thus its cumulative function has mean zero, and the best centering constant is zero. Each half-axis has a step target given by the reference cumulative distribution on $[0,1]$. Let $e(k)$ be its least integrated squared error with $k$ cuts and final level fixed at one. An optimal assignment of target plateaus to fitted levels can place all cuts at knots. For given levels assign each plateau to the nearest level in order, retaining the final level for the outer plateau. Refit interior levels by their weighted means. This gives a dynamic program over the last block boundary. Separating the halves and allowing an independent cut at the origin relaxes the rows. With Eq.~\eqref{eq:coeff} and Jensen in the exit rate we obtain
+\begin{align}
+ B_N\ge B_{\rm base}
+  +\frac{\ee^{-C}x^2}{2(\alpha(C)+2x)}
+   \min_{j+k=N-1}\{e(j)+e(k)\}.
+\end{align}
+No common jump law or Poisson clock is imposed on the graphs in this estimate.
+
+\subsection{Upper bounds and reproducibility}
+Upper bounds use actual stationary flows and the forward probability of negative entropy plus half the probability of a tie. For a displacement ring the mean cost is repaired by transferring a bounded amount of mass between its extreme strengths. Rate and convolution coefficients are rounded down on a fixed-point lattice. Missing probability, including all discarded terms, goes into the upper bound. The four-state computations also bracket the shift restoring the cost and retain any ambiguous sign mass. Thus both the unrestricted reference interval and the graph estimates have outward error allowances.
+
+The accompanying directory contains the two rational checks of Eq.~\eqref{eq:two}, the coefficients of Eq.~\eqref{eq:coeff}, interval arithmetic, graph parameters and numerical tables. Run \texttt{python -B replay.py} with standard CPython and assertions enabled. This also checks the eight split experiments on a triangle and on a triangle with a leaf. In three stronger perturbations a rule using only the selected pair of ties lost accuracy, whereas the full decision rule improved in all eight. The proof requires a sufficiently small perturbation. An optional NumPy check compares forward-path uniformization with the exact folded spectral formula for eight cycles with or without trees. It serves only as a diagnostic.
+
+\section{Discussion}
+Finite-state optimization measures the resources needed to resolve ties. On three states the cyclic structure prevents a gain. A fourth state can encode which copy of a vertex was visited. The same mechanism gives a strict gain at every subsequent state count, even though the typical gain may be far larger than the uniform guarantee in Eq.~\eqref{eq:strict}. The row estimate separates the effect of the number of accessible neighbors from that of the total edge count.
+
+Several questions remain. The two-sided order at large $N$ leaves its leading constant undetermined. At fixed positive duration, the exact optimum for a general graph with $N\ge4$ remains open. For unequal lengths on longer single cycles, the two extreme eigenvalues in Eq.~\eqref{eq:extremes} leave intermediate partial sums to be controlled. Finally, changing the prior moves the decision away from zero entropy and may remove the tie mechanism entirely.
+
+\begin{thebibliography}{99}
+\bibitem{base}
+\href{https://github.com/ZerooVector/ai-research-assets/tree/fd620a97942b077f5ec8d350468e3c3366262b88}{Project research draft 16},
+\emph{Information and accuracy favor different Markov networks for detecting the arrow of time}, source file optimal\_jumps.tex at revision fd620a9 (2026).
+\bibitem{roldan}
+\'E. Rold\'an, I. Neri, M. D\"orpinghaus, H. Meyr, and F. J\"ulicher,
+\href{https://doi.org/10.1103/PhysRevLett.115.250602}{Phys. Rev. Lett. \textbf{115}, 250602 (2015)}.
+\bibitem{cycle}
+P. Pietzonka, A. C. Barato, and U. Seifert,
+\href{https://arxiv.org/abs/1605.07542}{Affinity- and topology-dependent bound on current fluctuations}, arXiv:1605.07542 (2016).
+\bibitem{finite}
+P. Pietzonka, F. Ritort, and U. Seifert,
+\href{https://doi.org/10.1103/PhysRevE.96.012101}{Phys. Rev. E \textbf{96}, 012101 (2017)}.
+\end{thebibliography}
+\end{document}
