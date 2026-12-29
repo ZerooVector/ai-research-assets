@@ -107,7 +107,14 @@ def log_bounds(x):
     p = x.numerator.bit_length()-x.denominator.bit_length()
     if x < 2**p:
         p -= 1
-    a, b = log_unit(x/2**p)
+    mantissa = x/2**p
+    if mantissa.denominator.bit_length() > 120:
+        # Enclose before powering, so nearly colliding poles stay inexpensive.
+        q = 2**104
+        a = log_unit(F((mantissa*q)//1, q))[0]
+        b = log_unit(F(-((-mantissa*q)//1), q))[1]
+    else:
+        a, b = log_unit(mantissa)
     l, u = log_unit(F(2))
     return a+p*l, b+p*u
 
@@ -132,8 +139,14 @@ def edge_cost(x, y):
 
 
 def cost_pairs(edges):
-    vals = [edge_cost(a, b) for a, b in edges]
-    return [sum(x, F(0))/2 for x in zip(*vals)] if vals else [F(0)]*2
+    scale = 10**32
+    lo = hi = 0
+    for a, b in edges:
+        assert a >= 0 and b >= 0
+        l, u = edge_cost(a, b)
+        lo += (l*scale)//1
+        hi -= (-u*scale)//1
+    return F(lo, 2*scale), F(hi, 2*scale)
 
 
 def verify(T, P, weights, d, g):
