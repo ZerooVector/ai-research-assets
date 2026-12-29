@@ -1,0 +1,1673 @@
+{
+  "figures": [
+    {
+      "a": 1,
+      "b": 1,
+      "no_cycles": 0,
+      "tested": 0,
+      "chains": []
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "no_cycles": 0,
+      "tested": 0,
+      "chains": []
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "no_cycles": 0,
+      "tested": 0,
+      "chains": []
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "no_cycles": 0,
+      "tested": 0,
+      "chains": []
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "no_cycles": 0,
+      "tested": 14,
+      "chains": [
+        {
+          "chain": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "n": 6
+        },
+        {
+          "chain": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "no_cycles": 0,
+      "tested": 0,
+      "chains": []
+    }
+  ],
+  "remaining": [
+    {
+      "x": [
+        1,
+        2,
+        4,
+        3,
+        3,
+        4
+      ],
+      "y": [
+        1,
+        4,
+        4,
+        3,
+        7,
+        7
+      ],
+      "chain": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "future_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          }
+        ]
+      },
+      "past_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          }
+        ]
+      }
+    },
+    {
+      "x": [
+        1,
+        4,
+        6,
+        4,
+        3,
+        7
+      ],
+      "y": [
+        1,
+        2,
+        3,
+        3,
+        4,
+        4
+      ],
+      "chain": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "future_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          }
+        ]
+      },
+      "past_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          }
+        ]
+      }
+    },
+    {
+      "x": [
+        1,
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "y": [
+        0,
+        2,
+        3,
+        4,
+        4,
+        3
+      ],
+      "chain": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "future_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          }
+        ]
+      },
+      "past_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          }
+        ]
+      }
+    },
+    {
+      "x": [
+        1,
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "y": [
+        0,
+        2,
+        4,
+        3,
+        3,
+        4
+      ],
+      "chain": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "future_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          }
+        ]
+      },
+      "past_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          }
+        ]
+      }
+    },
+    {
+      "x": [
+        1,
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "y": [
+        1,
+        4,
+        3,
+        4,
+        4,
+        3
+      ],
+      "chain": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "future_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          }
+        ]
+      },
+      "past_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          }
+        ]
+      }
+    },
+    {
+      "x": [
+        1,
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "y": [
+        1,
+        4,
+        4,
+        3,
+        3,
+        4
+      ],
+      "chain": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "future_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          }
+        ]
+      },
+      "past_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          }
+        ]
+      }
+    },
+    {
+      "x": [
+        1,
+        4,
+        7,
+        4,
+        3,
+        7
+      ],
+      "y": [
+        1,
+        2,
+        3,
+        3,
+        4,
+        4
+      ],
+      "chain": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "future_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          }
+        ]
+      },
+      "past_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          }
+        ]
+      }
+    },
+    {
+      "x": [
+        1,
+        3,
+        4,
+        2,
+        3,
+        4
+      ],
+      "y": [
+        1,
+        4,
+        4,
+        3,
+        7,
+        7
+      ],
+      "chain": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "future_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          }
+        ]
+      },
+      "past_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          }
+        ]
+      }
+    },
+    {
+      "x": [
+        1,
+        3,
+        4,
+        2,
+        3,
+        4
+      ],
+      "y": [
+        1,
+        4,
+        4,
+        3,
+        6,
+        7
+      ],
+      "chain": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "future_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          }
+        ]
+      },
+      "past_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          }
+        ]
+      }
+    },
+    {
+      "x": [
+        1,
+        4,
+        7,
+        4,
+        3,
+        7
+      ],
+      "y": [
+        1,
+        3,
+        2,
+        3,
+        4,
+        4
+      ],
+      "chain": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "future_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 2
+          }
+        ]
+      },
+      "past_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          }
+        ]
+      }
+    },
+    {
+      "x": [
+        0,
+        3,
+        4,
+        2,
+        4,
+        3
+      ],
+      "y": [
+        1,
+        4,
+        4,
+        3,
+        4,
+        3
+      ],
+      "chain": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "future_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          }
+        ]
+      },
+      "past_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          }
+        ]
+      }
+    },
+    {
+      "x": [
+        0,
+        4,
+        3,
+        2,
+        3,
+        4
+      ],
+      "y": [
+        1,
+        4,
+        4,
+        3,
+        4,
+        3
+      ],
+      "chain": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "future_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          }
+        ]
+      },
+      "past_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 0
+          }
+        ]
+      }
+    },
+    {
+      "x": [
+        1,
+        3,
+        4,
+        4,
+        4,
+        3
+      ],
+      "y": [
+        1,
+        4,
+        4,
+        3,
+        4,
+        3
+      ],
+      "chain": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "future_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          }
+        ]
+      },
+      "past_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          }
+        ]
+      }
+    },
+    {
+      "x": [
+        1,
+        4,
+        3,
+        4,
+        3,
+        4
+      ],
+      "y": [
+        1,
+        4,
+        4,
+        3,
+        4,
+        3
+      ],
+      "chain": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "future_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 1,
+            "second": 0
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          }
+        ]
+      },
+      "past_gap": {
+        "k": 0,
+        "failed": [
+          {
+            "mask": 1,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 3,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 5,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          },
+          {
+            "mask": 7,
+            "state": 0,
+            "first": 0,
+            "second": 1
+          }
+        ]
+      }
+    }
+  ],
+  "counts": [
+    [
+      {
+        "a": 1,
+        "b": 1,
+        "alphabet": 2,
+        "pairs": 1,
+        "words": 4,
+        "paths": 1
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "alphabet": 2,
+        "pairs": 1,
+        "words": 4,
+        "paths": 2
+      }
+    ],
+    [
+      {
+        "a": 1,
+        "b": 1,
+        "alphabet": 3,
+        "pairs": 1,
+        "words": 9,
+        "paths": 1
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "alphabet": 3,
+        "pairs": 1,
+        "words": 9,
+        "paths": 2
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "alphabet": 3,
+        "pairs": 1,
+        "words": 9,
+        "paths": 3
+      },
+      {
+        "a": 2,
+        "b": 2,
+        "alphabet": 3,
+        "pairs": 1,
+        "words": 9,
+        "paths": 8
+      },
+      {
+        "a": 1,
+        "b": 4,
+        "alphabet": 3,
+        "pairs": 1,
+        "words": 9,
+        "paths": 4
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "alphabet": 3,
+        "pairs": 2,
+        "words": 81,
+        "paths": 72
+      }
+    ],
+    [
+      {
+        "a": 1,
+        "b": 1,
+        "alphabet": 4,
+        "pairs": 1,
+        "words": 16,
+        "paths": 1
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "alphabet": 4,
+        "pairs": 1,
+        "words": 16,
+        "paths": 2
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "alphabet": 4,
+        "pairs": 1,
+        "words": 16,
+        "paths": 3
+      },
+      {
+        "a": 2,
+        "b": 2,
+        "alphabet": 4,
+        "pairs": 1,
+        "words": 16,
+        "paths": 8
+      },
+      {
+        "a": 1,
+        "b": 4,
+        "alphabet": 4,
+        "pairs": 1,
+        "words": 16,
+        "paths": 4
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "alphabet": 4,
+        "pairs": 1,
+        "words": 16,
+        "paths": 12
+      },
+      {
+        "a": 1,
+        "b": 5,
+        "alphabet": 4,
+        "pairs": 1,
+        "words": 16,
+        "paths": 5
+      },
+      {
+        "a": 2,
+        "b": 4,
+        "alphabet": 4,
+        "pairs": 2,
+        "words": 256,
+        "paths": 128
+      },
+      {
+        "a": 3,
+        "b": 3,
+        "alphabet": 4,
+        "pairs": 2,
+        "words": 256,
+        "paths": 243
+      },
+      {
+        "a": 1,
+        "b": 6,
+        "alphabet": 4,
+        "pairs": 1,
+        "words": 16,
+        "paths": 6
+      },
+      {
+        "a": 2,
+        "b": 5,
+        "alphabet": 4,
+        "pairs": 2,
+        "words": 256,
+        "paths": 200
+      },
+      {
+        "a": 3,
+        "b": 4,
+        "alphabet": 4,
+        "pairs": 4,
+        "words": 65536,
+        "paths": 62208
+      }
+    ],
+    [
+      {
+        "a": 1,
+        "b": 1,
+        "alphabet": 5,
+        "pairs": 1,
+        "words": 25,
+        "paths": 1
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "alphabet": 5,
+        "pairs": 1,
+        "words": 25,
+        "paths": 2
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "alphabet": 5,
+        "pairs": 1,
+        "words": 25,
+        "paths": 3
+      },
+      {
+        "a": 2,
+        "b": 2,
+        "alphabet": 5,
+        "pairs": 1,
+        "words": 25,
+        "paths": 8
+      },
+      {
+        "a": 1,
+        "b": 4,
+        "alphabet": 5,
+        "pairs": 1,
+        "words": 25,
+        "paths": 4
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "alphabet": 5,
+        "pairs": 1,
+        "words": 25,
+        "paths": 12
+      },
+      {
+        "a": 1,
+        "b": 5,
+        "alphabet": 5,
+        "pairs": 1,
+        "words": 25,
+        "paths": 5
+      },
+      {
+        "a": 2,
+        "b": 4,
+        "alphabet": 5,
+        "pairs": 1,
+        "words": 25,
+        "paths": 16
+      },
+      {
+        "a": 3,
+        "b": 3,
+        "alphabet": 5,
+        "pairs": 2,
+        "words": 625,
+        "paths": 243
+      },
+      {
+        "a": 1,
+        "b": 6,
+        "alphabet": 5,
+        "pairs": 1,
+        "words": 25,
+        "paths": 6
+      },
+      {
+        "a": 2,
+        "b": 5,
+        "alphabet": 5,
+        "pairs": 1,
+        "words": 25,
+        "paths": 20
+      },
+      {
+        "a": 3,
+        "b": 4,
+        "alphabet": 5,
+        "pairs": 2,
+        "words": 625,
+        "paths": 432
+      },
+      {
+        "a": 1,
+        "b": 7,
+        "alphabet": 5,
+        "pairs": 1,
+        "words": 25,
+        "paths": 7
+      },
+      {
+        "a": 2,
+        "b": 6,
+        "alphabet": 5,
+        "pairs": 1,
+        "words": 25,
+        "paths": 24
+      },
+      {
+        "a": 3,
+        "b": 5,
+        "alphabet": 5,
+        "pairs": 3,
+        "words": 15625,
+        "paths": 10125
+      },
+      {
+        "a": 4,
+        "b": 4,
+        "alphabet": 5,
+        "pairs": 4,
+        "words": 390625,
+        "paths": 262144
+      },
+      {
+        "a": 1,
+        "b": 8,
+        "alphabet": 5,
+        "pairs": 1,
+        "words": 25,
+        "paths": 8
+      },
+      {
+        "a": 2,
+        "b": 7,
+        "alphabet": 5,
+        "pairs": 2,
+        "words": 625,
+        "paths": 392
+      },
+      {
+        "a": 3,
+        "b": 6,
+        "alphabet": 5,
+        "pairs": 4,
+        "words": 390625,
+        "paths": 314928
+      },
+      {
+        "a": 4,
+        "b": 5,
+        "alphabet": 5,
+        "pairs": 7,
+        "words": 6103515625,
+        "paths": 5120000000
+      }
+    ]
+  ]
+}

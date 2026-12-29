@@ -1,0 +1,63 @@
+[
+  {
+    "a": 1,
+    "b": 1,
+    "total": 1,
+    "rejected": {
+      "full_1": 1
+    }
+  },
+  {
+    "a": 1,
+    "b": 2,
+    "total": 13,
+    "rejected": {
+      "full_1": 13
+    }
+  },
+  {
+    "a": 1,
+    "b": 3,
+    "total": 127,
+    "rejected": {
+      "full_1": 55,
+      "full_2": 72
+    }
+  },
+  {
+    "a": 2,
+    "b": 2,
+    "total": 441,
+    "rejected": {
+      "full_1": 265,
+      "full_2": 152,
+      "full_3": 8,
+      "old_1": 16
+    }
+  },
+  {
+    "a": 1,
+    "b": 4,
+    "total": 1105,
+    "rejected": {
+      "full_1": 193,
+      "full_2": 912
+    }
+  },
+  {
+    "a": 2,
+    "b": 3,
+    "total": 14179,
+    "rejected": {
+      "full_1": 5563,
+      "full_2": 6180,
+      "full_3": 1572,
+      "full_4": 384,
+      "full_5": 24,
+      "full_6": 48,
+      "old_1": 216,
+      "old_2": 96,
+      "two_tests": 96
+    }
+  }
+]
