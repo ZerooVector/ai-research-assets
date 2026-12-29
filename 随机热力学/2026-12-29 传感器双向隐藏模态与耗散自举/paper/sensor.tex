@@ -1,0 +1,600 @@
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,longbibliography,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,bm}
+\usepackage[colorlinks,allcolors=blue,pdftitle={Minimum dissipation of a reversible binary sensor at arbitrary finite state count}]{hyperref}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\At}{\operatorname{artanh}}
+\newcommand{\As}{\operatorname{arsinh}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\gs}{g_{\rm s}}
+\newcommand{\gr}{g_{\rm r}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathrm{d}}
+\newcommand{\fF}{\mathcal F}
+\newcommand{\Ac}{\mathcal A}
+\newcommand{\Bc}{\mathcal B}
+\newcommand{\e}{\varepsilon}
+\newcommand{\Tc}{T_{\rm f}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\theoremtext}[1]{\smallskip\par\noindent\textbf{#1.}\enspace}
+\newcommand{\prf}{\smallskip\par\noindent\textit{Proof.}\enspace}
+\newcommand{\eop}{\unskip\nobreak\hfill\hbox{\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{.68em}\rule{.68em}{0pt}}}\par}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\title{Minimum dissipation of a reversible binary sensor\\
+at arbitrary finite state count}
+
+\begin{abstract}
+A binary sensor can have time-reversible output and still force a positive entropy production rate in every microscopic Markov realization. We determine exactly when extra states lower the cost of the four-state reference sensor. The threshold found previously through seven states holds at every finite state count. Above and on the threshold, every minimizer reduces to the reference without entropy loss. Our lower bound uses a weighted count integral and the growth rate of rapid-switch densities. It allows arbitrary visible connections and places no uniform bound on hidden rates. We also ask how many successive flips suffice if the growth rate is unavailable. With one adjustable count integral, the required even order diverges inversely with distance to the threshold. At a fixed pair of weights we prove a cutoff of 24 and construct an irreducible witness matching all eleven lower even densities exactly. A separate bound uses finite observation times and strictly positive waiting windows.
+\end{abstract}
+\maketitle
+
+\section{The observation problem}
+
+Reversing a stationary signal can leave every measured probability unchanged, even when its waiting times rule out equilibrium. This distinction motivates inference of dissipation from partial records \cite{skinner,nitzan}. In the binary sensor of Dobrynin and Stroujkova \cite{ds}, the next switch is suppressed immediately after a switch. A two-phase mechanism explains the suppression, but each sign may conceal additional microscopic states. Can their redistribution of internal current reduce the thermodynamic cost?
+
+The accompanying problem manuscript \cite{base} identifies the exact boundary for a saving at six or seven states. It asks whether a larger network, with extra modes in both time directions, can save above that boundary. We answer this question for arbitrary finite stationary jump networks. We then compare three levels of observation, down to probabilities of finite runs of short waits. Throughout, statements about measured expectations concern exact data or stated deterministic error bars. Sampling error would require an observation protocol.
+
+\subsection{Law and normalization}
+
+Let $Q=T+M$ be a finite row generator with stationary law $\pi_i>0$. Each state has sign $+$ or $-$ and is fixed by microscopic time reversal. The matrix $M$ contains the sign-changing rates. The matrix $T$ retains the full diagonal of $Q$. Put $p=M\one$ and choose time units so that $\pi p=1$. For flux $F_{ij}=\pi_iQ_{ij}$ the cost is
+\begin{equation}
+ \sigma=\sum_{i<j}(F_{ij}-F_{ji})\log(F_{ij}/F_{ji}).
+ \label{cost}
+\end{equation}
+Absent pairs contribute zero. A one-way positive flux has infinite cost. It therefore suffices to treat reciprocal support, possibly disconnected. Costs in physical time acquire the measured mean flip rate as a factor.
+
+Write $0<d<1$, $g>d$, and set
+\begin{align}
+ z&=d^2,\quad r=1-z=s^2,\quad a=1-d,\quad b=1+d,\nonumber\\
+ h&=1+g,\quad f=g-d,\quad t=g+d,\quad W=ft,\nonumber\\
+ X_0&=[\At d+\At(d/g)]/d,\qquad U=2zX_0.
+\end{align}
+The reference has two phases per sign, each state of mass $1/4$. Within a sign and across a flip, respectively, its matrices are
+\begin{equation}
+ T_0=\begin{pmatrix}-h&t\\ f&-h\end{pmatrix},
+ \qquad M_0=\begin{pmatrix}0&a\\ b&0\end{pmatrix}.
+ \label{ref}
+\end{equation}
+Both types of jump change phase. Exchanging phases conjugates its generator to the transpose, leaving the output law invariant. The visible and hidden contributions to Eq.~\eqref{cost} are $2d\At d$ and $2d\At(d/g)$.
+
+The full law specifies the initial sign with probability $1/2$ and, conditional on it, every density
+\begin{equation}
+ (\tfrac12,\tfrac12)e^{u_0T_0} M_0 e^{u_1T_0}
+ \cdots M_0 e^{u_jT_0}\one .
+\end{equation}
+This includes the two boundary gaps. Let $V_N$ be the infimum of Eq.~\eqref{cost} over realizations with at most $N$ occupied states and this law, and $V_\infty=\inf_N V_N$. The existence question for finite budgets is discussed more generally in Ref.~\cite{az}.
+
+\subsection{The boundary}
+
+Define $\gs=\gs(d)$ by
+\begin{equation}
+ r^2(X_0-g/W)^2+\frac{4zh(g+z)}{W^2}=1 .
+ \label{critical}
+\end{equation}
+There is a unique root for $g>d$, lying between 2 and 3 \cite{base}. The statement below uses the six-state construction and the four-state comparison of that work.
+
+\theoremtext{Theorem 1}
+For all $0<d<1$ and $N\ge4$,
+\begin{align}
+ g\ge\gs &\ \Longrightarrow\ V_N=V_\infty=U,\nonumber\\
+ d<g<\gs &\ \Longrightarrow\ V_\infty\le V_6<U .
+ \label{main}
+\end{align}
+In the first line all finite minimizers are lossless refinements of Eq.~\eqref{ref}. This means that the sign and phase partition is Markovian in both directions and merging the four groups preserves the cost. The second line leaves the exact subcritical infimum open.
+
+\begin{figure}[t]
+ \includegraphics[width=\columnwidth]{phase.pdf}
+ \caption{Least $g$ forcing the reference cost. From the bottom up the data are the full record, the mean residual wait and the rapid-flip growth bound, and the mean residual wait and the second rapid-flip density. The lower shaded region admits a cheaper six-state full-law realization. The two upper curves refer to relaxed data. Dots mark $d=0.6$.}
+ \label{fig:phase}
+\end{figure}
+
+For $d=3/5$ the boundary is $2.38498791785254436\ldots$ and $g=2.4$ gives $V_\infty=1.13827199093152878\ldots$. Figure~\ref{fig:phase} illustrates the effect of discarding part of the law. In the weak signal limit,
+\begin{equation}
+ \gs=2+\tfrac{51}{40}z-\tfrac{801}{896}z^2+O(z^3).
+\end{equation}
+Expand the left side of Eq.~\eqref{critical} minus one after division by $z$. Its continuation at $z=0$ is $-4/3+4/g^2+8/(3g^3)$ with derivative $-3/2$ at 2. This gives the expansion by implicit differentiation. At the other end, with $\delta=1-d$ and $L=\log(4/\delta)$,
+\begin{equation}
+ \gs=3-3\delta+\delta^2[(L-3/4)^2+3/16]
+       +O(\delta^3L^3).
+\end{equation}
+Indeed the left side approaches $4/(g-1)^2$ near 3. At $g=3d$ its second term is $1+3\delta^2/16+O(\delta^3)$, and the first is $\delta^2(L-3/4)^2+O(\delta^3 L^2)$. The derivative in $g$ tends to $-1$.
+
+\section{A lower bound from two measurements}
+\label{sec:bound}
+
+From a stationary instant count flips $N_u$ over time $u$. Define
+\begin{align}
+ B_j&=\pi M^j\one,\qquad b_*=\limsup_{j\to\infty}B_j^{1/j},\nonumber\\
+ R&=\int_0^\infty e^{-\lambda u}\E_\pi[\beta^{N_u}]\,\D u .
+ \label{obs}
+\end{align}
+Here $B_j$ is a right-limit density of $j$ flips as all intermediate waits tend to zero, including the initial flip intensity. For Eq.~\eqref{ref}, $B_{2j}=B_{2j+1}=r^j$, so $b_*=s$. Taking $\beta=\lambda=0$ with $0^0=1$ makes $R$ the mean time to the next flip. We allow $0\le\beta<1$ and negative $\lambda$ when the reference integral converges.
+
+Set $q=1+\lambda$, $n=\beta/W$ and write
+\begin{align}
+ P&=(g+q)/W,\quad E=gP-1,\quad J=hP-1+nr,\nonumber\\
+ D&=1+r(X_0-P-n),\quad B_*=(2h+\lambda)/(1-\beta),\nonumber\\
+ K&=2h-r+\beta r+\lambda B_*,\quad S=K/W,\nonumber\\
+ R_0&=(B_*-1)/K .
+ \label{params}
+\end{align}
+The uppercase $B_*$ is a coordinate ceiling. The lowercase $b_*$ is a measured growth rate. For the parameters below, $K>0$ and $h+\lambda>\sqrt{W+2\beta(g+z)+\beta^2r}$. Direct inversion of Eq.~\eqref{ref} gives $R=R_0$.
+
+\theoremtext{Theorem 2}
+At every $g\ge\gs$ one can choose $\lambda,\beta$ such that every normalized network with $b_*\le s$ satisfies
+\begin{equation}
+ \boxed{\ \sigma\ge U-KS(R-R_0).\ }
+ \label{support}
+\end{equation}
+The weights are specified in Sec.~\ref{sec:verify}. Equation~\eqref{support} implies the first line of Eq.~\eqref{main}. Its content also applies to networks that disagree with the full reference law.
+
+\subsection{A coordinate made from counts}
+
+Assume $R<\infty$. Since $\pi$ is positive and the tilted semigroup is nonnegative, its discounted integral converges entrywise. Thus
+\begin{align}
+ \E_\pi[\beta^{N_u}]&=\pi e^{(T+\beta M)u}\one,\nonumber\\
+ X&=B_*\one-K(\lambda I-T-\beta M)^{-1}\one .
+ \label{coordinate}
+\end{align}
+The reference gives $X=p$. A competing mechanism only gives $X_i<B_*$. Let $\av{v}=\pi v$, $p^-=M^\dagger\one$ with adjoint in $L^2(\pi)$ and $H=T+\diag p$. With $\Delta=\av X-1=B_*-1-KR$,
+\begin{align}
+ HX&=(2h-r+\beta r)\one+\lambda X\nonumber\\
+ &\quad +(X-2h-\lambda)p-\beta MX,\nonumber\\
+ \av{MX}&=r-\lambda\Delta/(1-\beta).
+ \label{drift}
+\end{align}
+Products of two columns are pointwise. The second line of identities follows by $\pi T=-\pi M$. No restriction has been placed on the dimension of the unobserved evolution.
+
+\subsection{Internal edges}
+
+Take locally absolutely continuous functions $A,Z$ with $A'=\theta^2$, $Z'=2\theta-A$. The hidden cost obeys
+\begin{equation}
+ \sigma_{\rm h}\ge\av{A(X)HX+Z(X)(p-p^-)} .
+ \label{hidden}
+\end{equation}
+For an internal edge $X_i<X_j$ write $F,G$ for flows from $i$ to $j$ and back and let $W_v=F(X_j-v)+G(v-X_i)$. Its excess is the nonnegative integral
+\begin{equation}
+ \int_{X_i}^{X_j}[(F-G)-W_v\theta(v)]^2\,\frac{\D v}{W_v}.
+\end{equation}
+Expanding the square, integrating by parts and using stationarity gives Eq.~\eqref{hidden}. Equal-coordinate edges retain their nonnegative cost. This is the internal-edge test of Ref.~\cite{base} in drift form.
+
+Put $B_0=1+X_0-P$, $k_c=2D+J(1-g)+\lambda$ and
+\begin{align}
+ q_-(v)&=-B_0-P+Pv-Z(v),\nonumber\\
+ q_+(v)&=1+gP-B_0+(v-2h-\lambda)A(v)+Z(v),\nonumber\\
+ 2C(v)&=(2h-r+\beta r+\lambda v)A(v)-Jv+k_c,\nonumber\\
+ \phi(v)&=h-WA(v).
+ \label{tests}
+\end{align}
+Stationary summation gives the following inequality, retaining the product across a visible transition,
+\begin{align}
+ \sigma-U-S\Delta\ge{}&\sigma_{\rm v}+2\av{C(X)}\nonumber\\
+ &+\av{p^-q_-(X)+p\,q_+(X)}\nonumber\\
+ &+n\av{\phi(X)MX+rp}.
+ \label{mass}
+\end{align}
+Indeed, the coefficient of $\Delta$ on substitution is $-J-\lambda(P+nh)/(1-\beta)=-S$. On the paired domain after the cutoff described below, $\phi$ is a decreasing involution, $C$ is invariant under it and $q_\pm=-\Bc\mp\Ac$ with $\Bc$ invariant and $\Ac$ odd under $\phi$.
+
+\subsection{Visible edges}
+
+The growth rate $b_*$ equals the spectral radius of $M$, by comparison of $B_j$ with the maximum row sum of $M^j$. Under the hypothesis $b_*\le s$ use Perron's theorem on each reciprocal component to take a positive vector $u$ with $Mu\le su$. Isolated vertices are allowed. Nonnegativity of $C$ gives, on summing each unordered visible pair once,
+\begin{align}
+ s\av C&\ge\sum_{ij}\left(FC_i\frac{u_j}{u_i}+GC_j\frac{u_i}{u_j}\right)\nonumber\\
+       &\ge 2\sum_{ij}\sqrt{FGC_iC_j}.
+ \label{spectral}
+\end{align}
+Here $F=\pi_i M_{ij}$ and $G=\pi_j M_{ji}$. Orient the larger stationary flow first and write $c=(F-G)/(F+G)$, $v_1=X_i$, $v_2=\phi(X_j)$. Let bars denote the arithmetic mean over these two endpoints. Equations~\eqref{mass} and \eqref{spectral} give
+\begin{align}
+ \sigma-U-S\Delta &\ge\sum_{ij}2(F+G)\fF(v_1,v_2,c),\\
+ \fF={}&c\At c+\frac{\sqrt{1-c^2}}s\sqrt{C_1C_2}
+                -\overline{\Bc}-c\overline{\Ac}\nonumber\\
+ &+\frac n4\big[(1+c)\phi(v_1)\phi(v_2)\nonumber\\
+ &\hspace{30mm}+(1-c)v_1v_2+2r\big].
+ \label{edge}
+\end{align}
+The reduction is valid for a many-to-many flip graph. In particular, $\phi$ pairs test coordinates, independently of how the physical edges are connected.
+
+\section{The edge inequality}
+\label{sec:verify}
+
+\theoremtext{Lemma 1}
+For every $0<d<1$ and $g\ge\gs$ the parameters and fields below give $C>0$ and $\fF\ge0$. With the stated orientation the only contact is $v_1=v_2=b$, $c=d$. A coordinate below a finite cutoff, when used, strictly increases the total lower bound before projection.
+
+This lemma is computer assisted. We give the reduction, the domains and the sign tests here. The detailed interval derivations and the executable covers are part of the proof \cite{supp}. Only outward-rounded inequalities are used for continuous sign decisions. The decimal samples in the figures play no role in the verification.
+
+\subsection{The contact fixes the weights}
+
+For $a\le v\le b$, take
+\begin{equation}
+ A(v)=\theta(v)=1/(h-v),\qquad
+ Z(v)=-\log[(h-v)/\sqrt W].
+\end{equation}
+Thus $\phi(v)=h-W/(h-v)$. Just outside either boundary, initially continue $\theta$ at its boundary value. Define
+\begin{align}
+ k_0&=g^2+z+2gz,\qquad Y=zJ+r[E+n(g-z)],\nonumber\\
+ R_-&=q-nk_0-zJ^2/D,\nonumber\\
+ R_+&=q+nk_0-Y^2/(2-D).
+ \label{remainders}
+\end{align}
+Use $x_i=(v_i-b)/f$ near contact, $m_\pm=(x_1\pm x_2)/2$ and
+\begin{equation}
+ w=\tanh[(\At c-\At d)/2],\quad p_w=1+w^2+2dw .
+\end{equation}
+The constant and linear terms of $p_w\fF$ vanish. The quadratic part is
+\begin{align}
+ 2(2-D)\left(w-\frac{Ym_+}{2(2-D)}\right)^2
+ +\frac{R_+m_+^2+R_-m_-^2}{2}.
+ \label{contact}
+\end{align}
+The inner and outer extensions give the same quadratic form. For example, the inner displacement satisfies $C=D+J[dx+t x^2/(2(1-x))]$, while the outer one gives $D+Jdx+(q-1)x^2/2$. The different second derivatives cancel in Eq.~\eqref{contact}.
+
+Only in the next definitions evaluate $g$ at $\gs$. Let
+\begin{align}
+ u&=\frac{2(g+z)}{W[1+r(X_0-g/W)]},\nonumber\\
+ Z_0&=g^2+2g+z+2gru-zru^2,\nonumber\\
+ q_0&=[k_0+zru(u+2)]/Z_0,\nonumber\\
+ n_0&=[W-2zuh-zru^2]/(WZ_0).
+ \label{weights}
+\end{align}
+Equation~\eqref{critical} gives $zhu^2-Wu+g+z=0$. Substitution yields $J=uD$, $uY=2-D$ and $R_-=R_+=0$ exactly. This double degeneracy prevents a direct interval test on the unscaled function.
+
+\subsection{Moderate and strong signals}
+
+Write $\kappa=g-\gs$. For $0.4\le d\le0.98$ use $q=q_0+4r\kappa/5$, $n=n_0-\eta\kappa$. The table gives the upper limit $K_m$ on $\kappa$ and the extension parameters. For $\sqrt{24/25}\le d<1$ we may instead use $q_0,n_0$ at all $0\le\kappa\le0.11$ with $\nu=1$ and cap 3.3.
+
+\begin{table}[b]
+ \caption{Moderate signals. Endpoint choices on overlapping rows are interchangeable. $L$ caps the exterior coordinate for verification.}
+ \begin{ruledtabular}
+ \begin{tabular}{cccccc}
+ $d$ & $K_m$ & $\eta$ & $\nu$ & $c_*$ & $L$\\
+ \colrule
+ $0.40$--$0.48$ & .58 & .065 & 2.10 & 2.60 & 4.50\\
+ $0.48$--$0.56$ & .58 & .050 & 1.55 & 3.00 & 4.40\\
+ $0.56$--$0.60$ & .58 & .050 & 1.15 & 3.50 & 4.35\\
+ $0.60$--$0.70$ & .49 & .050 & 1 & 3.50 & 4.35\\
+ $0.70$--$0.80$ & .43 & .050 & 1 & 3.50 & 4.20\\
+ $0.80$--$0.90$ & .36 & .040 & 1 & 3.50 & 4.00\\
+ $0.90$--$0.95$ & .26 & .020 & 1 & 3.00 & 3.70\\
+ $0.95$--$0.98$ & .165 & .020 & 1 & 3.00 & 3.50\\
+ \end{tabular}
+ \end{ruledtabular}
+\end{table}
+
+Pair the exterior coordinates by
+\begin{align}
+ v_H&=b+fx,\qquad v_L=a-ty,\nonumber\\
+ y&=x+(\nu^2-1)(x-c_*)_+,\qquad
+ 0\le x\le l_*=\frac{B_*-b}{f} .
+\end{align}
+Take $A(v_H)=(1+y)/f$, $A(v_L)=(1-x)/t$, and $\theta(v_H)=\sqrt{y'}/f$, $\theta(v_L)=1/(t\sqrt{y'})$. Integrate $Z'=2\theta-A$ continuously. This gives Eq.~\eqref{tests} and the required involution with equal weights at paired points. Below $v_L(l_*)$ set $\theta=0$. In Eq.~\eqref{mass} the slope of $2C$ in this region is $-S<0$. The outgoing coefficient is constant, and the incoming slope from state $i$ is $n(\phi(X_i)-B_*)\le0$. Projection up to the cutoff lowers the sum. It is performed after the drift identity. No projected drift equation is imposed.
+
+To check Eq.~\eqref{edge}, let $j_w=d(1+w^2)+2w$ and $\ell=d/(1+s)$. Then $c=j_w/p_w$ and $w\in[-\ell,1)$. Replace the only nonpolynomial dependence on $w$ by
+\begin{equation}
+ 2j_w(\At w-w)\ \ge\ \tfrac{2d}{3}w^3+
+                         \tfrac{2(1+s)}3 w^4 .
+ \label{quartic}
+\end{equation}
+For positive $w$ the cubic Taylor term suffices. For $w<0$ its excess over the right hand side is $2d(w+\ell)w^4/3$. Use $j_w=d(w+\ell)(w+1/\ell)$ and bound the remaining absolute tail by $|w|^5/[5(1-w^2)]$ before multiplication by $2j_w$. The inequality $(w+1/\ell)|w|\le1-w^2$ finishes the comparison.
+
+Call the resulting lower quartic $Q_e$. At $\rho=\max_i|x_i|\le0.03$ put $x_i=\rho X_i$, $X_1=\pm1$ after exchange. At $w_0=Ym_+/[2(2-D)]$ subtract the known quadratic part in Eq.~\eqref{contact} and divide the remainder by $\rho^3$, giving $T_3$. Divide $Q_e'(w_0)$ by $\rho^2$, giving $T_2$. The remainder coefficient of $(w-w_0)^2$ in the exact Taylor formula for $Q_e$ is increasing in $w$ on the allowed range, since $8d/3=4\ell\,2(1+s)/3$. Its lower bound $c_2$ gives
+\begin{align}
+ Q_e\ge{}&\tfrac12(R_+m_+^2+R_-m_-^2)\nonumber\\
+ &+\rho^3[T_3-\rho T_2^2/(4c_2)] .
+ \label{third}
+\end{align}
+The implementation uses divided differences, for example $[-\log(1-x)-x]/x^2=\int_0^1 t/(1-tx)\,\D t$ for negative $x$. No interval division by a vanishing $\rho$ occurs. It checks $c_2>0$, the two positive $\kappa$ derivatives of $R_\pm$, and positivity after combining the terms in Eq.~\eqref{third}. The axis $\rho=0$ is a separate quadratic check after removing $w^2$.
+
+Outside the contact neighborhood, the root curve is enclosed by implicit differentiation. On each coordinate interval of width $l$ with second derivative bounded above by $M$, subtract $Ml^2/8$ at both endpoints before linear interpolation. Use this for the signal, rate displacement, and two endpoint coordinates. The remaining quartic must have positive lower Bernstein coefficients, allowing exact dyadic subdivision. An unresolved box is subdivided or causes failure. At very small $s$ one first checks $Q_e(-1)/s>0.256$ and $Q_e'(w)>0.410$ on $[-1,-0.92]$ for $s\le1/16$, using a continuous extension at zero. This prevents the coalescing left endpoint from hiding the sign. The moderate cover constructs $26\,521\,854$ quartics and the two strong-signal covers construct $25\,441\,194$ more.
+
+\subsection{Weak signals}
+
+For $0<d\le0.4$ and $0\le\kappa\le0.6$ keep $q=q_0$ and $\beta=n_0(\gs^2-z)$ fixed. The simple exterior continuation can give a negative $C$. We stop at its maximum and continue by a fractional involution. Let
+\begin{align}
+ H_0&=J/(1-q),\quad R_t=1+gH_0,\nonumber\\
+ B_t&=h+WH_0,\quad G_t=R_t\sqrt W .
+\end{align}
+Use the previous exterior with $y=x$ up to $x=dH_0$. On either tail set
+\begin{align}
+ v&=B_t-G_t e^{-\xi},\qquad \phi(v)=B_t-G_t e^\xi,\nonumber\\
+ A(v)&=-H_0+R_t^2/(B_t-v),\qquad
+ \theta(v)=R_t/(B_t-v).
+\end{align}
+Here $|\xi|\ge\At(d/g)$. The two fields join continuously to the core and $C=D+zJH_0/2$ on both tails. The pole lies strictly above $B_*$.
+
+For clarity we describe the sign reduction used in the weak-signal files of Ref.~\cite{supp}. Write $\fF=c(\At c-\ell_0)+S_0\sqrt{1-c^2}-\mu_0$ by collecting the constant and linear terms of Eq.~\eqref{edge}. Here $S_0=\sqrt{C_1C_2}/s$. In the core use signed coordinates $l_i=(v_i-\phi(v_i))/2$. Exchange and simultaneous reversal allow $l_1\ge |l_2|$. At zero bias a fixed-sum comparison first gives $S_0>\mu_0$. At positive bias minimizing $\fF/c$ fixes
+\begin{equation}
+ \rho_c^2-\sqrt{C_1C_2}\rho_c+r(\mu_0-1)=0,\qquad
+ \rho_c=s/\sqrt{1-c^2}>s.
+\end{equation}
+The unique allowed root lets one compare derivatives at the two endpoints. The four cases are two interior points, two exterior points of like or opposite signs, and one of each type. At fixed sum the minimized ratio increases strictly with separation away from coincidence. On the diagonal the derivative changes sign at $l=d$.
+
+With both endpoints in the tails, write $y=\At c$ and take the mean and half-difference of the two tail arguments. For fixed mean and $y$, the half-difference enters through a positive multiple of its hyperbolic cosine on each sign sector. This reduces opposite signs to a junction and equal signs to the diagonal. A scalar derivative test excludes interior minima there. With just one tail, minimization in its argument eliminates one hyperbolic pair. The derivative tests and the uniform escape estimates for unbounded arguments are detailed in the two weak-signal supplements. Two outward-rounded covers use $26\,953$ core parameter boxes and $23\,328$ tail boxes, including the removable limit $z=0$.
+
+\subsection{Completion at large kinetic rate}
+
+The end of each strip satisfies
+\begin{equation}
+ \K=1-r[X_0-(g+z)/W]-z[(1+2g+z)/W]^2>0 .
+ \label{rapid}
+\end{equation}
+For larger $g$ use $q=1$, $n=0$, and the symmetric exterior $y=x$ with cutoff $l_*=1+th/W$. Then $J=(1+2g+z)/W$ and $\partial_g(\K/z)=2h[2J(g+z)-r]/W^2>0$. The analytic rapid-flip comparison in Ref.~\cite{supp} gives $\fF\ge0$ as soon as $\K\ge0$. Its reduction bounds the endpoint asymmetry at fixed flow bias by the diagonal minimum and tests the remaining scalar curvature. It also proves sharpness for the residual wait and the growth bound. The root of Eq.~\eqref{rapid} with equality is $\gr$. Keeping only $R$ at these weights and $B_2=r$ instead gives the higher threshold of Fig.~\ref{fig:phase}, the root of
+\begin{equation}
+ D(2-D-r^2/W)-2zJ^2=0.
+\end{equation}
+The three thresholds at $d=0.6$ are $2.384988$, $2.851922$ and $3.090772$ to six decimal places.
+
+These checks complete Lemma 1. For equality in Eq.~\eqref{main} no positive-mass state can be visibly isolated. On every oriented visible edge $X_i=b$, $X_j=a$ and $F/G=b/a$. Equality in Eq.~\eqref{spectral} forces $Mu=su$ and $u_j/u_i=\sqrt{G/F}$. Hence $p=X$, $p^-=2-X$ and $MX=r\one$. The drift gives hidden rates $t$ from low to high and $f$ from high to low, summed over targets. Equality in the internal square gives detailed balance within a phase and flow ratio $t/f$ between phases in the same sign. The four sign-phase groups thus have mass $1/4$ each and combine without entropy loss. Conversely every such refinement attains $U$. This proves Theorems 1 and 2.
+
+\section{How many rapid flips are needed?}
+\label{sec:orders}
+
+Taking a spectral radius in Eq.~\eqref{spectral} uses a limit of ever longer runs. We now replace it by a single even order, retaining the freedom to measure one weighted integral. Put $b_k=B_k/s^k$ and $\e=1/(k-1)$. Say that $k$ suffices if $R\le R_0$ and $b_j\le1$ at positive even orders $j\le k$ imply $\sigma\ge U$. We will give sufficient tests using just $b_k$, and counterexamples even when all the indicated equalities are imposed.
+
+\subsection{A finite-order comparison}
+
+Let $o_i=\sqrt{\pi_i}$ and $V_{ij}=\sqrt{M_{ij}M_{ji}}/s$. For any strictly positive weight $C'_i$, put $w_i=o_i\sqrt{C'_i}$. Pairing microscopic flip paths with their reverses gives $b_k\ge o^\top V^k o$. The path inequality proved in Sec.~\ref{sec:windows} yields
+\begin{equation}
+ w^\top Vw\le b_k^{1/k}\av{(C')^{1+\e}}^{1/(1+\e)} .
+ \label{finiteholder}
+\end{equation}
+Let $C=D+H_c$ and suppose
+\begin{equation}
+ 0<C'\le D[1+(1+\e)H_c/D]^{1/(1+\e)}.
+\end{equation}
+The weighted arithmetic-geometric mean inequality bounds Eq.~\eqref{finiteholder} by $\av C+D(b_k-1)/k$. In Eq.~\eqref{mass} the original mass term stays unchanged. If Eq.~\eqref{edge} stays nonnegative with $C'$ in the geometric mean, then
+\begin{equation}
+ \sigma\ge U-KS(R-R_0)-\frac{2D}{k}(b_k-1).
+ \label{finite}
+\end{equation}
+For rigorous computation use the rational minorant
+\begin{equation}
+ C'=C-\frac{\e H_c^2}{2[D+(1+\e)\min(H_c,0)]}.
+ \label{minorant}
+\end{equation}
+For nonnegative $H_c$ use a second derivative bound. For negative $H_c$ put $p_0=1/(1+\e)$ and $x=-(1+\e)H_c/D$. The coefficients of $1-p_0x-(1-x)^{p_0}$ from degree two on lie between zero and $p_0(1-p_0)/2$. Sum the geometric majorant. The positivity of both denominator and minorant is part of the sign check.
+
+Since $H_c=Jdx_i+O(x_i^2)$ at either endpoint, Eq.~\eqref{minorant} subtracts $\e A_2$ from both $R_\pm$ in Eq.~\eqref{contact}, where $A_2=zJ^2/D$. This gives a sharp criterion for the following family.
+
+\theoremtext{Theorem 3}
+Take $d=3/5$, $\gs<g\le2.86$, $q=q_0+0.52(g-\gs)$ and $n=n_0-0.052(g-\gs)$. Then
+\begin{equation}
+ k_{\min}=2\left\lceil\frac{1+A_2/R_+}{2}\right\rceil.
+ \label{kmin}
+\end{equation}
+Equation~\eqref{finite} holds at every even $k\ge k_{\min}$. At $g=\gs$ no finite even order suffices. For the different fixed choice $g=2.4$, $q=0.65$, $n=0.05568$, the first sufficient even order is 24. All these cutoffs hold as well for exact equality data and irreducible competitors.
+
+\begin{figure}[t]
+ \includegraphics[width=\columnwidth]{orders.pdf}
+ \caption{Theorem 3 with the varying weights. Both axes are logarithmic. Rounding the continuous cutoff in Eq.~\eqref{kmin} upward to an even order gives the steps. The value 26 at $g=2.4$ uses $\lambda\simeq-0.345382$, $\beta\simeq0.301844$. The order 24 test uses $-0.35$ and $0.300672$.}
+ \label{fig:order}
+\end{figure}
+
+\prf
+For sufficiency in the varying family the interval computation checks $R_-'\!>R_+'\!>0$. Here a prime on $R_\pm$ differentiates along the chosen weight curve. For $d=3/5$ the code weakens the quartic coefficient $2(1+s)/3$ in Eq.~\eqref{quartic} from $1.2$ to $1.1$. This is valid because $w^4\ge0$. It then checks Eq.~\eqref{edge} with Eq.~\eqref{minorant} throughout $0\le\e\le\min(1,R_+/A_2)$. This includes equality in the new quadratic term. The cubic computation in Eq.~\eqref{third} uses $H_c=\rho a_i+\rho^2 h_i$ and $v_i=a_i+\rho h_i$. Put $l_i=(1+\e)\min(v_i,0)$ and $k_i=\e v_i^2/[2(D+\rho l_i)]$. The regularized difference
+\begin{equation}
+ \frac{k_i-k_i(0)}{\rho}=
+ \frac{\e h_i(2a_i+\rho h_i)/2-k_i(0)l_i}{D+\rho l_i}
+\end{equation}
+handles the new term without subtracting close values. Outside the local boxes one bounds the decrease of the geometric mean across an entire $g$ interval and interpolates at common coordinate rectangles at both ends. Two covers with 96 and 108 rate intervals construct $1\,436\,236$ and $1\,678\,244$ quartics. The fixed test at 24 uses a local quadratic margin above $0.00022$ and two separate covers with $8\,160$ and $9\,499$ quartics \cite{supp}.
+
+For necessity, use $x<0$ small. Insert one new phase in each sign, with coordinates
+\begin{align}
+ X_H&=b+fx,\qquad X_L=h-W/(h-X_H),\nonumber\\
+ w&=yx/2,\qquad \nu=1+vx,\qquad
+ m=s\nu/\sqrt{1-c^2}.
+ \label{insert}
+\end{align}
+Here $y,v$ are freely chosen slopes, and $c=[d(1+w^2)+2w]/p_w$. The middle states have visible rates $m(1-c)$ and $m(1+c)$, respectively on the low and high sides. Order each sign by its coordinate. Conditional masses on one side are $(1/2-\tau,\tau,1/2)$ with the other side reversed. Match visible pairs in opposite order. Let the two old products be $r\nu_0^2$, where $(1-\tau)\nu_0^k+\tau\nu^k=1$. This gives $b_k=1$ and all lower even inequalities by the power mean. Solve the two conditional unit-rate equations for the two old forward rates. Their derivative rows at $\tau=0$ are $(1,1)/2$ and $-r(a^{-2},b^{-2})/2$, hence nonsingular.
+
+In each sign solve for the two remaining coordinates by the conditional means of $X$ and $p^-X$, set to 1 and $r$. Write $p_i^0$ for the conditional mass, $D_i$ for the right side of the drift in Eq.~\eqref{drift}, and $\Delta_i=X_{i+1}-X_i$. The ascending and descending conditional flows satisfy
+\begin{align}
+ F_i\Delta_i&=G_{i-1}\Delta_{i-1}+p_i^0D_i,\nonumber\\
+ G_i&=F_i-\sum_{j\le i}p_j^0(p_j^--p_j)
+ \label{flows}
+\end{align}
+with zero initial product. These equations enforce stationarity and the drift. The final drift row follows by summation. At fixed $x$ and $\tau\downarrow0$, the two products $F_i\Delta_i,G_i\Delta_i$ tend to $d(h-X_i),d(h-X_{i+1})$ evaluated at the limiting coordinates. The flows are positive. The column $B_*\one-X>0$ is mapped to $K\one$ by $\lambda I-T-\beta M$, proving convergence and $R=R_0$.
+
+The hidden squares and old-edge remainders at fixed $x$ are $O_x(\tau^2)$, apart from the explicit change of the old rate products. The new pair contributes the diagonal value of Eq.~\eqref{edge} and the mass correction. Thus
+\begin{align}
+ \frac{\sigma-U}{2\tau}={}&m\fF(X_H,X_H,c)+(1-\nu)C(X_H)\nonumber\\
+ &+D(\nu^k-1)/k+O_x(\tau).
+\end{align}
+The coefficient of $x^2$ after taking $\tau\downarrow0$ in $(\sigma-U)/\tau$ is
+\begin{align}
+ P_+(y,v)={}&q+nk_0-2Yy+(2-D)y^2\nonumber\\
+            &-2dJv+(k-1)Dv^2 .
+ \label{plus}
+\end{align}
+Choosing $y=Y/(2-D)$ and $v=dJ/[(k-1)D]$ gives $R_+-\e A_2$. A negative value therefore produces a cheaper irreducible chain. For the fixed test $R_+-A_2/21<-0.00045235$. At the critical rate $R_+=0$ this construction works at each fixed finite order.
+
+\subsection{Exact lower-order data}
+
+One can make all the lower even observations exact. First decrease the old rate products slightly and solve again. All required even moments are now strictly below the targets. Add two four-state auxiliaries of the same slightly reduced mean rate with count integrals bracketing $R_0$. They exist because the unit-rate reference integral has derivative $2d^2/K^2$ in $g$ at fixed $\lambda,\beta,d$.
+
+For $j=2,4,\ldots,k$ add a uniform $(j+1)$-cycle of signs $+,-,\ldots,+$. Its closing pair is hidden. Use forward rate $L$ and backward rate $L^{-k}$. Divide the observation column of each cycle by $L^j$. As $L\to\infty$ the only surviving entry is $B_j/L^j\to1/(j+1)$. Indeed only one uninterrupted $j$-flip forward path exists. A longer visible path must reverse at least once. The tilted forward cycle has product $\beta^j<1$ after division of its rates by $L$, so its integral is $O(1/L)$.
+
+Solve linearly for mixture weights using total mass, rate, integral and the even densities. The limiting system has an invertible three-row block and a diagonal cycle block. The main weight tends to one. Each scaled cycle weight tends to $(j+1)$ times the positive moment deficit. The auxiliary weights sum to order $1/L$ by the rate equation and their signed integral deviations cancel to $O(1/L^2)$, giving both positive signs. The added cost is $O_k(\log L/L)$. Join the components with small reversible hidden flows of equal sign. The visible moments remain fixed, and the nonzero derivative of the auxiliary integral allows retuning one internal rate by the implicit function theorem. The strict saving persists. This proves the necessity claim for equality data as well. \eop
+
+\begin{table}[t]
+ \caption{Explicit witnesses at $g=2.4$, $\beta=0.300672$, $\lambda=-0.35$. The integral equals $561589062500/213372287401$ exactly. Savings are rounded down. Equality rows use one irreversible current per auxiliary cycle and thirteen reversible connections.}
+ \begin{ruledtabular}
+ \begin{tabular}{rccc}
+ States & $b_{2},\ldots,b_{22}$ (even) & $L$ & $10^{14}(U-\sigma)$\\
+ \colrule
+ 6   & all $<1$ & ---    & 5.31572\\
+ 157 & all $=1$ & $10^6$ & 5.27586\\
+ 157 & all $=1$ & $10^8$ & 5.31521\\
+ \end{tabular}
+ \end{ruledtabular}
+ \label{table:witness}
+\end{table}
+
+Table~\ref{table:witness} uses rational matrices checked before taking logarithms. In the six-state example $b_{22}-1$ is about $-6.867\,10^{-22}$ and $b_{24}-1$ about $3.061\,10^{-12}$. For the 157-state cases we take backward rate $L^{-4}$, verified directly for the two finite $L$ in the table. The reversible connections preserve the integral exactly by solving the anchor equations in Ref.~\cite{supp}. These witnesses concern the even densities alone. Their third density differs from its reference value.
+
+\section{Choosing the counting weights}
+\label{sec:best}
+
+A second obstruction concerns mass redistribution across a visible edge. It persists even at infinite order for a poor choice of integral. For $x>0$ take $X_H=b+fx$ and $X_L=h-W/[f(1+x)]$. Their paired coordinates now move in opposite directions. The low and high conditional masses are $\tau(1-\alpha)$ and $\tau(1+\alpha)$ with $\alpha=-u_1x$. Set their two visible flows to $\tau\sqrt{1-\alpha^2}$ times $a,b$. Preserve the old visible rate products $r$ and solve the rate and coordinate equations as before, allowing the old masses to change. For example, hold one old low rate at $a$ and fix the positive-side old masses at $1/2-\tau(1-\alpha)$ and $1/2$. Solve for the other positive-side rate and then the opposite masses. Now $M^2=rI$, so even the odd rapid densities agree.
+
+On the side with the new largest coordinate, the last edge requires care. Equation~\eqref{flows} gives $G/\tau=2d/x+O(1)$ and $(F-G)/\tau=2d+O(x^2)$ after $\tau\downarrow0$. Hence $W_v/\tau=2df+O(x)$ on a length $O(x)$. The hidden square on this edge divided by $\tau$ is $O(x^3)$. The remaining quadratic term of $(\sigma-U)/\tau$ is
+\begin{equation}
+ P_-(u_1)=q-nk_0-2dJu_1+D u_1^2 .
+ \label{minus}
+\end{equation}
+For $D>0$ the correction to $R_-$ is the square $D(u_1-dJ/D)^2$. Direct expansion before introducing any square root of $D$ gives Eqs.~\eqref{plus} and \eqref{minus} without a sign assumption on $D$. Thus both polynomials must be nonnegative at all real slopes for a sufficient test.
+
+For $d=0.6$ and $g=2.4$, fix the slopes at the minimizing values of Eqs.~\eqref{minus} and \eqref{plus} evaluated at $q=0.63745859$, $n=0.05581407$, $k=14$. Their convex combination with weight $0.3535269$ on Eq.~\eqref{minus} is affine in the actual $q,n$. Its two slopes are strictly negative and its value at $q=-1,n=0$ is less than $-0.00084886$. Convergence gives $q>-1$ and $n\ge0$. Thus at this point the optimum over all single integrals lies between orders 16 and 24 inclusive.
+
+\theoremtext{Theorem 4}
+Let $k_{\rm opt}$ minimize the sufficient even order over $0\le\beta<1$ and real $\lambda$ with finite reference integral. For every fixed $0<d<1$, $k_{\rm opt}$ is infinite at and below $\gs$, finite above it, and of order $1/(g-\gs)$ on approaching it from above.
+
+\prf
+Fix $u$ from Eq.~\eqref{weights} and let $L_-=P_-(du)$, $L_+=P_+(1/u,0)$. At $g=\gs$ put
+\begin{align}
+ a_1&=k_0+zru(2+u),\nonumber\\
+ b_1&=zh^2u^2+r(gu-1)^2,\qquad
+ \omega=\frac{b_1}{a_1u^2+b_1}.
+\end{align}
+Both are positive. Inserting $zhu^2-Wu+g+z=0$ shows the gradients of $L_-,L_+$ in $(q,n)$ cancel with weights $\omega,1-\omega$. Both forms vanish at $q_0,n_0$, so at $g=\gs$ their weighted sum vanishes for every weight pair. Convergence implies $J>h/\sqrt W-1>0$. Nonnegativity of Eq.~\eqref{minus} forces $D>0$. Minimizing Eq.~\eqref{plus} over $v$ requires $L_+\ge A_2/(k-1)>0$, a contradiction. Below $\gs$ a cheaper full-law chain exists.
+
+Above $\gs$ the weights of Lemma 1 have $R_\pm>0$. For $\K>0$ this follows from $J<1$, $D>1$ and $R_+=\K/(2-D)$. In the remaining strips both derivatives are strictly positive by the continuous checks. The modification in Eq.~\eqref{minorant} costs $O(\e)(x_1^2+x_2^2)$ near contact and $O(\e)$ on the rest of the domain. Strict positivity on compact sets away from contact and uniform growth on unbounded tails imply sufficiency at some finite order.
+
+For the quantitative statement let $\kappa=g-\gs$ and evaluate
+\begin{equation}
+ H_1=\partial_g[\omega L_-+(1-\omega)L_+]_{\gs,q_0,n_0},
+ \quad A_0=A_2(\gs,q_0,n_0).
+\end{equation}
+Here $\omega,u$ are held fixed. Cancellation of the weight gradients and positive derivatives along Lemma 1 give $H_1>0$. Any sequence of sufficient weights approaching the critical rate satisfies $\sqrt W-g<q<W(X_0+1/r)-g$, so it has convergent subsequences. At a limit both $L_\pm$ vanish and $P_-(du)$ is a minimum. Hence $J=uD$ and $q-nk_0=zuJ$, whose unique solution is Eq.~\eqref{weights}. The mean value theorem at fixed candidate weights gives
+\begin{equation}
+ \kappa(H_1+o(1))\ge(1-\omega)(A_0+o(1))/(k-1).
+\end{equation}
+For the converse hold $q=q_0$ and choose the linear slope of $n$ so that $R_-'=R_+'=H_1$ at $\gs$. Near the contact minimize $p_w\fF$ in $w$. The minimum is analytic on each fixed quadrant in the two endpoint coordinates, with common quadratic part given by Eq.~\eqref{contact} after minimization. The $g$ derivative of the remainder is $O(\|x\|^3)$. Integrating from the known nonnegative critical minimum yields a lower bound $\kappa(H_1-o(1))\|x\|^2/4$. The modification costs at most $\e(A_0+o(1))\|x\|^2/4$. Away from contact the same compactness and tail argument applies uniformly. Consequently
+\begin{align}
+ (1-\omega)A_0/H_1&\le\liminf\kappa k_{\rm opt}\nonumber\\
+ &\le\limsup\kappa k_{\rm opt}\le A_0/H_1 .
+ \label{lead}
+\end{align}
+The limits are taken as $\kappa\downarrow0$. \eop
+
+At $d=0.6$ these outer bounds are $0.215416$ and $0.333343$ to six decimal places. The linear equal-slope family itself has the upper coefficient, by Eq.~\eqref{plus}. The distinct varying family in Fig.~\ref{fig:order} has coefficient $0.36407123\ldots$.
+
+\section{Finite observation windows}
+\label{sec:windows}
+
+Zero-gap densities are idealized measurements. For a finite horizon $\Tc$ let
+\begin{align}
+ I_f &=\int_0^{\Tc} e^{-\lambda u}\E_\pi[\beta^{N_u}]\,\D u,\nonumber\\
+ Y_f &=e^{-\lambda\Tc}\E_\pi[\beta^{N_{\Tc}}].
+\end{align}
+In a second experiment sample a flip, and measure the probability $P_k(\tau)$ that the next $k-1$ waits are each at most $\tau>0$. Set $b_k(\tau)=P_k(\tau)/(s^k\tau^{k-1})$. The initial flip is included, and the observation time for the run is at most $(k-1)\tau$. Sampling this initial flip by event frequency is essential.
+
+\subsection{A path inequality}
+
+Let $D_h$ have diagonal $T_{ii}$ and off-diagonal entries $\sqrt{T_{ij}T_{ji}}$. Define
+\begin{equation}
+ R_\tau=\tau^{-1}\int_0^\tau e^{uD_h}\,\D u,\qquad R_{\tau=0}=I.
+\end{equation}
+This matrix is positive definite and entrywise nonnegative. Expand the no-flip propagators over hidden jumps. A path and its reverse have equal holding-time factors. Averaging their weights and retaining the geometric mean gives
+\begin{equation}
+ b_k(\tau)\ge o^\top V(R_\tau V)^{k-1}o .
+ \label{reverse}
+\end{equation}
+The windows are integrated separately. No independence of successive waits is assumed.
+
+\theoremtext{Lemma 2}
+For positive $C_i$, $p_0=k/(k-1)$, $w_i=o_i\sqrt{C_i}$, $z_i'=o_i C_i^{p_0/2}$,
+\begin{equation}
+ (w^\top Vw)^k\le b_k(\tau)[{z'}^\top R_\tau^{-1}z']^{k-1}.
+ \label{path}
+\end{equation}
+
+\prf
+If $L=w^\top Vw>0$, define a joint probability matrix $Q'_{ij}=w_iV_{ij}w_j/L$ with common marginal $a_i'$. On its positive marginal support minimize $f^\top R_\tau f/2-\sum a_i'\log f_i$ over $f>0$. Positive definiteness gives coercivity. The stationary equations give another joint probability matrix $P'_{ij}=f_i(R_\tau)_{ij}f_j$ with the same marginal. Extend $f$ by zero elsewhere. Thus $f^\top R_\tau f=1$.
+
+Start from $a'$ and alternate the transitions obtained by row normalization of $Q'$ and $P'$, using $k$ visible edges and $k-1$ waiting edges. All $2k$ position marginals are $a'$. Jensen's inequality for the logarithm of the path sum in Eq.~\eqref{reverse} gives
+\begin{align}
+ \log b_k(\tau)&\ge k\log L-2(k-1)\sum_i a_i'\log(z_i'f_i/a_i')\nonumber\\
+ &\ge k\log L-2(k-1)\log({z'}^\top f).
+\end{align}
+The first line uses $(z_i')^{k-1}=w_i^k/o_i$. Cauchy--Schwarz in the metric $R_\tau$ proves Eq.~\eqref{path}. For $L=0$ the claim is immediate. \eop
+
+\subsection{Eliminating the unknown hidden activity}
+
+Use the original certificate of Lemma 1. Keep $C$ constant beyond the lower cutoff when present. Let $m\le C\le M_c$ with $m>0$. Define
+\begin{align}
+ \psi(v)&=C(v)^{p_0/2},\qquad
+ D_j=\int_{-\infty}^{B_*}(B_*-v)^j\psi'(v)^2\,\D v,\nonumber\\
+ A_+&=\sup_{v\le B_*} A(v),\qquad a_0=(P+nh)/(1-\beta).
+\end{align}
+All are finite, including on the constant-weight tails. Put $\mathcal L=\lambda I-T-\beta M$, $y=e^{-\Tc\mathcal L}\one$ and use the finite coordinate
+\begin{equation}
+ X=B_*\one-K\int_0^{\Tc}e^{-u\mathcal L}\one\,\D u .
+\end{equation}
+In Eq.~\eqref{drift} subtract $Ky$ on the right of the $HX$ equation and replace the mean by $r-(\lambda\Delta-KY_f)/(1-\beta)$. At $\Tc=0$ the latter equals $B_*$ as required. The finite-time version of Eq.~\eqref{mass} now yields
+\begin{align}
+ \sigma &\ge L_f+2\av C-2 w^\top V w,\nonumber\\
+ L_f&=U-KS(I_f-R_0)-K(A_++a_0)Y_f.
+ \label{finiteobs}
+\end{align}
+This argument remains valid when the infinite integral of a competitor diverges.
+
+Stationarity decomposes $-{z'}^\top D_h z'$ into a sum of nonnegative terms,
+\begin{align}
+ &\sum_{\rm hidden}\Big[\sqrt{FG}(\psi_i-\psi_j)^2\nonumber\\
+ &\quad+\tfrac12(\sqrt F-\sqrt G)^2(\psi_i^2+\psi_j^2)\Big]
+ +\tfrac12\av{(p+p^-)\psi^2}.
+\end{align}
+In particular $D_h\preceq0$. The last two terms together are bounded by $M_c^{p_0}(1+\sigma/4)$ since $(F-G)\log(F/G)\ge4(\sqrt F-\sqrt G)^2$. For the first use $\int_{X_i}^{X_j}\D v/W_v\le1/\sqrt{FG}$ and Cauchy--Schwarz. Let $\eta$ be the primitive of $\psi'^2$ from $-\infty$, and $J_0$ the primitive of $\eta$ from the same endpoint. Summing the resulting integrals gives
+\begin{align}
+ \sum_{\rm hidden}\sqrt{FG}(\psi_i-\psi_j)^2
+ &\le\av{H J_0(X)-\eta(X)HX}\nonumber\\
+ &\le D_1+K D_0Y_f .
+\end{align}
+In fact $\av{H J_0}=\av{(p-p^-)J_0}$, $2h-r+\beta r+\lambda X\ge K$, and $M(B_*-X)\ge0$. The coefficient of $p$ is bounded by $J_0(X)+(B_*-X)\eta(X)\le D_1$. The estimate uses no bound on the frequency of hidden jumps.
+
+The scalar inequality $x/(1-e^{-x})\le1+x$ for $x\ge0$ gives $R_\tau^{-1}\preceq I-\tau D_h$. Choose any $\alpha>0$, and let
+\begin{align}
+ E_f&=M_c^{p_0}+D_1+KD_0 Y_f,\nonumber\\
+ \Delta_f&=\max_{v=m,M_c}(\alpha v^{p_0}-v),\qquad
+ h_k=\frac1k\left(\frac{1-1/k}{\alpha}\right)^{k-1}.
+\end{align}
+By Eq.~\eqref{path}, Young's inequality and convexity on $[m,M_c]$, Eq.~\eqref{finiteobs} implies
+\begin{equation}
+ \boxed{\ \sigma\ge
+ \frac{L_f-2[\Delta_f+h_k b_k(\tau)+\alpha\tau E_f]}
+ {1+\alpha\tau M_c^{p_0}/2}.\ }
+ \label{window}
+\end{equation}
+The three observed inputs can all be replaced by upper bounds. The choice $\alpha=(M_c-m)/(M_c^{p_0}-m^{p_0})$ balances the endpoint terms.
+
+\begin{figure}[t]
+ \includegraphics[width=\columnwidth]{window.pdf}
+ \caption{Bounds from reference expectations at $d=0.6$, $g=2.4$, $\Tc=30$ and $\tau=0.01$, using the varying weights of Theorem 3. The comparison uses a uniform upper bound on the endpoint weight. Already four flips give $0.97403$ by Eq.~\eqref{window}, with run probability about $4.19\times10^{-7}$.}
+ \label{fig:window}
+\end{figure}
+
+A simpler, less precise estimate uses only $w\le\sqrt{M_c}o$ in Eq.~\eqref{reverse}. For even $k$ apply the power mean to the spectral measure of $R_\tau^{1/2}VR_\tau^{1/2}$. This gives $(w^\top Vw)^k\le M_c b_k(\tau)(w^\top R_\tau^{-1}w)^{k-1}$. Recompute Eq.~\eqref{window} with $p_0=1$ and $b_k$ multiplied by $M_c$. Figure~\ref{fig:window} compares both methods with identical observation inputs and integration subdivisions. The uniform version uses $\alpha=(1-1/k)(M_c/m)^{1/k}$.
+
+At the same point, for $k=2$, the path bound exceeds $0.82182$. If the allowed excesses above the reference in $P_2$, $I_f$ and $Y_f$ are $10^{-4},10^{-4},10^{-5}$ respectively, it still exceeds $0.7979$. At order eight the ideal bound already exceeds $1.01833$, but $P_8$ is only about $1.7\times10^{-15}$. This shows the importance of reporting the actual probability together with a hierarchy level.
+
+For reference data the gap to $U$ in Eq.~\eqref{window} is $O(1/k)$ for even $k$ if $\tau=O(1/k)$ and $\Tc\ge\log(k)/\chi$ with $\chi=h+\lambda-\sqrt{W+2\beta(g+z)+\beta^2r}>0$. Indeed the normalized two-flip product at zero is the identity, so $b_k(\tau)$ stays bounded. The terminal and omitted integral terms decay as $e^{-\chi\Tc}$, the derivative integrals are bounded uniformly for $1\le p_0\le2$, and $\Delta_f,h_k=O(1/k)$.
+
+\section{Discussion}
+
+At and above the threshold, extra memory in the forward and reverse microscopic motions cannot lower the full-record cost. Two features are decisive. The count coordinate couples the two sides of a switch through one exact drift identity. The spectral comparison distributes a positive state weight over all visible edges, regardless of their topology. With only finite flip information the second step costs a term of order $1/k$, comparable near the transition to the small quadratic remainder. Opposite displacements of the two endpoints obstruct attempts to remove this cost by adjusting the integral alone.
+
+The exact value of $V_\infty$ throughout the saving region, the sharp coefficient of the optimized divergence in Eq.~\eqref{lead}, and sample-size requirements for dependent runs remain distinct questions. The positive-window result provides deterministic sensitivity to errors in expectations. It does not supply confidence levels from a finite trajectory.
+
+\section*{Data and code availability}
+The companion archive \cite{supp} contains the analytic comparisons, finite-network inputs, interval algorithms, coverage receipts and measurements. From the research directory run \texttt{python -B replay.py --full} with CPython 3.12 and PowerShell 7.4 or later. The integer checks do not use an optimizer. For a Python-only verification of the $d=3/5$ boundary run \texttt{count\_bridge.py}. For the finite-order proof run \texttt{window/thresholds.py}. The plotting script uses ReportLab only when figures are regenerated.
+
+\begin{thebibliography}{9}
+\bibitem{skinner} D. J. Skinner and J. Dunkel, Estimating entropy production from waiting time distributions, \href{https://doi.org/10.1103/PhysRevLett.127.198101}{Phys. Rev. Lett. \textbf{127}, 198101 (2021)}.
+\bibitem{nitzan} E. Nitzan, A. Ghosal and G. Bisker, Universal bounds on entropy production inferred from observed statistics, \href{https://doi.org/10.1103/PhysRevResearch.5.043251}{Phys. Rev. Research \textbf{5}, 043251 (2023)}.
+\bibitem{ds} A. V. Dobrynin and A. Stroujkova, When time-reversible sensor records require hidden dissipation, \href{https://arxiv.org/abs/2611.24898}{arXiv:2611.24898}.
+\bibitem{base} ZerooVector, \emph{When extra hidden states lower the cost of a reversible binary sensor record}, Problem 18, Theorem 1 and Discussion, \href{https://github.com/ZerooVector/ai-research-assets/blob/251a41cfc83c1f21d4333e1aa61b3ec511c463e3/\%E9\%9A\%8F\%E6\%9C\%BA\%E7\%83\%AD\%E5\%8A\%9B\%E5\%AD\%A6/2026-12-27\%20\%E5\%BC\%80\%E6\%94\%BE\%E9\%97\%AE\%E9\%A2\%98\%E4\%B8\%8E\%E5\%87\%A0\%E4\%BD\%95\%E9\%9A\%8F\%E6\%9C\%BA\%E5\%8C\%96/18\%20\%E4\%BC\%A0\%E6\%84\%9F\%E5\%99\%A8\%E9\%9D\%99\%E9\%BB\%98\%E6\%97\%B6\%E9\%97\%B4\%E4\%B8\%8E\%E6\%9C\%80\%E4\%BD\%8E\%E8\%80\%97\%E6\%95\%A3/\%E5\%AE\%8C\%E6\%95\%B4\%E8\%AE\%B0\%E5\%BD\%95\%E7\%9A\%84\%E6\%9C\%80\%E4\%BD\%8E\%E8\%80\%97\%E6\%95\%A3/finite/finite.tex}{source manuscript in the research repository}.
+\bibitem{az} M. Aznagulov, Thermodynamic realizability of hidden Markov processes: Attainment, observable certificates, an architecture-independent floor, and the price of architecture, \href{https://arxiv.org/abs/2609.14623}{arXiv:2609.14623}.
+\bibitem{supp} Supplementary derivations and verification for Problem 18, \href{https://github.com/ZerooVector/ai-research-assets/tree/9a6e22df7dcdbf3790b3c9cd3cb3032fb8f83480/\%E9\%9A\%8F\%E6\%9C\%BA\%E7\%83\%AD\%E5\%8A\%9B\%E5\%AD\%A6/2026-12-29\%20\%E4\%BC\%A0\%E6\%84\%9F\%E5\%99\%A8\%E5\%8F\%8C\%E5\%90\%91\%E9\%9A\%90\%E8\%97\%8F\%E6\%A8\%A1\%E6\%80\%81\%E4\%B8\%8E\%E8\%80\%97\%E6\%95\%A3\%E8\%87\%AA\%E4\%B8\%BE}{archived calculations and proofs}. See the \emph{signal} and \emph{window} subdirectories for the continuous covers, and the rapid-flip comparison linked from the index.
+\end{thebibliography}
+\end{document}

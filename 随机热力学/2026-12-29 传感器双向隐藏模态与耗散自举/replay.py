@@ -20,15 +20,18 @@ SCRIPTS = (
     "window/finite.py", "window/audit.py", "window/thresholds.py", "window/order_audit.py",
     "window/witness.py", "window/mix.py", "window/connected.py",
     "window/asymmetric.py", "window/exclusion.py", "window/critical_orders.py",
+    "paper/phase.py",
     "bounds/check.py", "bounds/edge_check.py", "bounds/audit.py",
 )
 
 
 def manifest():
-    paths = [p for d in [ROOT, ROOT/"bounds", ROOT/"signal", ROOT/"window"] for p in d.iterdir()
-             if p.is_file() and p.suffix in (".md", ".py", ".json", ".csv", ".ps1", ".cs")
+    paths = [p for d in [ROOT, ROOT/"bounds", ROOT/"signal", ROOT/"window", ROOT/"paper"] for p in d.iterdir()
+             if p.is_file() and (p.suffix in (".md", ".py", ".json", ".csv", ".ps1", ".cs", ".tex", ".pdf")
+                                 or p.name == ".gitattributes")
              and p != ROOT/"replay.json"]
-    return {p.relative_to(ROOT).as_posix(): sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    return {p.relative_to(ROOT).as_posix(): sha256(p.read_bytes() if p.suffix==".pdf"
+            else p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
             for p in sorted(paths)}
 
 
@@ -38,7 +41,7 @@ def compare():
     changed = sorted(p for p in set(expected)|set(actual) if expected.get(p) != actual.get(p))
     if changed:
         raise ValueError(("Files missing, added or changed", changed))
-    print(len(expected), "file hashes verified (LF)", flush=True)
+    print(len(expected), "file hashes verified (LF for text, original bytes for PDF)", flush=True)
 
 
 if __name__ == "__main__":
