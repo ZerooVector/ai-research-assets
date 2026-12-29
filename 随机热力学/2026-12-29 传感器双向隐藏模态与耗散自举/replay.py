@@ -10,7 +10,7 @@ SCRIPTS = (
     "examples.py", "resonance.py", "endpoints.py", "five.py", "return_check.py",
     "word_count.py", "word_audit.py", "budget_check.py", "ladder.py", "mesh_check.py",
     "refine_check.py", "mode_check.py", "closed_check.py", "closed_dual.py",
-    "asym_check.py", "local_check.py", "local_chain.py",
+    "asym_check.py", "local_check.py", "local_chain.py", "correlation_check.py", "visible_check.py",
     "bounds/check.py", "bounds/edge_check.py", "bounds/audit.py",
 )
 
