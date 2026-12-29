@@ -6,7 +6,8 @@ from hashlib import sha256
 from pathlib import Path
 from arith import ROOT, UPSTREAM
 
-SCRIPTS = ("lower.py","ring_check.py","budget.py","short_check.py","four.py")
+SCRIPTS = ("lower.py","ring_check.py","budget.py","short_check.py","four.py",
+           "universal.py","universal_audit.py")
 
 
 def manifest():
@@ -18,7 +19,7 @@ def manifest():
     paths = [p for p in ROOT.iterdir() if p.is_file() and p.name!="replay.json" and
              p.suffix in (".md",".py",".json",".csv",".tex",".pdf",".png",".svg")]
     files = {p.name:digest(p) for p in sorted(paths)}
-    for name in ["strengths.csv","activity.py","circle.py","optimal_jumps.tex"]:
+    for name in ["README.md","strengths.csv","activity.py","circle.py","optimal_jumps.tex"]:
         files["source/"+name] = digest(UPSTREAM/name)
     return files
 

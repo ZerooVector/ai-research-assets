@@ -1,0 +1,15 @@
+{
+  "step": "1/200",
+  "count": 900,
+  "midpoints_per_log": 96,
+  "margin_lowers": [
+    {
+      "margin_nano": 4378982,
+      "left": "3/2"
+    },
+    {
+      "margin_nano": 7645963,
+      "left": "109/50"
+    }
+  ]
+}
