@@ -17,12 +17,14 @@ SCRIPTS = (
     "rapid_threshold.py", "rapid_examples.py", "rapid_audit.py",
     "joint_local.py", "count_tilt.py", "count_audit.py", "count_bridge.py", "signal/audit.py",
     "signal/strong.py", "signal/weak.py",
+    "window/finite.py", "window/audit.py", "window/thresholds.py", "window/order_audit.py",
+    "window/witness.py", "window/mix.py", "window/connected.py",
     "bounds/check.py", "bounds/edge_check.py", "bounds/audit.py",
 )
 
 
 def manifest():
-    paths = [p for d in [ROOT, ROOT/"bounds", ROOT/"signal"] for p in d.iterdir()
+    paths = [p for d in [ROOT, ROOT/"bounds", ROOT/"signal", ROOT/"window"] for p in d.iterdir()
              if p.is_file() and p.suffix in (".md", ".py", ".json", ".csv", ".ps1", ".cs")
              and p != ROOT/"replay.json"]
     return {p.relative_to(ROOT).as_posix(): sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()

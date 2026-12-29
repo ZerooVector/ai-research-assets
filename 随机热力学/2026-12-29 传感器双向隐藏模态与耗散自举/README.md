@@ -1,6 +1,16 @@
 # 第 18 题　哪些隐藏模态能改变耗散
 
-沿用[完整记录的最低耗散](<../2026-12-27 开放问题与几何随机化/18 传感器静默时间与最低耗散/完整记录的最低耗散/README.md>)中的假设，观测翻转率取一，微观时间反演不交换状态。研究对象是[原稿讨论段](<https://github.com/ZerooVector/ai-research-assets/blob/251a41cfc83c1f21d4333e1aa61b3ec511c463e3/随机热力学/2026-12-27%20开放问题与几何随机化/18%20传感器静默时间与最低耗散/完整记录的最低耗散/finite/finite.tex#L597-L601>)提出的八态及以上问题。所有候选链均要求重现任意长度的完整平稳记录。
+沿用[完整记录的最低耗散](<../2026-12-27 开放问题与几何随机化/18 传感器静默时间与最低耗散/完整记录的最低耗散/README.md>)中的假设，观测翻转率取一，微观时间反演不交换状态。研究对象是[原稿讨论段](<https://github.com/ZerooVector/ai-research-assets/blob/251a41cfc83c1f21d4333e1aa61b3ec511c463e3/随机热力学/2026-12-27%20开放问题与几何随机化/18%20传感器静默时间与最低耗散/完整记录的最低耗散/finite/finite.tex#L597-L601>)提出的八态及以上问题。主问题要求候选链重现任意长度的完整平稳记录。下文另列只保留部分观测的放宽问题。
+
+## 只知道有限观测时
+
+**给定加权积分后要多少阶？** $d=0.6,\ g=2.4,\ \lambda=-0.35,\ \beta=0.300672$ 时，平均翻转率归一。只要加权积分及第 24 阶零间隔翻转密度不超过参照值，就有 $\sigma\ge U=1.13827199093152878\ldots$。即使第 2 至 22 阶的所有偶数阶密度和积分均与参照精确相等，仍有 157 态不可约链严格节省超过 $5.2758\times10^{-14}$。这是给定权重的最低充分偶数阶。对于另一族随 $g$ 变化的权重，给出了整个 $g_{\rm s}<g\le2.86$ 上的精确阶数，临界附近以 $0.36407123\ldots/(g-g_{\rm s})$ 发散。
+
+[最低阶定理与证明](window/阶数分界.md) · [逐边区间核验](window/核验.md) · [完整阶数与分段数据](window/threshold.json) · [六态与 157 态反例](window/反例.md)
+
+**观测时间有限、等待间隔也非零时**，从平稳时刻测加权计数积分和末端计数，再从翻转时刻测短等待概率。取同一 $d,g$，第二族权重，观测时长 30、等待窗口 0.01，参照期望的第 2、4、8 阶给出的耗散下界依次超过 0.82182、0.97403、1.01833。不要求事先限制隐藏活动度。另列单侧观测误差的影响与罕见事件的实际概率。
+
+[正窗口定理与路径引理](window/README.md) · [96 行比较表](window/window.csv) · [常数与输入](window/window.json) · [直接矩阵核对](window/audit.json)
 
 ## 完整记录的全局分界，$0<d<1$
 
@@ -286,6 +296,13 @@ pwsh -NoProfile -File signal/strong.ps1
 python -B signal/strong.py
 pwsh -NoProfile -File signal/weak.ps1
 python -B signal/weak.py
+python -B window/finite.py
+python -B window/audit.py
+python -B window/thresholds.py
+python -B window/order_audit.py
+python -B window/witness.py
+python -B window/mix.py
+python -B window/connected.py
 python -B bounds/check.py
 python -B bounds/edge_check.py
 python -B bounds/audit.py
