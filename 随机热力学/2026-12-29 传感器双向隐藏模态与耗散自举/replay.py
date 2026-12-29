@@ -13,6 +13,7 @@ SCRIPTS = (
     "asym_check.py", "local_check.py", "local_chain.py", "correlation_check.py", "visible_check.py",
     "global_check.py", "global_audit.py", "moment_planes.py",
     "threshold.py", "curvature.py", "two_moments.py", "moment_audit.py",
+    "rapid_threshold.py", "rapid_examples.py", "rapid_audit.py",
     "bounds/check.py", "bounds/edge_check.py", "bounds/audit.py",
 )
 
