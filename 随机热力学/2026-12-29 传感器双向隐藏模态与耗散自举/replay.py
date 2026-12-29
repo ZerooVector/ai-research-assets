@@ -15,7 +15,7 @@ SCRIPTS = (
     "global_check.py", "global_audit.py", "moment_planes.py",
     "threshold.py", "curvature.py", "two_moments.py", "moment_audit.py",
     "rapid_threshold.py", "rapid_examples.py", "rapid_audit.py",
-    "joint_local.py",
+    "joint_local.py", "count_tilt.py", "count_audit.py",
     "bounds/check.py", "bounds/edge_check.py", "bounds/audit.py",
 )
 
