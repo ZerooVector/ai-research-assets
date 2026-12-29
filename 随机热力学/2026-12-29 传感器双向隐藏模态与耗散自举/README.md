@@ -2,6 +2,18 @@
 
 沿用[完整记录的最低耗散](<../2026-12-27 开放问题与几何随机化/18 传感器静默时间与最低耗散/完整记录的最低耗散/README.md>)中的假设，观测翻转率取一，微观时间反演不交换状态。研究对象是[原稿讨论段](<https://github.com/ZerooVector/ai-research-assets/blob/251a41cfc83c1f21d4333e1aa61b3ec511c463e3/随机热力学/2026-12-27%20开放问题与几何随机化/18%20传感器静默时间与最低耗散/完整记录的最低耗散/finite/finite.tex#L597-L601>)提出的八态及以上问题。所有候选链均要求重现任意长度的完整平稳记录。
 
+## 任意隐藏维数下，四态何时达到全局最低值
+
+若 $g\ge1+2\sqrt2$，则对每个 $0<d<1$ 及任意 $N\ge4$，
+$$
+ \boxed{V_\infty=V_N=2d[\operatorname{artanh}d+\operatorname{artanh}(d/g)]}.
+$$
+在 $d\le0.8$ 时只需 $g\ge3.5$，在 $d\le0.6$ 时只需 $g\ge3.092$。所有取等网络都能按符号与相位合并回四态，合并无耗散损失。这些条件充分，尚未证明是全局分界。
+
+[定理与证明](全局最低耗散.md)只用两项可见统计量。平均翻转率为一时，以 $Z$ 表示翻转后停留密度在零点的值，$R$ 表示随机时刻到下一次翻转的平均时间。即使只要求匹配这两个数，最低值也相同。允许误差时有显式线性下界。
+
+例如 $d=0.6,\ g=3.092$，$Z=16/25,\ R=898/943$，最低耗散在 $[1.06762624610117377,1.06762624610117378]$ 内。若两项测量误差均不超过 $10^{-4}$，仍可保证 $\sigma\ge1.06674761389362199$。[六个算例](moment_planes.json)和[两种换基算法核对的 4,740 个系数摘要](global_check.json)可独立重算。
+
 ## 状态预算与耗散的两个增长律
 
 固定 $0<d<1$，令 $\varepsilon=g-d\downarrow0$。每个微观态在时间反演下保持自身，要求完全复现记录，不限制速率或图的形状。记 $L_1=\log(1/\varepsilon)$，$L_{j+1}=\log L_j$，$\log^*$ 为使自变量降至不超过一所需的自然对数次数。
@@ -167,6 +179,9 @@ python -B local_check.py
 python -B local_chain.py
 python -B correlation_check.py
 python -B visible_check.py
+python -B global_check.py
+python -B global_audit.py
+python -B moment_planes.py
 python -B bounds/check.py
 python -B bounds/edge_check.py
 python -B bounds/audit.py
