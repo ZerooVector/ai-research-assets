@@ -1,0 +1,87 @@
+{
+  "unit": 10000000000000000000000,
+  "passed": [
+    {
+      "method": "implicit",
+      "w_min": "10/31",
+      "w_max": "2/5",
+      "boxes": [
+        10,
+        10,
+        10
+      ],
+      "count": 1000,
+      "unresolved": 0,
+      "upper_times_unit": -477254283499406726382442,
+      "index": [
+        9,
+        9,
+        0
+      ],
+      "lower_N_t_R_times_unit": [
+        8138421760618784876640,
+        8785645719643516766410,
+        18119565470233989243115
+      ]
+    },
+    {
+      "method": "Taylor",
+      "w_min": "10/31",
+      "w_max": "2/5",
+      "boxes": [
+        24,
+        32,
+        12
+      ],
+      "count": 9216,
+      "unresolved": 0,
+      "upper_times_unit": -219495173925593492152326,
+      "index": [
+        23,
+        31,
+        0
+      ],
+      "lower_N_t_R_times_unit": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "coarse_w_min": "1/3",
+  "coarse_w_max": "2/5",
+  "coarse_Taylor": [
+    {
+      "boxes": [
+        8,
+        8,
+        8
+      ],
+      "unresolved": 512
+    },
+    {
+      "boxes": [
+        12,
+        10,
+        8
+      ],
+      "unresolved": 696
+    },
+    {
+      "boxes": [
+        16,
+        16,
+        8
+      ],
+      "unresolved": 550
+    },
+    {
+      "boxes": [
+        20,
+        24,
+        10
+      ],
+      "unresolved": 30
+    }
+  ]
+}

@@ -2,7 +2,26 @@
 
 沿用[完整记录的最低耗散](<../2026-12-27 开放问题与几何随机化/18 传感器静默时间与最低耗散/完整记录的最低耗散/README.md>)中的假设，观测翻转率取一，微观时间反演不交换状态。研究对象是[原稿讨论段](<https://github.com/ZerooVector/ai-research-assets/blob/251a41cfc83c1f21d4333e1aa61b3ec511c463e3/随机热力学/2026-12-27%20开放问题与几何随机化/18%20传感器静默时间与最低耗散/完整记录的最低耗散/finite/finite.tex#L597-L601>)提出的八态及以上问题。所有候选链均要求重现任意长度的完整平稳记录。
 
-## 任意隐藏维数下，四态何时达到全局最低值
+## 只测两项等待统计量时的精确分界
+
+令 $s^2=1-d^2,\ W=g^2-d^2,\ A=\operatorname{artanh}d+\operatorname{artanh}(d/g)$，
+$$
+ R_*=1+s^2[A/d-(1+g)/W],\qquad
+ J=(1+2g+d^2)/W .
+$$
+对每个 $0<d<1$，令 $g_2(d)$ 为下式在 $g>d$ 的唯一根，
+$$
+ R_*[2-R_*-s^4/W]=2d^2J^2.
+$$
+
+* $g\ge g_2(d)$ 时，仅匹配翻转率、零间隔密度和平均剩余等待时间，即足以保证四态达到全局最低耗散 $U=2dA$。因此**原题匹配完整记录时，任意有限状态数都不能再省**。取等网络均能无损合并为参照。全信号通用最小门槛 $1+2\sqrt2$ 对这个放宽问题是尖锐的。
+* $g<g_2(d)$ 时，只匹配上述统计量，六态就能严格省功。正负两侧分别匹配也成立。但连续四次翻转的零间隔密度会改变，故不能把它当作完整记录问题的反例。
+
+例如 $d=0.6$ 时，$3.09077150454502<g_2<3.09077150454503$。在 $g=2.4$，只用上述统计量的一条六态链可省约 $4.3221\times10^{-5}$。原稿已排除同点六态复现完整记录的节省。对完整记录与任意多状态，仍待判定的是 $g_{\rm s}(d)\le g<g_2(d)$，其中 $g_{\rm s}(0.6)\simeq2.38499$。
+
+[分界证明](两项统计分界.md) · [15 个根的区间](threshold.json) · [两套曲率核验](curvature.json) · [14 个反例矩阵与 182 个步长](two_moments.json)
+
+## 两项观测的误差界与较简便的充分条件
 
 若 $g\ge1+2\sqrt2$，则对每个 $0<d<1$ 及任意 $N\ge4$，
 $$
@@ -182,6 +201,10 @@ python -B visible_check.py
 python -B global_check.py
 python -B global_audit.py
 python -B moment_planes.py
+python -B threshold.py
+python -B curvature.py
+python -B two_moments.py
+python -B moment_audit.py
 python -B bounds/check.py
 python -B bounds/edge_check.py
 python -B bounds/audit.py
