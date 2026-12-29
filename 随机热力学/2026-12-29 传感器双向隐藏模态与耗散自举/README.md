@@ -2,14 +2,26 @@
 
 沿用[完整记录的最低耗散](<../2026-12-27 开放问题与几何随机化/18 传感器静默时间与最低耗散/完整记录的最低耗散/README.md>)中的假设，观测翻转率取一，微观时间反演不交换状态。研究对象是[原稿讨论段](<https://github.com/ZerooVector/ai-research-assets/blob/251a41cfc83c1f21d4333e1aa61b3ec511c463e3/随机热力学/2026-12-27%20开放问题与几何随机化/18%20传感器静默时间与最低耗散/完整记录的最低耗散/finite/finite.tex#L597-L601>)提出的八态及以上问题。所有候选链均要求重现任意长度的完整平稳记录。
 
-## 完整记录的全局分界，$d=3/5$
+## 完整记录的全局分界，$0.4\le d\le0.98$
+
+**在这段连续信号上，任意有限状态数的分界与原稿的六、七态分界完全相同。** 令 $z=d^2,\ W=g^2-z$，$X_0=[\operatorname{artanh}d+\operatorname{artanh}(d/g)]/d$，$g_{\rm s}(d)$ 为
+$$
+ (1-z)^2(X_0-g/W)^2+4z(1+g)(g+z)/W^2=1
+$$
+在 $g>d$ 的唯一根。临界及以上，任意 $N\ge4$ 的全局最低耗散都是 $2zX_0$，只有无损细化可取等。临界以下，原稿的六态构造已能严格节省。
+
+证明使用快速翻转增长率与一个加权计数积分。对较弱信号重新配对外侧两点，解决了旧谱权在 $d=0.4$ 时变负的问题。八段连续覆盖含 131,220 个参数细盒和 26,521,854 次四次式构造。独立从原始正反流核对 43,320 项。
+
+[定理、物理含义与证明](signal/README.md) · [每段验算](signal/range.csv) · [临界值与正反流复核](signal/audit.json) · [整数区间程序](signal/CountRange.cs)
+
+### 单信号复算，$d=3/5$
 
 **六、七态的分界在这个信号下对任意有限网络成立。** 记 $g_{\rm s}$ 为原稿定理 1 的根，严格包围为 $(2.384987917852544361,2.384987917852544362)$。
 
 * $g\ge g_{\rm s}$ 时，$V_N=V_\infty=2d[\operatorname{artanh}d+\operatorname{artanh}(d/g)]$，$N\ge4$。正反方向均含隐藏模态也不能再降。取等网络恰为参照的无损细化。
 * $d<g<g_{\rm s}$ 时，原稿已证六态能严格节省。此处没有给出该区间内的精确 $V_\infty$。
 
-例如 $g=2.4$ 时，全局最低耗散在 $(1.138271990931528781,1.138271990931528782)$。新证明在 $[g_{\rm s},2.61]$ 使用快速翻转增长率上界与一个加权计数积分。积分偏高有显式误差界。其余信号的全局分界仍需研究。
+例如 $g=2.4$ 时，全局最低耗散在 $(1.138271990931528781,1.138271990931528782)$。单信号证明在 $[g_{\rm s},2.61]$ 使用快速翻转增长率上界与一个加权计数积分。积分偏高有显式误差界。
 
 [主定理与物理量](加权计数分界.md) · [临界点和连续覆盖](加权计数核验.md) · [覆盖与未决盒](count_tilt.json) · [原始边流和 30 条八态链复核](count_audit.json)
 
@@ -219,7 +231,7 @@ $$
 
 ## 复核
 
-在本目录运行 `python -B replay.py --full` 即可一次核对[文件清单](replay.json)和全部证书。CPython 3.12.16 标准库与 PowerShell 7.4 以上，程序只读，先后各按 LF 换行核验 SHA-256。只运行 `python -B replay.py` 会重验 Python 证书和覆盖计数，省略两次整数分块树的重建。也可逐项运行以下程序。
+在本目录运行 `python -B replay.py --full` 即可一次核对[文件清单](replay.json)和全部证书。CPython 3.12.16 标准库与 PowerShell 7.4 以上，程序只读，先后各按 LF 换行核验 SHA-256。只运行 `python -B replay.py` 会重验 Python 证书和覆盖计数，省略 C# 区间树的重建。也可逐项运行以下程序。
 
 ```sh
 python -B examples.py
@@ -253,6 +265,11 @@ python -B rapid_examples.py
 python -B rapid_audit.py
 pwsh -NoProfile -File joint_cover.ps1
 python -B joint_local.py
+python -B count_tilt.py
+python -B count_audit.py
+python -B count_bridge.py
+pwsh -NoProfile -File signal/range.ps1
+python -B signal/audit.py
 python -B bounds/check.py
 python -B bounds/edge_check.py
 python -B bounds/audit.py

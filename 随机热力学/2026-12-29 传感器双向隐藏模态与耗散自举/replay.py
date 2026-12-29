@@ -15,13 +15,13 @@ SCRIPTS = (
     "global_check.py", "global_audit.py", "moment_planes.py",
     "threshold.py", "curvature.py", "two_moments.py", "moment_audit.py",
     "rapid_threshold.py", "rapid_examples.py", "rapid_audit.py",
-    "joint_local.py", "count_tilt.py", "count_audit.py", "count_bridge.py",
+    "joint_local.py", "count_tilt.py", "count_audit.py", "count_bridge.py", "signal/audit.py",
     "bounds/check.py", "bounds/edge_check.py", "bounds/audit.py",
 )
 
 
 def manifest():
-    paths = [p for d in [ROOT, ROOT/"bounds"] for p in d.iterdir()
+    paths = [p for d in [ROOT, ROOT/"bounds", ROOT/"signal"] for p in d.iterdir()
              if p.is_file() and p.suffix in (".md", ".py", ".json", ".csv", ".ps1", ".cs")
              and p != ROOT/"replay.json"]
     return {p.relative_to(ROOT).as_posix(): sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
@@ -48,10 +48,13 @@ if __name__ == "__main__":
             raise RuntimeError("Use PowerShell 7.4+ to replay the C# interval trees.")
         subprocess.run([shell, "-NoProfile", "-File", str(ROOT/"joint_cover.ps1")],
                        cwd=ROOT, check=True)
+        print("Verifying signal/range.ps1", flush=True)
+        subprocess.run([shell, "-NoProfile", "-File", str(ROOT/"signal"/"range.ps1")],
+                       cwd=ROOT, check=True)
     else:
-        print("Checking saved coverage totals only. Use --full to rebuild both interval trees.")
+        print("Checking saved coverage totals only. Use --full to rebuild all interval trees.")
     for name in SCRIPTS:
         print("Verifying", name, flush=True)
         subprocess.run([sys.executable, "-B", "-X", "utf8", str(ROOT/name)], check=True, cwd=ROOT)
     compare()
-    print(len(SCRIPTS)+int(bool(sys.argv[1:])), "checks passed.")
+    print(len(SCRIPTS)+2*int(bool(sys.argv[1:])), "checks passed.")
