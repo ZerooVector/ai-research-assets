@@ -1,0 +1,106 @@
+[
+  {
+    "d": 0.6,
+    "g": 1.5,
+    "normalization": "abs_floor_one",
+    "objective": -1.0956723527106074,
+    "angle": 6.808729192342433e-06,
+    "speeds": [
+      8103.062135962047,
+      8101.194761363132
+    ],
+    "evaluations": 5529,
+    "message": "Maximum number of iterations has been exceeded."
+  },
+  {
+    "d": 0.6,
+    "g": 2.2,
+    "normalization": "abs_floor_one",
+    "objective": -0.07420304845896407,
+    "angle": 6.080611771597244e-05,
+    "speeds": [
+      8102.995564244198,
+      8102.9432792647085
+    ],
+    "evaluations": 5529,
+    "message": "Maximum number of iterations has been exceeded."
+  },
+  {
+    "d": 0.6,
+    "g": 2.385,
+    "normalization": "abs_floor_one",
+    "objective": 0.0005317135179884717,
+    "angle": 9.056873463186843e-05,
+    "speeds": [
+      8103.065602123536,
+      8102.812198994994
+    ],
+    "evaluations": 5529,
+    "message": "Maximum number of iterations has been exceeded."
+  },
+  {
+    "d": 0.6,
+    "g": 2.4,
+    "normalization": "abs_floor_one",
+    "objective": 0.0054514789769846105,
+    "angle": 7.943165897583704e-05,
+    "speeds": [
+      8102.969025662964,
+      8102.93597025475
+    ],
+    "evaluations": 5529,
+    "message": "Maximum number of iterations has been exceeded."
+  },
+  {
+    "d": 0.6,
+    "g": 1.5,
+    "normalization": "discarded_clip",
+    "objective": -872804731.6657227,
+    "angle": 2.690526917770164e-05,
+    "speeds": [
+      8102.979626465308,
+      8088.750151873267
+    ],
+    "evaluations": 5529,
+    "message": "Maximum number of iterations has been exceeded."
+  },
+  {
+    "d": 0.6,
+    "g": 2.2,
+    "normalization": "discarded_clip",
+    "objective": -0.12565596717003968,
+    "angle": 2.775803797594456e-06,
+    "speeds": [
+      8103.0832435605835,
+      8102.244857329594
+    ],
+    "evaluations": 5529,
+    "message": "Maximum number of iterations has been exceeded."
+  },
+  {
+    "d": 0.6,
+    "g": 2.385,
+    "normalization": "discarded_clip",
+    "objective": 0.0007678814735780359,
+    "angle": 5.502500413867573e-06,
+    "speeds": [
+      8102.99337859412,
+      8102.934097911893
+    ],
+    "evaluations": 5529,
+    "message": "Maximum number of iterations has been exceeded."
+  },
+  {
+    "d": 0.6,
+    "g": 2.4,
+    "normalization": "discarded_clip",
+    "objective": 0.0077998872893186855,
+    "angle": 7.657520121906458e-05,
+    "speeds": [
+      8102.985474302093,
+      8102.913230456597
+    ],
+    "evaluations": 5529,
+    "message": "Maximum number of iterations has been exceeded."
+  }
+]
