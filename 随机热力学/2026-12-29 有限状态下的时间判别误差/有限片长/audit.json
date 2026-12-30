@@ -1,0 +1,32 @@
+[
+  {
+    "n": 4,
+    "layers": 34,
+    "nonzero_groups_peak": 54064,
+    "max_missing_units": 275261,
+    "error_percent": [
+      "5.37299560719148018",
+      "5.37299560719148020"
+    ]
+  },
+  {
+    "n": 5,
+    "layers": 31,
+    "nonzero_groups_peak": 276125,
+    "max_missing_units": 2059321,
+    "error_percent": [
+      "5.28681547804916004",
+      "5.28681547804916444"
+    ]
+  },
+  {
+    "n": 7,
+    "layers": 31,
+    "nonzero_groups_peak": 418808,
+    "max_missing_units": 3509091,
+    "error_percent": [
+      "5.25743551651816031",
+      "5.25743551651816472"
+    ]
+  }
+]
