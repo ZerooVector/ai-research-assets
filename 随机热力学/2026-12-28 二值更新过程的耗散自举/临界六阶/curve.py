@@ -49,6 +49,8 @@ def small(w):
     h = y+4*y*y*x0/(1-z*z*y*y)
     c = f*y/(p+1)
     g = 2*c+z*c.first()
+    if (km*(k+1)/y).d.b>=0:
+        return False
     if not satisfied(y.v.a,(y+z*y.first()).v.a,k.d.a,(2*h+z*h.first()).v.a,
                      R.d.a,g.v.a):
         return False
@@ -66,6 +68,8 @@ def middle(w):
     G = 2*r*(k+1)/((1+k*r)*(1+r))
     R = (k+1)*(1-r)/((k-1)*(1+r))
     H = y*z+4*y*y/G
+    if ((k*k-1)/y).d.b>=0:
+        return False
     if not satisfied(k.d.a,y.d.a,-G.d.b,R.d.a,H.d.a):
         return False
     T = H*R.first()/(-G.first())
@@ -117,6 +121,8 @@ def tail():
     assert (1-aux.v).a>0 and kp.v.a>=0
     y = (1-k*r)/(1+k*r)
     assert (k/2-r*kp).v.a>0
+    gcrit = k*kp*y-(k*k-1)*(k/2-r*kp)/((1+k*r)*(1+k*r))
+    assert gcrit.v.b<0
     G0 = 2*(k+1)/((1+k*r)*(1+r))
     gm = G0/2-G0.first()
     D = ((k+1)/(k-1))/((1+r)*(1+r))-2*kp*(1-r)/((k-1)*(k-1)*(1+r))
@@ -126,7 +132,7 @@ def tail():
     assert satisfied((rt/2+rt.first()).v.a,(10-rt*G0).v.a)
     return {"raw_intervals_times_grid":{key:[w.a,w.b] for key,w in (
         ("-G'/r",gm.v),("R'/r",D.v),("rH'",(J/2+J.first()).v),
-        ("rT'",(rt/2+rt.first()).v),("TG",(rt*G0).v))}}
+        ("rT'",(rt/2+rt.first()).v),("TG",(rt*G0).v),("Y^2 b_ratio_prime / r",gcrit.v))}}
 
 
 def compute():
