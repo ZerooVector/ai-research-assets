@@ -1,5 +1,7 @@
 # 六阶节省可以分给多少个隐藏相
 
+> **临界曲线**　[原稿的端点方程和任意有限相数](临界曲线.md)。对所有 $0<a<1$，$Q_*<0$ 就能排除有限全局最小值。临界极点比随 $a$ 从 4 增至极限 $3+2\sqrt2$。例如 $a=0.9,h=5.5$ 也严格不取到。基于 Gao 和 Gao 的变分论证。[17 个临界区间和 9 个检验点](onset.json) · [区间证明及失效对照](曲线复核.md)。
+
 > **有限最小值**　[两极点之比不超过 4](极点比.md) 时，不管允许怎样的图和极点抵消，任意有限相数下的最优成本都严格高于全体有限模型的下确界。含 $h=3$ 的全部允许驱动。基于 Gao 和 Gao 的结构和变分公式，新增范围为 $3<M/L\le4$。[有理数核验](ratio.json)。
 
 > **一般驱动的拓扑限制**　[极点抵消和连通分量](分量.md)证明，单纯并联任意多个至多两相的 B 块都无法降低成本。给出有限全局最优模型的额外必要条件，注明依赖的预印本命题。[13 个精确例子](components.json)。
@@ -92,6 +94,9 @@ python -B ceiling.py
 python -B netcheck.py
 python -B components.py
 python -B ratio.py
+python -B curve.py
+python -B currents.py
+python -B onset.py
 ```
 
 或直接 `python -B replay.py` 核对[文件指纹](replay.json)并复算全部证明项目。[边界层 45 条网络](nested.json)在三种接近方式上另行验证。[双向构造及对照 19 条网络](bimodal.json)的单独说明见[核验记录](双向模态.md)。`scout.py` 只做浮点探索，未放入证明流程。

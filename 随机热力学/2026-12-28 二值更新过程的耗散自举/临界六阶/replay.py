@@ -7,7 +7,8 @@ import subprocess
 
 ROOT=Path(__file__).resolve().parent
 SCRIPTS=["ray.py","reverse.py","nested.py","polynomial.py","bimodal.py",
-         "large.py","ceiling.py","netcheck.py","components.py","ratio.py"]
+         "large.py","ceiling.py","netcheck.py","components.py","ratio.py",
+         "curve.py","currents.py","onset.py"]
 
 
 def manifest():
