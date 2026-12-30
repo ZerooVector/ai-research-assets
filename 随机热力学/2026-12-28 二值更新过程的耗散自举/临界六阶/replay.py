@@ -8,11 +8,13 @@ import subprocess
 ROOT=Path(__file__).resolve().parent
 SCRIPTS=["ray.py","reverse.py","nested.py","polynomial.py","bimodal.py",
          "large.py","ceiling.py","netcheck.py","components.py","ratio.py",
-         "curve.py","currents.py","onset.py","curvature.py","attainment.py","third_phase.py"]
+         "curve.py","currents.py","onset.py","curvature.py","attainment.py","third_phase.py",
+         "threshold.py"]
 
 
 def manifest():
-    return {p.name:sha256(p.read_bytes().replace(b"\r\n",b"\n")).hexdigest()
+    return {p.name:sha256(p.read_bytes() if p.suffix==".pdf"
+                          else p.read_bytes().replace(b"\r\n",b"\n")).hexdigest()
             for p in sorted(ROOT.iterdir()) if p.suffix in (".md",".py",".json",".csv",".tex",".pdf")
             and p.name!="replay.json"}
 
