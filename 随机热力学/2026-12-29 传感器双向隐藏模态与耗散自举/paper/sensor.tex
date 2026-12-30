@@ -25,7 +25,7 @@
 at arbitrary finite state count}
 
 \begin{abstract}
-A binary sensor can have time-reversible output and still force a positive entropy production rate in every microscopic Markov realization. We determine exactly when extra states lower the cost of the four-state reference sensor. The threshold found previously through seven states holds at every finite state count. Above and on the threshold, every minimizer reduces to the reference without entropy loss. Our lower bound uses a weighted count integral and the growth rate of rapid-switch densities. It allows arbitrary visible connections and places no uniform bound on hidden rates. We also ask how many successive flips suffice if the growth rate is unavailable. With one adjustable count integral, the required even order diverges inversely with distance to the threshold. At a fixed pair of weights we prove a cutoff of 24 and construct an irreducible witness matching all eleven lower even densities exactly. A separate bound uses finite observation times and strictly positive waiting windows.
+A binary sensor can have time-reversible output and still force a positive entropy production rate in every microscopic Markov realization. We determine exactly when extra states lower the cost of the four-state reference sensor. The threshold found previously through seven states holds at every finite state count. Above and on the threshold, every minimizer reduces to the reference without entropy loss. Our lower bound uses a weighted count integral and the growth rate of rapid-switch densities. It allows arbitrary visible connections and places no uniform bound on hidden rates. We also ask how many successive flips suffice if the growth rate is unavailable. With one adjustable count integral, the required even order diverges inversely with distance to the threshold. At contrast $0.6$ and kinetic parameter $2.4$ the optimal order is exactly 16. A 77-state irreducible witness matches all seven lower even densities exactly. A separate bound uses finite observation times and strictly positive waiting windows.
 \end{abstract}
 \maketitle
 
@@ -444,7 +444,7 @@ On the side with the new largest coordinate, the last edge requires care. Equati
 \end{equation}
 For $D>0$ the correction to $R_-$ is the square $D(u_1-dJ/D)^2$. Direct expansion before introducing any square root of $D$ gives Eqs.~\eqref{plus} and \eqref{minus} without a sign assumption on $D$. Thus both polynomials must be nonnegative at all real slopes for a sufficient test.
 
-For $d=0.6$ and $g=2.4$, fix the slopes at the minimizing values of Eqs.~\eqref{minus} and \eqref{plus} evaluated at $q=0.63745859$, $n=0.05581407$, $k=14$. Their convex combination with weight $0.3535269$ on Eq.~\eqref{minus} is affine in the actual $q,n$. Its two slopes are strictly negative and its value at $q=-1,n=0$ is less than $-0.00084886$. Convergence gives $q>-1$ and $n\ge0$. Thus at this point the optimum over all single integrals lies between orders 16 and 24 inclusive.
+For $d=0.6$ and $g=2.4$, fix the slopes at the minimizing values of Eqs.~\eqref{minus} and \eqref{plus} evaluated at $q=0.63745859$, $n=0.05581407$, $k=14$. Their convex combination with weight $0.3535269$ on Eq.~\eqref{minus} is affine in the actual $q,n$. Its two slopes are strictly negative and its value at $q=-1,n=0$ is less than $-0.00084886$. Convergence gives $q>-1$ and $n\ge0$. Thus no single integral suffices below order 16. Appendix~\ref{app:sixteen} attains this bound with a state-dependent test.
 
 \theoremtext{Theorem 4}
 Let $k_{\rm opt}$ minimize the sufficient even order over $0\le\beta<1$ and real $\lambda$ with finite reference integral. For every fixed $0<d<1$, $k_{\rm opt}$ is infinite at and below $\gs$, finite above it, and of order $1/(g-\gs)$ on approaching it from above.
@@ -582,12 +582,113 @@ For reference data the gap to $U$ in Eq.~\eqref{window} is $O(1/k)$ for even $k$
 
 \section{Discussion}
 
-At and above the threshold, extra memory in the forward and reverse microscopic motions cannot lower the full-record cost. Two features are decisive. The count coordinate couples the two sides of a switch through one exact drift identity. The spectral comparison distributes a positive state weight over all visible edges, regardless of their topology. With only finite flip information the second step costs a term of order $1/k$, comparable near the transition to the small quadratic remainder. Opposite displacements of the two endpoints obstruct attempts to remove this cost by adjusting the integral alone.
+At and above the threshold, extra memory in the forward and reverse microscopic motions cannot lower the full-record cost. Two features are decisive. The count coordinate couples the two sides of a switch through one exact drift identity. The spectral comparison distributes a positive state weight over all visible edges, regardless of their topology. With only finite flip information the second step costs a term of order $1/k$, comparable near the transition to the small quadratic remainder. At one fixed point, retaining the parity of the steps removes that loss in the antisymmetric direction and gives the sharp order (Appendix~\ref{app:sixteen}).
 
 The exact value of $V_\infty$ throughout the saving region, the sharp coefficient of the optimized divergence in Eq.~\eqref{lead}, and sample-size requirements for dependent runs remain distinct questions. The positive-window result provides deterministic sensitivity to errors in expectations. It does not supply confidence levels from a finite trajectory.
 
 \section*{Data and code availability}
-The companion archive \cite{supp} contains the analytic comparisons, finite-network inputs, interval algorithms, coverage receipts and measurements. From the research directory run \texttt{python -B replay.py --full} with CPython 3.12 and PowerShell 7.4 or later. The integer checks do not use an optimizer. For a Python-only verification of the $d=3/5$ boundary run \texttt{count\_bridge.py}. For the finite-order proof run \texttt{window/thresholds.py}. The plotting script uses ReportLab only when figures are regenerated.
+The companion archive \cite{supp} contains the analytic comparisons, finite-network inputs, interval algorithms, coverage receipts and measurements. From the research directory run \texttt{python -B replay.py --full} with CPython 3.12 and PowerShell 7.4 or later. The integer checks do not use an optimizer. For a Python-only verification of the $d=3/5$ boundary run \texttt{count\_bridge.py}. For the finite-order proofs use the scripts in the \emph{window} subdirectory, including \texttt{thresholds.py} and \texttt{sixteen.py}. The plotting script uses ReportLab only when figures are regenerated.
+
+\appendix
+\section{An optimal sixteenth-order test}
+\label{app:sixteen}
+
+\theoremtext{Theorem 5}
+At $d=3/5$ and $g=12/5$ the minimum even order over single count integrals is exactly 16. For the choice
+\begin{align}
+ \lambda&=-0.35846,\quad \beta=0.302454,\nonumber\\
+ R_0&=8974990625000/3316989533509 ,
+\end{align}
+every normalized network satisfies
+\begin{equation}
+ \boxed{\sigma\ge U-KS(R-R_0)-(D/8)(b_{16}-1).}
+ \label{sharp16}
+\end{equation}
+Only two upper bounds are needed. With both excesses at most $10^{-4}$, this gives $\sigma>1.13808027$.
+
+\prf
+Section~\ref{sec:best} excludes every integral at order 14 and below. For these particular weights, a 77-state irreducible network with $R=R_0$ and $b_2=b_4=\cdots=b_{14}=1$ saves more than $3.62569\times10^{-12}$. It uses two four-state auxiliaries and seven odd cycles, with $L=10^8$, in the construction of Sec.~\ref{sec:orders}. The third density differs. The stationary flows and the exact matching equations are in Ref.~\cite{supp}.
+
+For sufficiency the scalar comparison of Sec.~\ref{sec:orders} loses too much. At $k=16$ the coefficient $R_--\e A_2$ is less than $-0.01295$. We recover the missing curvature by conditioning on the position in the sequence of flips. Below $q=0.64154$, $n=0.05601$, $\e=1/15$. In Eq.~\eqref{mass} take the exterior pairing $y=x$ ($\nu=1$), project at the tail cutoff of Sec.~\ref{sec:verify} and set
+\begin{align}
+ A_i^*&=D+(1+\e)(C_i-D)>0,\nonumber\\
+ L_i&=\log(A_i^*/D)/(1+\e).
+\end{align}
+On nonisolated vertices define $U_{i,t}=((M/s)^t\one)_i$. For $1\le t<k$ let $I_t$ be the odd-step indicator and $D_t=1+\e-2I_t$. Put $D_k=0$. For any state coefficients $|\gamma_i|\le0.004$ take
+\begin{equation}
+ W_{i,t}=A_i^*(1+D_t\gamma_i)/U_{i,t}\quad(t<k),
+ \qquad W_{i,k}=D .
+\end{equation}
+With $\eta=\frac12\log(F/G)$ and $\mathbb A$ averaging the two directions and $k$ positions, define
+\begin{equation}
+ P_{ij}=\mathbb A\,e^{\pm\eta}W_{i,t}U_{j,t-1}.
+\end{equation}
+The minus sign exchanges $i,j$. The row recursion for $U$ and $\sum_{t<k}D_t=0$ imply
+\begin{equation}
+ \av C+D(b_k-1)/k\ \ge\
+ \sum_{\{i,j\}}\frac{2\sqrt{FG}}s P_{ij}.
+\end{equation}
+Only visibly isolated states can leave a positive surplus. Thus it suffices to prove Eq.~\eqref{edge} with $\sqrt{C_1C_2}$ replaced by $P_{ij}$. Each $\gamma_i$ must work for all its neighbors.
+
+Put $\alpha=(L_i+L_j)/2$, $\delta=(L_i-L_j)/2$ and $m=D e^\alpha$. In $P_{ij}/m$ the logarithms telescope apart from $\log(1+D_t\gamma_i)$. Using $\mathbb A D_t^2=14/15$ and the quadratic lower bound on $\log(1+x)$ with coefficient $1/[2(1-|x|)^2]$ gives everywhere
+\begin{equation}
+ P_{ij}\ge(1-0.0000076)m .
+ \label{far16}
+\end{equation}
+
+\subsection{A state test for the two phases}
+
+Let $\chi_i=1$ when $|X_i-b|\le0.08 f$ and $\chi_i=-1$ when $|\phi(X_i)-b|\le0.08 f$. These regions are disjoint. Otherwise set $\gamma_i=0$. For the assigned vertices put $\eta_0=\At d$, $\Theta=4.717093$ and
+\begin{align}
+ h_t&=(1+4\,\mathbf1_{\{1,k-1\}}(t))/16,\nonumber\\
+ \omega&=\sum_{t=1}^{k-1}h_t\,\e t-1=-7/30,\quad
+ \sum_{t=1}^{k-1}h_t I_t=1,\nonumber\\
+ \gamma_i&=\operatorname{clip}\left(
+ \frac{\sum_{t<k}h_t(\log U_{i,t}-\chi_i I_t\eta_0)-L_i}
+ {\omega+\chi_i\Theta}-L_i\right),
+\end{align}
+where clipping is to $[-0.004,0.004]$ and sums start at one. Near contact, $\rho=\max|x_i|\le0.08$, the oriented pair has labels $+1,-1$. Write $e=\eta-\eta_0-\Theta\alpha$, $b_c=\delta-\operatorname{clip}(\delta)$ and
+\begin{align}
+ u_{i,t}&=\log U_{i,t}-\e t\alpha-\chi_i I_t(\eta+\delta),\quad t<k,\nonumber\\
+ \Delta_{i,t}&=u_{j,t-1}-u_{i,t},\qquad u_{i,0}=u_{i,k}=0 .
+\end{align}
+The last boundary value is auxiliary. Clipping has secant slopes $\xi_i\in[0,1]$, so
+\begin{equation}
+ \mu_i=\gamma_i+\chi_i\delta
+ =\chi_i b_c+\xi_i\frac{\sum_{t<k}h_tu_{i,t}+\chi_i e}
+ {\omega+\chi_i\Theta}.
+\end{equation}
+The strengthened inequality is
+\begin{align}
+ P_{ij}/m&\ge1+\tfrac12(T_\delta-0.065 e^2),\nonumber\\
+ T_\delta&=\e\delta^2-0.14 b_c^2-2\delta^4 .
+ \label{near16}
+\end{align}
+
+Indeed $P_{ij}/m=\mathbb A Z_{i,t} e^{\Delta_{i,t}}$ with $Z_{i,t}=e^{r_{i,t}}(1+D_t\gamma_i)$, $r_{i,t}=\e\chi_i\delta$ until the last step and $r_{i,k}=-\chi_i\delta$. Monotonicity of $C$ on this neighborhood gives $-0.023309<L_i<0.027147$, hence $|\delta|<0.026$. If any $|\Delta_{i,t}|\ge0.10$, the corresponding logarithm has magnitude at least $0.074$. The exponential remainder beyond its tangent at zero contributes at least $0.074^2(1-0.074/3)/(4k)$ to Eq.~\eqref{far16} in units of $m$, enough for Eq.~\eqref{near16}.
+
+Otherwise $\mathbb A Z\ge1+\e\delta^2/2$ by the two hyperbolic cosines. The exponential remainder in $\Delta$ is at least $0.46\Delta^2$ after multiplication by $Z$. Write
+\begin{align}
+ Z_{i,t}={}&1+(-1)^{t+1}\chi_i\delta
+       +D_t z_i\mu_i+E_{i,t},\nonumber\\
+ z_i={}&\exp(\e\chi_i\delta).
+\end{align}
+The first two terms times $\Delta$ cancel in the average by adjacent-step exchange. The error satisfies $|E_{i,t}|/\delta^2\le [\e^2/2+\e(1+\e)]/(1-0.026\e)$ until the last step, and $1/[2(1-0.026)]$ there. This gives $\mathbb A E^2/0.04<0.54\delta^4$ for nonzero $\delta$, with $E=0$ at zero. Absorb $2\mathbb A E\Delta$ by completing a square. It remains to check
+\begin{align}
+ \mathbb A[0.88\Delta^2+2D_t z_i\mu_i\Delta]
+   +0.14 b_c^2+0.065 e^2\ge0 .
+ \label{matrix16}
+\end{align}
+There are thirty free $u$ variables and two scalars $b_c,e$. The matrix is separately affine in $\xi_i,\xi_j\in[0,1]$ and $z_i,z_j\in[0.998,1.002]$. All sixteen corner matrices are positive definite by rational elimination. A second implementation reconstructs the entries by polarization and checks every leading minor by fraction-free elimination.
+
+\subsection{Closing the edge bound}
+
+Let $Q_0$ denote the lower quartic from Eq.~\eqref{quartic}, using $1.1$ as in Sec.~\ref{sec:orders} and deleting the geometric term. For $\rho\ge0.08$ the check adds $(1-w^2)(1-0.0000076)\sqrt{C'_1C'_2}$ using Eq.~\eqref{minorant}. For $\rho\le0.08$ use Eq.~\eqref{near16} and $e^2\le4\sinh^2(e/2)$. The quartic to verify is
+\begin{align}
+ Q_0&+(1-w^2)m(1+T_\delta/2)\nonumber\\
+    &-0.13m\big[w\cosh(\Theta\alpha/2)-\sinh(\Theta\alpha/2)\big]^2 .
+\end{align}
+Here $(1-w^2)\sinh^2(e/2)=[w\cosh(\Theta\alpha/2)-\sinh(\Theta\alpha/2)]^2$. Near the origin $\delta=(Jd/D)m_-+O(\rho^2)$. The term $m\e\delta^2/2$ recovers precisely the lost antisymmetric second-order coefficient. For $0<\rho\le0.0025$, apply the cubic test in Sec.~\ref{sec:verify} first with the minorant of Eq.~\eqref{minorant}. The cubic lower remainder before the corrections exceeds $0.0798\rho^3$ off contact, retaining $(w-w_0)^2/4$. The cubic debit is below $0.05964\rho^3$ and the residual quadratic debit at most $1.35\times10^{-16}\rho^2$. Both $R_+-\e A_2$ and $R_-$ exceed $0.00047$. At $\rho=0$ the original lower quartic is $w^2[2(2-D)+1.6w+1.1w^2]$, which dominates the subtraction $0.13D w^2$ on $[-1/3,1]$. On the remaining domain, two outward-rounded interpolation covers test $27\,283$ quartics including repeated corners. Ref.~\cite{supp} provides all derivative bounds, integer tests and input parameters. This proves Eq.~\eqref{sharp16}. \eop
 
 \begin{thebibliography}{9}
 \bibitem{skinner} D. J. Skinner and J. Dunkel, Estimating entropy production from waiting time distributions, \href{https://doi.org/10.1103/PhysRevLett.127.198101}{Phys. Rev. Lett. \textbf{127}, 198101 (2021)}.
@@ -595,6 +696,6 @@ The companion archive \cite{supp} contains the analytic comparisons, finite-netw
 \bibitem{ds} A. V. Dobrynin and A. Stroujkova, When time-reversible sensor records require hidden dissipation, \href{https://arxiv.org/abs/2611.24898}{arXiv:2611.24898}.
 \bibitem{base} ZerooVector, \emph{When extra hidden states lower the cost of a reversible binary sensor record}, Problem 18, Theorem 1 and Discussion, \href{https://github.com/ZerooVector/ai-research-assets/blob/251a41cfc83c1f21d4333e1aa61b3ec511c463e3/\%E9\%9A\%8F\%E6\%9C\%BA\%E7\%83\%AD\%E5\%8A\%9B\%E5\%AD\%A6/2026-12-27\%20\%E5\%BC\%80\%E6\%94\%BE\%E9\%97\%AE\%E9\%A2\%98\%E4\%B8\%8E\%E5\%87\%A0\%E4\%BD\%95\%E9\%9A\%8F\%E6\%9C\%BA\%E5\%8C\%96/18\%20\%E4\%BC\%A0\%E6\%84\%9F\%E5\%99\%A8\%E9\%9D\%99\%E9\%BB\%98\%E6\%97\%B6\%E9\%97\%B4\%E4\%B8\%8E\%E6\%9C\%80\%E4\%BD\%8E\%E8\%80\%97\%E6\%95\%A3/\%E5\%AE\%8C\%E6\%95\%B4\%E8\%AE\%B0\%E5\%BD\%95\%E7\%9A\%84\%E6\%9C\%80\%E4\%BD\%8E\%E8\%80\%97\%E6\%95\%A3/finite/finite.tex}{source manuscript in the research repository}.
 \bibitem{az} M. Aznagulov, Thermodynamic realizability of hidden Markov processes: Attainment, observable certificates, an architecture-independent floor, and the price of architecture, \href{https://arxiv.org/abs/2609.14623}{arXiv:2609.14623}.
-\bibitem{supp} Supplementary derivations and verification for Problem 18, \href{https://github.com/ZerooVector/ai-research-assets/tree/9a6e22df7dcdbf3790b3c9cd3cb3032fb8f83480/\%E9\%9A\%8F\%E6\%9C\%BA\%E7\%83\%AD\%E5\%8A\%9B\%E5\%AD\%A6/2026-12-29\%20\%E4\%BC\%A0\%E6\%84\%9F\%E5\%99\%A8\%E5\%8F\%8C\%E5\%90\%91\%E9\%9A\%90\%E8\%97\%8F\%E6\%A8\%A1\%E6\%80\%81\%E4\%B8\%8E\%E8\%80\%97\%E6\%95\%A3\%E8\%87\%AA\%E4\%B8\%BE}{archived calculations and proofs}. See the \emph{signal} and \emph{window} subdirectories for the continuous covers, and the rapid-flip comparison linked from the index.
+\bibitem{supp} Supplementary derivations and verification for Problem 18, \href{https://github.com/ZerooVector/ai-research-assets/tree/0e616b69e15c6b412896004e412d9151e546b9ce/\%E9\%9A\%8F\%E6\%9C\%BA\%E7\%83\%AD\%E5\%8A\%9B\%E5\%AD\%A6/2026-12-29\%20\%E4\%BC\%A0\%E6\%84\%9F\%E5\%99\%A8\%E5\%8F\%8C\%E5\%90\%91\%E9\%9A\%90\%E8\%97\%8F\%E6\%A8\%A1\%E6\%80\%81\%E4\%B8\%8E\%E8\%80\%97\%E6\%95\%A3\%E8\%87\%AA\%E4\%B8\%BE}{archived calculations and proofs}. See the \emph{signal} and \emph{window} subdirectories for the continuous covers, and the rapid-flip comparison linked from the index.
 \end{thebibliography}
 \end{document}
