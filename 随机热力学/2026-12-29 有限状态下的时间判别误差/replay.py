@@ -7,7 +7,8 @@ from pathlib import Path
 from arith import ROOT, UPSTREAM
 
 SCRIPTS = ("lower.py","ring_check.py","budget.py","short_check.py","four.py",
-           "universal.py","universal_audit.py","split.py","coefficient.py")
+           "universal.py","universal_audit.py","split.py","coefficient.py",
+           "six.py","six_audit.py","six_movie.py","even.py")
 
 
 def manifest():
