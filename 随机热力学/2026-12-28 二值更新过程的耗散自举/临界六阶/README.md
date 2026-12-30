@@ -1,5 +1,7 @@
 # 六阶节省可以分给多少个隐藏相
 
+> **最新结果**　[频谱约束](频谱约束.md)用 32 个 B 相把 $h=3$ 的一般模型节省下界提高到 **0.05314373716810096**。[具体实现](large.json)也核验了 $a=10^{-6}$ 时的逐边成本。对下述双向构造的极限优化，允许任意多个固定内点，系数严格小于 **0.05376449194**。上界没有覆盖一般模型。
+
 [第 17 题总入口](../README.md) · [原题留下的问题](<https://github.com/ZerooVector/ai-research-assets/blob/8143633773e5c7faae03078effcabb2df9940e19/随机热力学/2026-12-27%20开放问题与几何随机化/17%20隐藏状态与实现耗散/README_zh.md#L209>) · [射线证明](凹包.md) · [接近真实边界](边界层.md) · [原始数值](ray.json)
 
 观测为交替独立的 A、B 停留。A 为指数分布，B 的平均停留时长取一。在平稳时刻条件于 B 的剩余停留存活函数满足
@@ -81,6 +83,9 @@ python -B reverse.py
 python -B nested.py
 python -B polynomial.py
 python -B bimodal.py
+python -B large.py
+python -B ceiling.py
+python -B netcheck.py
 ```
 
 或直接 `python -B replay.py` 核对[文件指纹](replay.json)并复算全部证明项目。[边界层 45 条网络](nested.json)在三种接近方式上另行验证。[双向构造及对照 19 条网络](bimodal.json)的单独说明见[核验记录](双向模态.md)。`scout.py` 只做浮点探索，未放入证明流程。

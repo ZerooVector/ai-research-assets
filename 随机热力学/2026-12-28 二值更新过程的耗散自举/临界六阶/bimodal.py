@@ -115,7 +115,7 @@ def dot(p, y, z):
 
 def apply(A, v):
     assert len(A) == len(v)
-    return [sum(w*t for w, t in zip(r, v)) for r in A]
+    return [sum(w*t for w, t in zip(r, v) if w.lo or w.hi) for r in A]
 
 
 def tridiag(p, C):
@@ -285,8 +285,11 @@ def witness(a, mass, y, cuts, code, h=it(3), prefactor=None, full=False):
             zero(mu[i]*S[i][i-1]-N[i-1])
     z = [it(1)]*n
     h0, h1 = it(1), it(-1)
-    for _ in range(2*n+1):
-        zero(sum(t*f for t, f in zip(mu, z))-h0, 18)
+    for j in range(2*n+1):
+        res = sum(t*f for t, f in zip(mu, z))-h0
+        if not (res.lo <= 0 <= res.hi and res.hi-res.lo < 10**(DIGITS-18)):
+            raise ArithmeticError(("unresolved derivative", j, res.lo, res.hi, DIGITS))
+        zero(res, 18)
         z = apply(S, z)
         h0, h1 = h1, -(2+h)*h1-(1+h+a*a)*h0
     ext = sum(cost(x1, x2) for x1, x2 in zip(alpha, delta))
