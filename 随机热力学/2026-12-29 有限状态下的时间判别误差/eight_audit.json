@@ -1,0 +1,329 @@
+{
+  "orbit_sizes": [
+    576,
+    1152,
+    64,
+    576,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    576,
+    1152,
+    576,
+    1152,
+    576,
+    576,
+    576,
+    1152,
+    1152,
+    1152,
+    1152,
+    576,
+    1152,
+    1152,
+    1152,
+    576,
+    1152,
+    576,
+    576,
+    576,
+    1152,
+    384,
+    384,
+    1152,
+    1152,
+    1152,
+    1152,
+    1152,
+    192,
+    192
+  ],
+  "recursion": [
+    {
+      "class": 0,
+      "nodes": 343004,
+      "orders": 81532,
+      "digest": "77841691afaebba18cff89f9128f96adb9fc73a10a5e072ca58e6f4f54118a8a"
+    },
+    {
+      "class": 1,
+      "nodes": 16652,
+      "orders": 2416,
+      "digest": "8b05ede20c23b934eb959dce17ba862fe3ed9eb76258daf7fb8177a63d78ec6d"
+    },
+    {
+      "class": 2,
+      "nodes": 31,
+      "orders": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "class": 3,
+      "nodes": 1085,
+      "orders": 55,
+      "digest": "d6b9c1a2c21efc757da53b48a3b735b467ab68245ea4d67889cb6a9c4ee63c03"
+    },
+    {
+      "class": 4,
+      "nodes": 2641,
+      "orders": 161,
+      "digest": "46692774f9380c2726fa981017ad8505e3c1f525f2918708ce27501258af9e35"
+    },
+    {
+      "class": 5,
+      "nodes": 3896,
+      "orders": 336,
+      "digest": "5073e57f4fe1cf0bd256a2563635ff72b0beef93cc2a65c7db16600c19d92867"
+    },
+    {
+      "class": 6,
+      "nodes": 3225,
+      "orders": 218,
+      "digest": "f28e87a48320285992c0f1e4fc0658603eff253c29bd76b7a105317f12075df2"
+    },
+    {
+      "class": 7,
+      "nodes": 2585,
+      "orders": 158,
+      "digest": "8c86a1b02d249020fd4ed1d2432f9648d0e99328b743ad4c7af65985c62d0b82"
+    },
+    {
+      "class": 8,
+      "nodes": 4047,
+      "orders": 361,
+      "digest": "95edfc68d01701b519d00abfd9d22c24abb28eb15af72de93ccf10d9d6e6fc7c"
+    },
+    {
+      "class": 9,
+      "nodes": 3749,
+      "orders": 281,
+      "digest": "c6c30cebe4008338b3eb66ed3f365f6b311a0b0981c4b30d7fd49c6b686717a2"
+    },
+    {
+      "class": 10,
+      "nodes": 5493,
+      "orders": 470,
+      "digest": "8414aead61d4ce7665c7a60ffd8498cc8109434d12da54ce3bac1ee455c873d2"
+    },
+    {
+      "class": 11,
+      "nodes": 7557,
+      "orders": 410,
+      "digest": "4b5058fb545b7a5612be16b8a590b8ae019fc6e0555aaaa02ddcabada8e150ab"
+    },
+    {
+      "class": 12,
+      "nodes": 9,
+      "orders": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "class": 13,
+      "nodes": 16,
+      "orders": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "class": 14,
+      "nodes": 159,
+      "orders": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "class": 15,
+      "nodes": 74,
+      "orders": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "class": 16,
+      "nodes": 158,
+      "orders": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "class": 17,
+      "nodes": 71,
+      "orders": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "class": 18,
+      "cubic": true
+    },
+    {
+      "class": 19,
+      "cubic": true
+    },
+    {
+      "class": 20,
+      "cubic": true
+    },
+    {
+      "class": 21,
+      "cubic": true
+    },
+    {
+      "class": 22,
+      "cubic": true
+    },
+    {
+      "class": 23,
+      "cubic": true
+    },
+    {
+      "class": 24,
+      "cubic": true
+    },
+    {
+      "class": 25,
+      "cubic": true
+    },
+    {
+      "class": 26,
+      "cubic": true
+    },
+    {
+      "class": 27,
+      "cubic": true
+    },
+    {
+      "class": 28,
+      "cubic": true
+    },
+    {
+      "class": 29,
+      "cubic": true
+    },
+    {
+      "class": 30,
+      "cubic": true
+    },
+    {
+      "class": 31,
+      "cubic": true
+    },
+    {
+      "class": 32,
+      "cubic": true
+    },
+    {
+      "class": 33,
+      "cubic": true
+    },
+    {
+      "class": 34,
+      "cubic": true
+    },
+    {
+      "class": 35,
+      "cubic": true
+    },
+    {
+      "class": 36,
+      "cubic": true
+    },
+    {
+      "class": 37,
+      "cubic": true
+    },
+    {
+      "class": 38,
+      "cubic": true
+    },
+    {
+      "class": 39,
+      "cubic": true
+    },
+    {
+      "class": 40,
+      "nodes": 61757,
+      "orders": 9572,
+      "digest": "72835a8292ee8e9a0d3f66c4ddccc3d9f2004c2c8471dc63b0837acacfb6795c"
+    },
+    {
+      "class": 41,
+      "nodes": 8077,
+      "orders": 630,
+      "digest": "39a899206c0a2ba7ed96abef1daf838874dbf14e22cd0e623b49b63596bc7785"
+    },
+    {
+      "class": 42,
+      "nodes": 7353,
+      "orders": 558,
+      "digest": "5da542d031144b34c1ba39707e0bd5fa9e8bace6014e8454fd435c87bc70dbba"
+    },
+    {
+      "class": 43,
+      "nodes": 533,
+      "orders": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "class": 44,
+      "nodes": 837,
+      "orders": 8,
+      "digest": "64a1b6e9e3451179a002da663705a1acfdde7da88588925b681f6a3a5bade138"
+    },
+    {
+      "class": 45,
+      "nodes": 794,
+      "orders": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "class": 46,
+      "nodes": 832,
+      "orders": 5,
+      "digest": "89e949b4182945b8b41363d3c774abe0b55a930e5ca0be1cdb33689bff35d2f1"
+    },
+    {
+      "class": 47,
+      "nodes": 972,
+      "orders": 8,
+      "digest": "bf1176cc8ea5804557eac26f33b9d554269d372040444a30bac84ac8a0d9089e"
+    },
+    {
+      "class": 48,
+      "nodes": 11658,
+      "orders": 1176,
+      "digest": "064c527df9fd2bb74a9b54bcd9b5585503211ff295d81d38f95c33f74683647d"
+    },
+    {
+      "class": 49,
+      "nodes": 11826,
+      "orders": 1209,
+      "digest": "d30967af1426a44a5baca2f905987fbfcb5a9ae8e8b2dc25a4e196a26a95c712"
+    }
+  ],
+  "independent_optimum": {
+    "score": [
+      "0.9099345756103596767007649239809326290666981113861598909290389670321730066138551820950821156117002007468335078863312",
+      "0.9099345756103596767007649239809326290666981113861598909290389670321730066138551820950821156117002007468335078863313"
+    ],
+    "cycle_count": 367,
+    "minimum_cycle_mean": [
+      "0.0900654243896403232992350760190673709333018886138401090709610329678269933861448179049178843882997992531664921136687008",
+      "0.0900654243896403232992350760190673709333018886138401090709610329678269933861448179049178843882997992531664921136687009"
+    ],
+    "pairs": 72,
+    "minors": 40,
+    "minimum_minor": [
+      "0.002177593103740",
+      "0.002177593103741"
+    ]
+  }
+}

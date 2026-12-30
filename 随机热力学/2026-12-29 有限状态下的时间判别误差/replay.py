@@ -8,7 +8,8 @@ from arith import ROOT, UPSTREAM
 
 SCRIPTS = ("lower.py","ring_check.py","budget.py","short_check.py","four.py",
            "universal.py","universal_audit.py","split.py","coefficient.py",
-           "six.py","six_audit.py","six_movie.py","even.py")
+           "six.py","six_audit.py","six_movie.py","even.py",
+           "eight_screen.py","eight.py","eight_audit.py","eight_movie.py")
 
 
 def manifest():
