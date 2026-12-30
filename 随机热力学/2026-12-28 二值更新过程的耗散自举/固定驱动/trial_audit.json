@@ -1,0 +1,86 @@
+{
+  "orientation36": [
+    "2.7455028479817291265461256372",
+    "2.7455028479817291265461256373"
+  ],
+  "unverified_searches": {
+    "bi100_10_50_0.25.json": {
+      "step": 14,
+      "status": "optimal_inaccurate",
+      "estimate": 2.710219346999062,
+      "cuts": 3746
+    },
+    "bi100_12_24_0.4.json": {
+      "step": 13,
+      "status": "optimal_inaccurate",
+      "estimate": 2.710924666009766,
+      "cuts": 3423
+    },
+    "bi100_16_100_0.2.json": {
+      "step": 19,
+      "status": "optimal_inaccurate",
+      "estimate": 2.7099135291068697,
+      "cuts": 4922
+    },
+    "bi100_16_10_0.5.json": {
+      "step": 14,
+      "status": "optimal_inaccurate",
+      "estimate": 2.710988094006083,
+      "cuts": 3500
+    },
+    "bi100_16_2_-0.02.json": {
+      "step": 12,
+      "status": "optimal_inaccurate",
+      "estimate": 2.710975173773103,
+      "cuts": 3309
+    },
+    "bi100_16_32_-0.25.json": {
+      "step": 13,
+      "status": "optimal_inaccurate",
+      "estimate": 2.710587006147388,
+      "cuts": 3643
+    },
+    "bi100_16_32_0.25.json": {
+      "step": 13,
+      "status": "optimal_inaccurate",
+      "estimate": 2.7109684929131137,
+      "cuts": 3318
+    },
+    "bi100_16_5_-0.1.json": {
+      "step": 12,
+      "status": "optimal_inaccurate",
+      "estimate": 2.710810183388561,
+      "cuts": 3384
+    },
+    "bi100_16_5_0.1.json": {
+      "step": 13,
+      "status": "optimal_inaccurate",
+      "estimate": 2.7109057229202818,
+      "cuts": 3545
+    },
+    "comb80.json": {
+      "step": 20,
+      "status": "optimal_inaccurate",
+      "estimate": 2.7111424109444844,
+      "cuts": 9350
+    },
+    "cross80.json": {
+      "step": 20,
+      "status": "optimal_inaccurate",
+      "estimate": 2.7111447283107517,
+      "cuts": 7160
+    },
+    "init160.json": {
+      "step": 13,
+      "status": "optimal_inaccurate",
+      "estimate": 2.711178663134715,
+      "cuts": 5691
+    },
+    "init80.json": {
+      "step": 14,
+      "status": "optimal_inaccurate",
+      "estimate": 2.71114758602075,
+      "cuts": 2925
+    }
+  }
+}

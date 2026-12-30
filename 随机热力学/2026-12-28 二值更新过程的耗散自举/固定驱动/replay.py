@@ -6,7 +6,8 @@ import sys
 import subprocess
 
 ROOT=Path(__file__).resolve().parent
-SCRIPTS=["validation.py","closed_verify.py","rejected.py","networks.py","compare.py","levels.py","pivot_replay.py"]
+SCRIPTS=["validation.py","closed_verify.py","rejected.py","networks.py","compare.py","levels.py","pivot_replay.py",
+         "state_cap.py","trial_audit.py","extension.py"]
 
 
 def manifest():
@@ -15,7 +16,8 @@ def manifest():
             for p in sorted(ROOT.iterdir()) if p.suffix in (".md",".py",".json",".csv",".tex",".pdf")
             and p.name!="replay.json"}
 
-    for path in ["../复现/verify.py","../后续研究/activity.py","../后续研究/pair_search.py","../临界六阶/bimodal.py","../后续研究/check.py","../后续研究/fine_quad_plain_960_16.json","../后续研究/上界/bounds.csv"]:
+    for path in ["../后续研究/split3.7_fine_quad_plain_640_5.json","../后续研究/split3.0_fine_quad_plain_320_16.json",
+                 "../复现/verify.py","../后续研究/activity.py","../后续研究/pair_search.py","../临界六阶/bimodal.py","../后续研究/check.py","../后续研究/fine_quad_plain_960_16.json","../后续研究/上界/bounds.csv"]:
         result[path]=sha256((ROOT/path).read_bytes().replace(b"\r\n",b"\n")).hexdigest()
     return result
 
