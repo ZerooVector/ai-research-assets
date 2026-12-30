@@ -1,0 +1,15 @@
+{
+ "path": "Matrix([[z0, a, 0, 0], [a, z1, b, 0], [0, b, z2, c], [0, 0, c, z3]])",
+ "third_chord": [
+  [
+   "c*u",
+   "-c*u*(xi - 1)"
+  ],
+  [
+   "c*u*(xi + 1)",
+   "c*u"
+  ]
+ ],
+ "center_hessian": "U*Y_j*(U*Y_j*b_l + U*Y_j*c_l - 2*U*b_j*x_l + 2*U*c_j*x_l - 2*b_i*x_l + 2*c_i*x_l)/(2*x_l)",
+ "tail": "two strictly positive margins for 0 < epsilon < (X+Y)/(Z C)"
+}
