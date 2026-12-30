@@ -1,0 +1,5 @@
+total_states,cost_cap,fwd_dim,rev_dim,actual_jumps_floor,necessary_states,necessary_internal_jumps_above,exit_rate_above,state_test,jump_test,gap_above_lower_ceiling
+565,2.711224991305,283,283,33706.629,49,1394.0728,732.413256,close5e-06.json,boost8e-08.json,0.000036539604
+697,2.711223763607,349,349,50206.482,49,1438.7002,755.842607,close5e-06.json,boost8e-08.json,0.000035311906
+961,2.711222844814,481,481,154575.141,50,1472.0987,773.376825,close5e-06.json,boost8e-08.json,0.000034393113
+1361,2.711222480209,681,681,523872.568,50,1485.3522,780.334936,close5e-06.json,boost8e-08.json,0.000034028508
