@@ -1,0 +1,41 @@
+{
+  "expansions": {
+    "-1": {
+      "scale": "2*l*(2*l + 5)/9",
+      "B": "3*(l + 1)",
+      "T": "2*(-7*l**2 + 6*l*s - 16*l + 6*s)/9",
+      "kernel": "-16*s*(-7*l**2 + 3*l*s - 16*l + 3*s)/81",
+      "paid": "8*l**3*(5*l + 14)/81",
+      "cost": "4*l**3*(11*l + 28)/81",
+      "spare": "4*l**4/81"
+    },
+    "1": {
+      "scale": "2*l*(2*l + 5)/9",
+      "B": "3*(l + 1)",
+      "T": "2*(-7*l**2 + 6*l*s - 16*l + 6*s)/9",
+      "kernel": "-16*s*(-7*l**2 + 3*l*s - 16*l + 3*s)/81",
+      "paid": "8*l**3*(5*l + 14)/81",
+      "cost": "4*l**3*(11*l + 28)/81",
+      "spare": "4*l**4/81"
+    }
+  },
+  "checks": {
+    "edge_sign": 1,
+    "gradient": 1,
+    "outer_jump": 2,
+    "truncated_cut": 1,
+    "harmonic_pullback": 1,
+    "outer_z": 6,
+    "implicit_derivative": 2,
+    "outer_scale": 6,
+    "outer_cost": 10,
+    "B": 2,
+    "T": 6,
+    "delta": 6,
+    "kernel": 10,
+    "spare_cost": 2,
+    "minus_T_nonnegative": 2,
+    "kernel_nonnegative": 2
+  },
+  "total": 60
+}
