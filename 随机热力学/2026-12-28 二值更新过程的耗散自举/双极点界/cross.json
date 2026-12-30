@@ -1,0 +1,117 @@
+{
+  "shift_examples": 10,
+  "energy_ratio": "4131/3500",
+  "midpoint_100": "0.0532265879939115",
+  "graph": [
+    {
+      "n": 10,
+      "nodes": 10,
+      "edges_counting_parallel": 16,
+      "zero_drop_conductance": 901,
+      "local_identities": 24,
+      "discrete_pivots": 8,
+      "samples": [
+        {
+          "scale": "1/50",
+          "slack_lower": "0.065886583199"
+        },
+        {
+          "scale": "1",
+          "slack_lower": "4.652511127062"
+        },
+        {
+          "scale": "90",
+          "slack_lower": "39794.390125421736"
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "nodes": 10,
+      "edges_counting_parallel": 16,
+      "zero_drop_conductance": 901,
+      "local_identities": 24,
+      "discrete_pivots": 8,
+      "samples": [
+        {
+          "scale": "1/50",
+          "slack_lower": "0.066302809088"
+        },
+        {
+          "scale": "1",
+          "slack_lower": "4.652127128198"
+        },
+        {
+          "scale": "90",
+          "slack_lower": "39793.192018746310"
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "nodes": 10,
+      "edges_counting_parallel": 16,
+      "zero_drop_conductance": 901,
+      "local_identities": 24,
+      "discrete_pivots": 8,
+      "samples": [
+        {
+          "scale": "1/50",
+          "slack_lower": "0.066135645374"
+        },
+        {
+          "scale": "1",
+          "slack_lower": "4.652086882621"
+        },
+        {
+          "scale": "90",
+          "slack_lower": "39793.195543904348"
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "nodes": 10,
+      "edges_counting_parallel": 16,
+      "zero_drop_conductance": 901,
+      "local_identities": 24,
+      "discrete_pivots": 8,
+      "samples": [
+        {
+          "scale": "1/50",
+          "slack_lower": "0.066120945623"
+        },
+        {
+          "scale": "1",
+          "slack_lower": "4.652101581146"
+        },
+        {
+          "scale": "90",
+          "slack_lower": "39793.195284413181"
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "nodes": 10,
+      "edges_counting_parallel": 16,
+      "zero_drop_conductance": 901,
+      "local_identities": 24,
+      "discrete_pivots": 8,
+      "samples": [
+        {
+          "scale": "1/50",
+          "slack_lower": "0.066108649310"
+        },
+        {
+          "scale": "1",
+          "slack_lower": "4.652109982739"
+        },
+        {
+          "scale": "90",
+          "slack_lower": "39793.195556193721"
+        }
+      ]
+    }
+  ]
+}
