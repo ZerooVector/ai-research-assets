@@ -1,0 +1,18 @@
+{
+  "algebra.json": "95f544fecaefe4985cdd635bebb8ceaeeaa7a3441ff8fadc8cc9371c2a0cf0e2",
+  "algebra.py": "f562500243217c855e3f2671e9f95bf56ea1fd0c9639c4d63600171ec7f4b3f0",
+  "checks.json": "f2231f2db6447baccb13c08f05af035c44f9b4ecc00e5e428c0747c8c989dfa6",
+  "checks.py": "63af4498057c978da43b3746fcb1dfb6ee06011d7c5aa48b828c46675d9f8235",
+  "finite.csv": "32fa8b02acb7e031c35e6bdfa439e1ad27a65f61e6531ba083bcbda2ce161b6b",
+  "machines.json": "bdb66f05e9ef0957c22f28a8457b3a8c1dc15cd0dbf07029e9256a3e5cfb16b3",
+  "machines.py": "2c79080e1af08f610e118193ad1bbaad60a76c0dae83f3c90fb5fe681d5b674c",
+  "README.md": "acf56e0ef323dd0a46f947662f14888a783b041694cc3714fd98600165f3c9ac",
+  "replay.py": "b6c5017bb44b1fe59a38468352ccacb232b0887328b5a9a3d20da54dd878fe7c",
+  "任意图.md": "0f9c53a613cf6837cc8cc4e05985215cca81b2ab1fe0e8ffea96737b1b405e53",
+  "双端构造.md": "30652e198a17ab7c7966a1024d5a125781876bacb3038a57d1dadf9cff969b4c",
+  "复核.md": "748bd1c94b04171667ad559af6c797e2da4484aee7a6d0ef2ba5514a2e0c377a",
+  "../临界六阶/bimodal.py": "c208753003819bca1df465dc9dd233ddadfcde21968eb5ad83f14ca1e6b67ec5",
+  "../临界六阶/nested.py": "e948ae7067e35b92e6c6e7ca8a196c5eae1951231c8107933843cea85d929557",
+  "../临界六阶/ray.py": "6f3bf8acb7f73fbd55930dc44dca157a23143e49797cbf9edc43590d23f13ec6",
+  "../临界六阶/reverse.py": "9855538b9b57cbea5b41d7c16725c9be3a72225557b76cf369e66beaf2fcdfea"
+}

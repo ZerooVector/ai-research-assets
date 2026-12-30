@@ -1,0 +1,36 @@
+{
+  "output": {
+    "gap": "-64*(x - 1)**2*(x + 1)**2*(4*k**2 - 3*k*tau + 4*x**2)/(729*k)",
+    "drift": "-16*(x - 1)*(x + 1)/9"
+  },
+  "identities": {
+    "endpoint_swap": 1,
+    "affine_constant": 1,
+    "constant_patch": 2,
+    "matching": 2,
+    "join_derivative": 2,
+    "tail": 1,
+    "endpoint_hessian": 1,
+    "gradient": 1,
+    "second_cost": 1,
+    "exact_schur": 1,
+    "tuning": 1,
+    "summation": 1,
+    "envelope": 1,
+    "derivative": 1,
+    "inner_C": 2,
+    "inner_j": 3,
+    "inner_stationarity": 4,
+    "inner_scale": 3,
+    "inner_cost": 6,
+    "inner_jump": 3,
+    "constant_extension_root": 3,
+    "constant_extension": 5,
+    "shifted_quadratic": 4,
+    "shifted_quartic": 1,
+    "tail_minimum": 1,
+    "obstacle": 1,
+    "endpoint_scale": 1
+  },
+  "total": 54
+}
