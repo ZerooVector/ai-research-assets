@@ -1,0 +1,30 @@
+{
+  "gap": "A*logt*t - A*logz*t - A*t + A*z - C*logt*z + C*logz*z + C*t - C*z",
+  "balanced_u2": "Xj*(Xj*bl*z**2 + Xj*cl*z**2 - 2*Xl*bj*z + 2*Xl*bj - 2*Xl*cj*logz*z)/(2*Xl)",
+  "checks": [
+    "zero cut coefficient",
+    "center Hessian",
+    "center",
+    "orientation jk",
+    "orientation kj",
+    "coefficient linear in p",
+    "curvature in p",
+    "joint quadratic",
+    "dc mixed first coordinate",
+    "dc mixed second coordinate",
+    "db mixed first coordinate",
+    "db mixed second coordinate",
+    "dX mixed first coordinate",
+    "dX mixed second coordinate",
+    "dY mixed first coordinate",
+    "dY mixed second coordinate",
+    "old mixed term",
+    "new mixed term",
+    "constant term",
+    "linear term",
+    "missing exit mixed term",
+    "formal D0",
+    "opening at zero cut",
+    "formal D1"
+  ]
+}
