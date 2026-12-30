@@ -21,6 +21,8 @@ SCRIPTS = (
     "window/witness.py", "window/mix.py", "window/connected.py",
     "window/asymmetric.py", "window/exclusion.py", "window/critical_orders.py",
     "window/sixteen.py", "window/sixteen_audit.py", "window/fourteen.py",
+    "window/cubic.py", "window/lead.py", "window/slow.py", "window/repair.py",
+    "window/long_audit.py",
     "paper/phase.py",
     "bounds/check.py", "bounds/edge_check.py", "bounds/audit.py",
 )

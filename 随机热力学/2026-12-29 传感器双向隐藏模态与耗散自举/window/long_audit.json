@@ -1,0 +1,308 @@
+{
+  "exact_path_tests": [
+    {
+      "k": 2,
+      "components": [
+        [
+          1,
+          1
+        ]
+      ],
+      "isolates": 0,
+      "paths": 2,
+      "b": [
+        "0.473364830",
+        "0.473364831"
+      ],
+      "isolate_term": [
+        "0.0000000000000",
+        "0.0000000000000"
+      ],
+      "edge_coefficients": 1,
+      "state_coefficients": 2
+    },
+    {
+      "k": 4,
+      "components": [
+        [
+          1,
+          1
+        ]
+      ],
+      "isolates": 0,
+      "paths": 2,
+      "b": [
+        "0.224074262",
+        "0.224074263"
+      ],
+      "isolate_term": [
+        "0.0000000000000",
+        "0.0000000000000"
+      ],
+      "edge_coefficients": 1,
+      "state_coefficients": 2
+    },
+    {
+      "k": 6,
+      "components": [
+        [
+          1,
+          1
+        ]
+      ],
+      "isolates": 0,
+      "paths": 2,
+      "b": [
+        "0.106068875",
+        "0.106068876"
+      ],
+      "isolate_term": [
+        "0.0000000000000",
+        "0.0000000000000"
+      ],
+      "edge_coefficients": 1,
+      "state_coefficients": 2
+    },
+    {
+      "k": 2,
+      "components": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "isolates": 2,
+      "paths": 4,
+      "b": [
+        "0.759990267",
+        "0.759990268"
+      ],
+      "isolate_term": [
+        "0.4243771586948",
+        "0.4243771586949"
+      ],
+      "edge_coefficients": 2,
+      "state_coefficients": 4
+    },
+    {
+      "k": 4,
+      "components": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "isolates": 2,
+      "paths": 4,
+      "b": [
+        "1.270977575",
+        "1.270977576"
+      ],
+      "isolate_term": [
+        "0.6146187948333",
+        "0.6146187948334"
+      ],
+      "edge_coefficients": 2,
+      "state_coefficients": 4
+    },
+    {
+      "k": 6,
+      "components": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "isolates": 2,
+      "paths": 4,
+      "b": [
+        "2.301559433",
+        "2.301559434"
+      ],
+      "isolate_term": [
+        "0.6780326735462",
+        "0.6780326735463"
+      ],
+      "edge_coefficients": 2,
+      "state_coefficients": 4
+    },
+    {
+      "k": 2,
+      "components": [
+        [
+          2,
+          2
+        ]
+      ],
+      "isolates": 1,
+      "paths": 16,
+      "b": [
+        "0.740011734",
+        "0.740011735"
+      ],
+      "isolate_term": [
+        "0.2238905851814",
+        "0.2238905851815"
+      ],
+      "edge_coefficients": 4,
+      "state_coefficients": 4
+    },
+    {
+      "k": 4,
+      "components": [
+        [
+          2,
+          2
+        ]
+      ],
+      "isolates": 1,
+      "paths": 64,
+      "b": [
+        "0.756735618",
+        "0.756735619"
+      ],
+      "isolate_term": [
+        "0.3280490003680",
+        "0.3280490003681"
+      ],
+      "edge_coefficients": 4,
+      "state_coefficients": 4
+    },
+    {
+      "k": 6,
+      "components": [
+        [
+          2,
+          2
+        ]
+      ],
+      "isolates": 1,
+      "paths": 256,
+      "b": [
+        "0.773836346",
+        "0.773836347"
+      ],
+      "isolate_term": [
+        "0.3627684720968",
+        "0.3627684720969"
+      ],
+      "edge_coefficients": 4,
+      "state_coefficients": 4
+    },
+    {
+      "k": 2,
+      "components": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "isolates": 2,
+      "paths": 36,
+      "b": [
+        "0.606247711",
+        "0.606247712"
+      ],
+      "isolate_term": [
+        "0.3353682606410",
+        "0.3353682606411"
+      ],
+      "edge_coefficients": 8,
+      "state_coefficients": 8
+    },
+    {
+      "k": 4,
+      "components": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "isolates": 2,
+      "paths": 192,
+      "b": [
+        "0.573190120",
+        "0.573190121"
+      ],
+      "isolate_term": [
+        "0.4526216256590",
+        "0.4526216256591"
+      ],
+      "edge_coefficients": 8,
+      "state_coefficients": 8
+    },
+    {
+      "k": 6,
+      "components": [
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "isolates": 2,
+      "paths": 1104,
+      "b": [
+        "0.579454404",
+        "0.579454405"
+      ],
+      "isolate_term": [
+        "0.4917060806650",
+        "0.4917060806651"
+      ],
+      "edge_coefficients": 8,
+      "state_coefficients": 8
+    }
+  ],
+  "total_paths": 1686,
+  "spectrum": 49,
+  "label_tests": [
+    {
+      "k": 12,
+      "labels": 28
+    },
+    {
+      "k": 16,
+      "labels": 36
+    },
+    {
+      "k": 20,
+      "labels": 44
+    },
+    {
+      "k": 32,
+      "labels": 68
+    },
+    {
+      "k": 50,
+      "labels": 104
+    },
+    {
+      "k": 64,
+      "labels": 132
+    }
+  ]
+}

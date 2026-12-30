@@ -1,0 +1,157 @@
+[
+  {
+    "test": "u>1/2",
+    "terms": 0,
+    "remaining": 0
+  },
+  {
+    "test": "beta",
+    "terms": 24,
+    "remaining": 0
+  },
+  {
+    "test": "theta",
+    "terms": 6,
+    "remaining": 0
+  },
+  {
+    "test": "D",
+    "terms": 73,
+    "remaining": 0
+  },
+  {
+    "test": "omega",
+    "terms": 35,
+    "remaining": 0
+  },
+  {
+    "test": "H",
+    "terms": 396,
+    "remaining": 0
+  },
+  {
+    "test": "A/H",
+    "terms": 186,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 00 1:0",
+    "terms": 32,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 11 1:0",
+    "terms": 58,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 10 1:0",
+    "terms": 58,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 01 1:0",
+    "terms": 32,
+    "remaining": 0
+  },
+  {
+    "test": "mixed quadrant 0 1:0",
+    "terms": 0,
+    "remaining": 0
+  },
+  {
+    "test": "mixed quadrant 1 1:0",
+    "terms": 0,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 00 1:1",
+    "terms": 21,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 11 1:1",
+    "terms": 50,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 10 1:1",
+    "terms": 0,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 01 1:1",
+    "terms": 0,
+    "remaining": 0
+  },
+  {
+    "test": "mixed quadrant 0 1:1",
+    "terms": 0,
+    "remaining": 0
+  },
+  {
+    "test": "mixed quadrant 1 1:1",
+    "terms": 0,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 00 1:2",
+    "terms": 35,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 11 1:2",
+    "terms": 60,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 10 1:2",
+    "terms": 58,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 01 1:2",
+    "terms": 59,
+    "remaining": 0
+  },
+  {
+    "test": "mixed quadrant 0 1:2",
+    "terms": 0,
+    "remaining": 0
+  },
+  {
+    "test": "mixed quadrant 1 1:2",
+    "terms": 0,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 00 1:3",
+    "terms": 35,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 11 1:3",
+    "terms": 60,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 10 1:3",
+    "terms": 60,
+    "remaining": 0
+  },
+  {
+    "test": "cubic 01 1:3",
+    "terms": 60,
+    "remaining": 0
+  },
+  {
+    "test": "mixed quadrant 0 1:3",
+    "terms": 0,
+    "remaining": 0
+  },
+  {
+    "test": "mixed quadrant 1 1:3",
+    "terms": 0,
+    "remaining": 0
+  }
+]
