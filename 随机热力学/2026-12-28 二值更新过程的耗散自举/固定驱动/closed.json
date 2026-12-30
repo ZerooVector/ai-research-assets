@@ -1,0 +1,30 @@
+[
+  {
+    "cells": 80,
+    "verified_cells": 80,
+    "weakest": 0,
+    "per_visit": "7.48614796485142",
+    "original_clock": "2.62015178769799"
+  },
+  {
+    "cells": 320,
+    "verified_cells": 320,
+    "weakest": 0,
+    "per_visit": "7.72482894081917",
+    "original_clock": "2.70369012928671"
+  },
+  {
+    "cells": 1280,
+    "verified_cells": 1280,
+    "weakest": 0,
+    "per_visit": "7.77423233470356",
+    "original_clock": "2.72098131714624"
+  },
+  {
+    "cells": 2560,
+    "verified_cells": 2560,
+    "weakest": 0,
+    "per_visit": "7.78743200679950",
+    "original_clock": "2.72560120237982"
+  }
+]
